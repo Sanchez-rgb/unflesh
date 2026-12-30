@@ -15,3 +15,24 @@ body:has(dialog[open]){overflow:hidden}dialog{padding:0;border:1px solid var(--l
 @media(max-width:780px){:root{--gap:6vw;--head:76px}nav{display:none}.hero{height:auto;min-height:auto;padding:calc(var(--head) + 42px) 0 26px;display:flex;flex-direction:column}.hero-content{height:auto;order:1;padding:0;z-index:1}.intro{width:100%}h1{font-size:clamp(2.5rem,10.9vw,5rem)}:lang(zh-CN) h1{font-size:clamp(2.55rem,10.8vw,5rem)}.label{font-size:.72rem;gap:10px;margin:0 0 20px}.intro p{font-size:1.04rem;margin-top:18px;max-width:440px}.hero-actions{margin-top:24px;gap:22px}.pill{padding:0 19px;min-height:49px;font-size:.925rem}.hero-actions a,.text-link{font-size:.9rem}.scene{position:relative;order:2;left:50%;top:auto;transform:translateX(-50%);width:min(122vw,830px);margin:-2vw 0 -3vw;mask:none;-webkit-mask:none}.hero:before{display:none}.controls{order:3;position:relative;bottom:auto;justify-content:center}.caption{display:none}.modes button{padding:10px 16px}.brand{font-size:1.12rem;letter-spacing:-.05em;gap:6px}.brand svg{width:29px;height:29px}.actions{gap:16px}.contact-link{padding:10px 15px;font-size:.85rem}#lang svg{display:none}.heading{align-items:start;flex-wrap:wrap;gap:12px}.byline{font-size:.87rem}.gallery,.split{grid-template-columns:1fr;gap:36px}.block{padding:52px 0}.byline{align-self:center}h2{font-size:clamp(2.2rem,8vw,3.2rem)}h3{margin:16px 0 7px}.archive{margin-top:38px}summary{padding:20px 0;gap:10px;flex-wrap:wrap}summary span{order:3;width:100%;font-size:.875rem}summary strong{max-width:86%}summary svg{width:21px;height:21px}.archive details:last-child,.list details:last-child{margin-bottom:-17px}.icon{width:36px;height:36px;right:12px;bottom:12px}.icon svg{width:16px;height:16px}.bar{padding:0 13px;gap:9px;height:58px}.bar h2{font-size:.98rem}.bar .circle{width:35px;height:35px}#media{height:calc(100% - 58px)}dialog{width:100vw;height:100dvh;border-radius:0;border:none}.bar #alternative{font-size:.79rem}.heading{display:block}.byline{display:inline-block;margin-top:16px}.social{font-size:.94rem}}
 @media(max-width:382px){.contact-link{font-size:.8rem;padding:9px 11px}.actions{gap:12px}.brand{font-size:1.03rem}.hero-actions{gap:16px}.pill{padding:0 16px;gap:7px}.pill small{margin-left:0}.hero{padding-top:100px}.form-actions{gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.hero-actions a.pill{border-bottom:0;padding:0 24px}.modes button{white-space:nowrap}.scene iframe{border:0}.scene{left:calc(50% + min(22vw,340px))}.scene img{object-position:center}.hero .caption strong{letter-spacing:.04em;color:#e4f0ff}
+@media (max-width:760px){.scene{left:55%}.hero .caption strong{font-size:.78rem}.hero .caption span{font-size:.78rem}.modes button{padding:9px 11px}}
+
+/* Keep the complete signature silhouette visible at desktop widths. */
+@media(min-width:781px){.scene{width:min(75vw,1240px);left:calc(50% + min(16vw,260px));top:51.5%}}
+@media(max-width:780px){.scene{width:min(108vw,780px);left:50%;top:auto;margin:0 0 -2vw}}
+
+@media(min-width:781px){.scene{mask-image:linear-gradient(90deg,transparent 3%,#0005 13%,#000 27%,#000 94%,transparent 100%)}}
+@media(max-width:780px){.modes button{padding-inline:9px;font-size:.8rem}.switches{gap:7px}.scene iframe{touch-action:pan-y}.hero-actions a.pill{padding-inline:17px}.hero-actions{gap:15px}.hero-actions a{font-size:.85rem}footer{gap:16px;font-size:.75rem}}
+
+[data-daybreak-mode="4"]{color:#ff9f78}
+[data-daybreak-mode="4"]:disabled{opacity:.42;cursor:default}
+@media(max-width:360px){.hero-actions a.pill{padding-inline:14px}.hero-actions{gap:12px}.hero-actions a{font-size:.8rem}}
+
+.flight-ops{display:flex;align-items:center;gap:12px}
+@media(max-width:1040px){#drag{display:none}.modes button{padding-inline:13px}}
+@media(max-width:780px){.flight-ops{gap:9px}.hero{padding-bottom:22px}.brand,.contact-link{white-space:nowrap}.controls{width:95%}}
+@media(max-width:520px){.flight-ops .circle{width:42px;height:42px}.flight-ops .modes{flex:1;justify-content:space-around}}
+.hero-actions [data-launch]{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+.hero-actions [data-launch] svg{width:13px}

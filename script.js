@@ -1,17 +1,22 @@
 'use strict';
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const scene=$('#scene'), still=$('#still'), dialog=$('dialog'), media=$('#media'), alt=$('#alternative');
+const scene=$('#scene'), dialog=$('dialog'), media=$('#media'), alt=$('#alternative');
 const input=$('#brief'), service=$('#service'), statusLine=$('#status');
 let zh=false,selected=0,live=null,inView=true,view='';
 const copy=(en,cn)=>zh?cn:en;
 const title=document.title;
+function flightLinks(){
+ all('[data-flight-link]').forEach(a=>a.href='flight/?lang='+copy('en','zh'));
+ $('[data-launch]').href='flight/?launch=1&lang='+copy('en','zh');
+}
 const messages=all('[data-zh]').map(e=>[e,e.textContent]);
 function language(isChinese){
- zh=isChinese;
+ zh=isChinese;tell({chinese:zh});
  document.documentElement.lang=zh?'zh-CN':'en';
  document.title=copy(title,'Unflesh Studio — 交互网站与三维体验');
  messages.forEach(([e,en])=>e.textContent=copy(en,e.dataset.zh));
  $('#lang span').textContent=copy('中文','EN');
+ flightLinks();
  $('#lang').ariaLabel=copy('切换中文','Switch to English');
  $('#close').ariaLabel=copy('Close','关闭');
  input.placeholder=copy('What would you like people to see or do?','希望访客看到什么，或者完成什么操作？');
@@ -21,24 +26,27 @@ function language(isChinese){
 let pref;
 try{pref=localStorage.getItem('unflesh-language')}catch{}
 language(new URLSearchParams(location.search).get('lang')==='zh'||(!location.search.includes('lang=en')&&pref==='zh'));
-$('#lang').onclick=()=>language(!zh);
+$('#lang').onclick=()=>{
+ language(!zh);
+ if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('lang',copy('en','zh'));history.replaceState(null,'',u)}
+};
 function tell(payload){if(live?.contentWindow&&location.origin!=='null')live.contentWindow.postMessage(payload,location.origin)}
 function pauseHero(){tell({paused:!inView||dialog.open||document.hidden})}
-function setScene(n){
- selected=n;
- all('[data-mode]').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
- still.src='media/'+['s01','studio','parts'][n]+'.jpg';
- still.alt=copy(['Camera in orbit','Behind the scenes','Exploded camera view'][n],['太空中的相机','虚拟影棚','相机拆解'][n]);
- tell({mode:n});
-}
-all('[data-mode]').forEach(b=>b.onclick=()=>setScene(Number(b.dataset.mode)));
-function fallback(){scene.classList.remove('live');$('#drag').hidden=true;live?.remove();live=null}
+all('[data-daybreak-mode]').forEach(b=>b.onclick=()=>{all('[data-daybreak-mode]').forEach(x=>x.setAttribute('aria-pressed',String(b.dataset.daybreakMode==='4'?x.dataset.daybreakMode==='0':x===b)));tell({daybreakMode:Number(b.dataset.daybreakMode)})});
+function fallback(){scene.classList.remove('live');$('#drag').hidden=true;$('#flight-actions').hidden=true;live?.remove();live=null}
 window.addEventListener('message',e=>{
- if(e.origin!==location.origin||!e.data?.camera)return;
+ if(e.origin!==location.origin)return;
+ if(e.source===live?.contentWindow&&e.data?.daybreak==='state'){
+  $('[data-daybreak-mode="4"]').disabled=!e.data.readyToBurn;
+  return;
+ }
+ if(e.source===live?.contentWindow&&e.data?.daybreak==='ready'){scene.classList.add('live');tell({chinese:zh});$('#drag').hidden=false;$('#flight-actions').hidden=false;pauseHero();return}
+ if(e.source===live?.contentWindow&&e.data?.daybreak==='fallback')return fallback();
+ if(!e.data?.camera)return;
  if(e.source===live?.contentWindow){
    if(e.data.camera==='still')return fallback();
    if(e.data.camera==='ready'){
-    scene.classList.add('live');$('#drag').hidden=false;tell({mode:selected});pauseHero();
+    scene.classList.add('live');tell({chinese:zh});$('#drag').hidden=false;tell({mode:selected});pauseHero();
    }
  }else if(e.source===media.querySelector('iframe')?.contentWindow&&e.data.camera==='close')dialog.close();
 });
@@ -52,7 +60,7 @@ function gpu(){
 const canRender=location.protocol!=='file:'&&gpu();
 function embed(url,label){const frame=document.createElement('iframe');frame.src=url;frame.title=label;frame.allowFullscreen=true;return frame}
 if(canRender&&!navigator.connection?.saveData){
- live=embed('orbital.html?embed','Orbital Darkroom — Drag or use left and right keys to turn the camera');
+ live=embed('flight/?v=clean-sky10&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
  scene.append(live);
  setTimeout(()=>{if(!scene.classList.contains('live'))fallback()},14000);
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;pauseHero()}).observe(scene);

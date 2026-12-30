@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UF–01 Daybreak • Unflesh Studio</title>
+<meta name="description" content="Orbit UF–01, inspect the twin engines and deploy a gold mirror above the night side of Earth. A real-time spaceplane by Unflesh Studio.">
+<meta name="theme-color" content="#06060c"><meta property="og:title" content="UF–01 Daybreak • Unflesh Studio"><meta property="og:image" content="https://sanchez-rgb.github.io/unflesh/flight/cover.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@StellarSanuu1w">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="flight.css?v=clean-sky10">
+<script defer src="orbit.js?v=clean-sky10"></script><script defer src="physics.js?v=clean-sky10"></script><script defer src="crew.js?v=clean-sky10"></script><script defer src="app.js?v=clean-sky10"></script>
+</head>
+<body>
+<main>
+<canvas id="stage" tabindex="0" aria-label="UF–01. Drag or use arrow keys to orbit. Use plus and minus to zoom."></canvas>
+<header>
+<a href="../" id="home"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>Unflesh Studio</a>
+<div class="tools"><button id="lang" type="button">中文</button>
+<a id="watch" href="porcelain-launch.mp4"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg><span data-cn="起飞">Launch</span></a></div>
+</header>
+<a class="earth-credit" href="credits.html" target="_blank" rel="noopener">Earth · Solar System Scope</a><div class="caption"><p><i></i> UF–01</p><h1>DAYBREAK</h1>
+</div>
+<aside>
+<div class="numbers"><span><b id="velocity">7.659</b> km/s</span><span><b id="alt">425.0</b> km</span></div>
+<div class="clock"><button id="reel" data-cn="展映">Film</button><button id="speed">24×</button><button id="pause" aria-label="Pause simulation">Ⅱ</button></div>
+</aside>
+<footer>
+<p id="detail" hidden></p><p role="status" id="hint">Loading flight model…</p>
+<div class="flight" hidden>
+<div class="bank">
+<div class="views" role="group" aria-label="Camera">
+<button class="view" aria-pressed="true" data-cn="全机">Orbit</button>
+<button class="view" aria-pressed="false" data-cn="座舱">Cockpit</button>
+<button class="view" aria-pressed="false" data-cn="引擎">Engines</button>
+<button class="view" aria-pressed="false" data-cn="载荷">Payload</button>
+<button id="inspect" aria-pressed="false" data-cn="巡检">Crew</button><button id="globe" aria-pressed="false" data-cn="地球">Earth</button>
+</div>
+<div class="verbs"><button id="boost"><span data-cn="点火加速">Boost</span><em id="pulse"></em></button><button id="bay"><svg viewBox="0 0 24 24"><path d="M3 5v8l9 6 9-6V5M12 13V2M7 7l5-5 5 5"/></svg><span></span></button></div>
+</div>
+<button id="reset" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></svg></button>
+</div>
+</footer>
+<noscript><a href="daybreak.mp4">Watch the 20-second film</a></noscript>
+</main>
+<dialog aria-label="Daybreak short film"><div class="strip"><b id="phase"></b><span id="meters"></span><span id="thrust"></span></div><button id="close" aria-label="Close"><span data-cn="跳过">Skip</span><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button><video playsinline controls preload="none" poster="cover.jpg"></video></dialog>
+</body>
+</html>
