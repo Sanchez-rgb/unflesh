@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unflesh Studio — Websites &amp; 3D Experiences</title>
+<meta name="description" content="A portfolio of interactive websites, product films, 3D experiments and software by Stellar. Turn a camera, take it apart, or give Earth a ring.">
+<meta name="theme-color" content="#06080d"><meta property="og:title" content="Unflesh Studio — Websites &amp; 3D Experiences"><meta property="og:description" content="Explore a camera in orbit, a ringed Earth and the tools behind the work. Independent projects by Stellar.">
+<meta property="og:image" content="https://sanchez-rgb.github.io/unflesh/media/s01.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@StellarSanuu1w">
+<link rel="icon" href="mark.svg"><link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/s01.jpg" as="image"><link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 48 48"><path d="M8 12C8 6 13 4 18 7L38 24 M40 36C40 42 35 44 30 41L10 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="24" r="3.8" fill="#81afff"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4.6c0-1.35 1.24-2.04 2.36-1.37l12 7.4a1.6 1.6 0 010 2.74l-12 7.4C6.24 21.44 5 20.75 5 19.4Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-28 12 12)"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<a href="#work" class="skip" data-zh="跳到作品">Skip to work</a>
+<header class="wrap">
+<a href="#top" class="brand"><svg><use href="#logo"/></svg>Unflesh Studio</a>
+<nav aria-label="Main"><a href="#work" data-zh="作品">Work</a><a href="#services" data-zh="服务">Services</a><a href="#about" data-zh="关于">About</a></nav>
+<div class="actions"><button type="button" id="lang"><svg><use href="#globe"/></svg><span>中文</span></button><a class="contact-link" href="#contact" data-zh="联系我">Get in touch</a></div>
+</header>
+<main>
+<section class="hero" aria-label="Unflesh Studio">
+<div class="scene" id="scene">
+<img src="media/s01.jpg" fetchpriority="high" id="still" alt="Stellar S–01, a silver camera with an orange shutter floating above Earth">
+</div>
+<div class="wrap hero-content">
+<div class="intro">
+<div class="label"><i></i><span data-zh="独立设计与开发工作室">Independent digital studio</span></div>
+<h1><span data-zh="交互网站">Websites &amp;</span><br><span data-zh="与三维体验">3D experiences</span><b>.</b></h1>
+<p data-zh="我是 Stellar，专注于交互网站、产品动画和自动化工具。把你的产品做成客户能亲手试用的体验。">I’m Stellar. I build interactive websites, product films and tools that automate everyday work.</p>
+<div class="hero-actions"><button type="button" class="pill" data-view="reel"><svg><use href="#play"/></svg><span data-zh="观看作品集">Play showreel</span><small>0:40</small></button><a href="#work" data-zh="浏览作品">View work</a></div>
+</div>
+</div>
+<div class="controls wrap">
+<div class="caption"><strong>Orbital Darkroom</strong><span data-zh="概念相机 S–01">S–01 Camera</span></div>
+<div class="switches">
+<span id="drag" hidden><svg><use href="#orbit"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
+<div class="modes" role="group" aria-label="Camera scenes">
+<button type="button" data-mode="0" aria-pressed="true" data-zh="相机">Camera</button><button type="button" data-mode="1" aria-pressed="false" data-zh="影棚">Studio</button><button type="button" data-mode="2" aria-pressed="false" data-zh="拆解">Parts</button>
+</div><button type="button" class="circle" data-view="camera" aria-label="Open Orbital Darkroom"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+</section>
+<section id="work" class="wrap block">
+<div class="heading"><h2 data-zh="精选作品">Selected work</h2><a class="byline" href="https://stellar-sanuu.vercel.app/" target="_blank" rel="noopener" data-zh="Stellar 的个人网站">Stellar’s personal site</a></div>
+<div class="gallery">
+<article><button class="art" data-view="camera" aria-label="Open Orbital Darkroom"><img src="media/studio.jpg" alt="The virtual photo studio behind the camera shot" width="1280" height="800" loading="lazy"><span class="tag" data-zh="交互式 3D">Interactive 3D</span><span class="icon"><svg><use href="#expand"/></svg></span></button>
+<h3>Orbital Darkroom</h3><p data-zh="一台虚构相机的太空广告。调节光线，退到摄影棚里，或把镜头一片片拆开。">A space ad for a fictional camera. Change the light, pull back to the set or separate the lens elements.</p></article>
+<article><button class="art" data-view="rings" aria-label="Explore Earth with rings"><img src="media/planet.jpg" alt="A ring of dust and ice around Earth" width="1280" height="800" loading="lazy"><span class="tag" data-zh="浏览器模拟">Simulation</span><span class="icon"><svg><use href="#expand"/></svg></span></button>
+<h3 data-zh="如果地球也有环">What if Earth had rings?</h3><p data-zh="在太空和地面视角之间切换。拖动纬度，看看从广州到北极，头顶的光环如何消失。">Switch between orbit and the ground. Travel from Guangzhou to the North Pole and watch the rings slip below the horizon.</p></article>
+<article><button class="art" data-view="orbit" aria-label="Play Orbit 06"><img src="media/macro.jpg" alt="An exploded view of a six-key controller" width="1488" height="960" loading="lazy"><span class="tag" data-zh="产品短片 · 0:08">Product film · 0:08</span><span class="icon"><svg><use href="#play"/></svg></span></button>
+<h3>Orbit 06</h3><p data-zh="八秒钟拆开再装回一块桌面控制器，展示键帽、开关、电路板和机身之间的关系。">An eight-second teardown of a desktop controller, from the keycaps and switches down to the circuit board.</p></article>
+<article><a class="art dmarc" href="https://dmarcor.com/" target="_blank" rel="noopener" aria-label="Visit Dmarcor"><span class="tag" data-zh="独立产品 · 网站">Web application</span>
+<div class="dash" aria-hidden="true"><div class="db-brand"><i>◈</i> Dmarcor</div><div class="db-ttl">Domain overview<span>Sample data</span></div><div class="domain">example.com <b>● &nbsp;Verified</b></div><div class="checks"><span>✓ &nbsp; SPF</span><span>✓ &nbsp; DKIM</span><span>✓ &nbsp; DMARC</span></div><svg viewBox="0 0 330 70" preserveAspectRatio="none"><defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a77fc" stop-opacity=".33"/><stop offset="1" stop-color="#4a77fc" stop-opacity=".01"/></linearGradient></defs><path fill="url(#shade)" d="M0 61 22 52 44 55 66 38 88 42 110 35 132 40 154 28 176 33 198 26 220 14 242 27 264 18 286 21 308 8 330 4V70H0Z"/><path fill="none" stroke="#4871ff" stroke-width="2.4" d="M0 61 22 52 44 55 66 38 88 42 110 35 132 40 154 28 176 33 198 26 220 14 242 27 264 18 286 21 308 8 330 4"/></svg></div>
+</a><h3>Dmarcor</h3><p data-zh="邮件域名监测工具，集中检查 DNS 记录、验证域名并阅读 DMARC 报告。上图使用示例数据。">A web app for checking DNS records, verifying domains and reviewing DMARC reports. Illustration with sample data.</p></article>
+</div>
+<div class="archive">
+<details><summary><strong>Leela</strong><span data-zh="文档自动化">Document automation</span><svg><use href="#plus"/></svg></summary><p data-zh="把结构化练习题生成可打印的乐理练习册。Python 负责校验输入，MusicXML 和 Verovio 负责生成与排版乐谱。">An independent tool for turning structured exercises into printable music worksheets. Python validates the input and Verovio renders the MusicXML score for the page.</p></details>
+<details><summary><strong>Harvest to Xero</strong><span data-zh="数据对接原型">Integration prototype</span><svg><use href="#plus"/></svg></summary><p data-zh="一套账单导入原型。保留每条 CSV 明细、匹配税率、标记重复项，在提交之前展示转换结果。">A prototype for reviewing invoice imports. It keeps each CSV line item, maps tax rates and flags duplicates so the operator can review the converted data before submission.</p></details>
+<details><summary><strong data-zh="模块化组件">Modular assembly</strong><span data-zh="交互原型">Interactive study</span><svg><use href="#plus"/></svg></summary><p data-zh="旋转电路板模型，查看外壳、散热器和芯片如何组装。该模型用于展示交互方式。">Rotate an illustrative circuit board and move its heat sink, shell and chips apart to see how the layers fit.</p><button class="text-link" data-view="assembly" data-zh="打开交互模型">Open interactive model</button></details>
+</div>
+</section>
+<section id="services" class="wrap block split">
+<h2 data-zh="服务">Services</h2>
+<div class="list">
+<details open><summary><strong data-zh="网页设计与开发">Web design &amp; development</strong><svg><use href="#plus"/></svg></summary><p data-zh="从一张落地页到一个可用的产品界面。我会梳理内容、搭建响应式页面，在手机和电脑上测试，再交付源文件。">From a single landing page to a working product interface. I organize the content, build responsive pages, test them on mobile and desktop, and hand over the source files.</p><button class="text-link" data-service="web" data-zh="聊聊网站需求">Discuss a website</button></details>
+<details><summary><strong data-zh="3D 演示与产品短片">3D demos &amp; product films</strong><svg><use href="#plus"/></svg></summary><p data-zh="用产品照片、参考图和一项核心功能做起点，交付可嵌入网站的 3D 场景、发布短片，或两者兼有。">Start with product photos, a reference and one feature to explain. The result can be an interactive scene for your site, a short launch film or both.</p><button class="text-link" data-service="motion" data-zh="聊聊产品演示">Discuss a demo</button></details>
+<details><summary><strong data-zh="工作流程自动化">Workflow automation</strong><svg><use href="#plus"/></svg></summary><p data-zh="从一份脱敏样本入手，把重复的数据清洗、导入或文档生成做成可复用的工具，保留人工复核步骤。">With a sample file stripped of private data, I can turn repetitive cleanup, imports or document generation into a reusable tool with a review step.</p><button class="text-link" data-service="tools" data-zh="聊聊自动化">Discuss a workflow</button></details></div>
+</section>
+<section id="about" class="wrap block split"><h2 data-zh="关于工作室">The studio</h2><div><p class="about" data-zh="我是 Stellar，Unflesh Studio 的独立开发者。你看到的相机、行星环和软件都是我的独立作品。">I’m Stellar, the independent developer behind Unflesh Studio. The camera, the ringed Earth and the software here are my own projects.</p><p class="body" data-zh="合作从一项能演示的具体需求开始。我们先确认范围、费用和验收方式，再一起看可用的版本，最后交接文件和说明。">We start with one thing you want to show or simplify. We agree on scope, cost and how to test the result before I build it. You review a working version and get the files and notes at handover.</p></div></section>
+<section id="contact" class="wrap block split">
+<div><h2 data-zh="聊聊项目">Get in touch</h2><p class="body" data-zh="告诉我你想做什么、期望的交付时间和预算范围。">Tell me what you’re building, when you need it and the budget you have in mind.</p>
+<a class="contact-address" href="mailto:unflesh.studio@proton.me">unflesh.studio@proton.me</a><a class="social" href="https://x.com/StellarSanuu1w" target="_blank" rel="noopener">X &nbsp; @StellarSanuu1w</a></div>
+<form id="brief-form"><label for="service" data-zh="项目类型">Project type</label><select id="service"><option value="other" data-zh="还没想好">Not sure yet</option><option value="web" data-zh="网站与应用">Website or web app</option><option value="motion" data-zh="3D 互动与产品短片">3D demo or product film</option><option value="tools" data-zh="流程自动化">Workflow automation</option></select>
+<label for="brief" data-zh="项目简述">Project brief</label><textarea id="brief" rows="4" maxlength="1400" required placeholder="What would you like people to see or do?"></textarea>
+<div class="form-actions"><button type="submit" class="pill" data-zh="打开邮件草稿">Draft an email</button><button type="button" class="text-link" id="copy" data-zh="复制需求">Copy brief</button></div>
+<p id="status" aria-live="polite" data-zh="内容只留在此设备。请在邮件应用或 X 中确认发送。">Nothing is sent here. Send the draft in your email app or paste the brief into X.</p></form>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Unflesh Studio</span><a href="#top" data-zh="回到顶部">Back to top</a></footer>
+<dialog aria-labelledby="viewer-title"><div class="bar"><h2 id="viewer-title"></h2><button id="alternative" hidden></button><button class="circle" id="close" aria-label="Close"><svg><use href="#close"/></svg></button></div><div id="media"></div></dialog>
+</body></html>
