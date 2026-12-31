@@ -17,7 +17,23 @@ void main(){
  float a=(float((k%96)/6)+(plus?1.:0.))*.392699082;
  vec3 n=cos(a)*x+sin(a)*y;
  uv=vec2(top?1.:0.,a);
- if(finish.w<-.5){
+ if(finish.w>4.){
+  // A pair of real semicircular leaves, recessed behind the rim.
+  vec3 X=head.xyz*head.w,Y=cross(vec3(0.,1.,0.),X);
+  bool face=k<96;
+  float t=face?float(k/3)+float(k%3==2):float((k-96)/6)*2.+(plus?2.:0.);
+  float angle=t*.09817477-1.570796327;
+  vec3 radial=X*cos(angle)+Y*sin(angle);
+  N=face?vec3(0.,-1.,0.):radial;
+  W=foot.xyz+radial*(face&&k%3==0?0.:foot.w)+vec3(0.,!face&&top?.003:0.,0.);
+  paint.w=0.;
+ }else if(finish.w< -1.5){
+  vec3 side=normalize(cross(d,normalize(eye-foot.xyz))+vec3(.00001));
+  float signY=plus?1.:-1.;
+  uv=vec2(top?1.:0.,signY);
+  W=(top?head.xyz:foot.xyz)+side*signY*(top?head.w:foot.w);
+  N=d;
+ }else if(finish.w<-.5){
   d=normalize(eye-foot.xyz);
   x=normalize(cross(d,vec3(.0001,1.,0.)));
   uv=vec2(top?1.:-1.,plus?1.:-1.);

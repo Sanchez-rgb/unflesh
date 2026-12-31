@@ -16,9 +16,9 @@ class Departure {
    }
    kick();b.x+=dt*b.u;b.y+=dt*b.v;kick();
   }
-  for(let k=0;k<=240*40;k++){
+  for(let k=0;k<=240*45;k++){
    const t=k*dt;
-   const firing=(t>=2.38&&t<7.82)||(t>=37.73&&t<39.84);
+   const firing=(t>=2.38&&t<7.82)||(t>=42.73&&t<44.84);
    const spool=t>=1.03&&t<2.38;
    throttle+=((firing?1:0)-throttle)*(1-Math.exp(-dt/(firing?.39:.19)));
    const held=t<2.38, onrail=progress<210;
@@ -42,6 +42,6 @@ class Departure {
   }
   return Departure.cache=frames;
  }
- static at(t){return Departure.solve()[Math.max(0,Math.min(Math.round(t*120),4800))]}
+ static at(t){return Departure.solve()[Math.max(0,Math.min(Math.round(t*120),5400))]}
 }
 if(typeof module!=='undefined')module.exports=Departure;

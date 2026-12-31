@@ -31,11 +31,8 @@ void main(){
   }
  }else{
   vec3 p=pos;N=normal;P=pos;
-  mat2 turn=rotation(-phase.x),bank=rotation(root.w);
+  mat2 turn=rotation(-phase.x);
   p.xz=turn*p.xz;N.xz=turn*N.xz;
-  // Damped lean of the pod. The stabilised optical port remains underneath.
-  float k=smoothstep(-.99,-.43,p.y);
-  p.xy=mix(p.xy,bank*p.xy,k);N.xy=mix(N.xy,bank*N.xy,k);
   W=root.xyz+phase.y*p;
  }
  gl_Position=VP*vec4(W,1.);

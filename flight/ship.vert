@@ -13,6 +13,7 @@ mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
  vec3 p=pos/4096.0;obj=p;N=norm/32760.;tex=uv/2300.;surface=int(kind.x);
  int r=int(kind.y);
+ if(r==5||r==6){p.x+=(r==5?-1.:1.)*.234*locks.y;r=1;}
  if(r==1||r==2){
   float side=r==1?1.:-1.;
   vec2 axis=vec2(.02,side*.915);

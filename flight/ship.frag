@@ -217,6 +217,15 @@ vec3 v=normalize(eye-world),n=normalize(N+vec3(.00001));if(dot(n,v)<0.)n=-n;
  }
 
  // Porcelain ceramic, machined edge lines and inset inspection panels.
+ if(m==36){
+  uv=vec2(x,y);coating=1.;
+  float s=abs(x+.412);
+  base=bone*.94;
+  if(s<.021)base=vec3(.062,.104,.13);
+  if(s>.036&&s<.17&&abs(y-.319)<.024)base=mix(vec3(.25,.35,.37),bone,step(.4,fract(42.*x+28.*y)));
+  lines=seam(s-.19,.003)+seam(abs(y-.425)-.171,.003);
+  if(abs(y-.51)<.032&&s>.053&&s<.108)base=vec3(.031,.11,.14);
+ }
  if(m==35){
   base=bone*.931;uv=vec2(x,y);
   lines=seam(abs(x-.62)-.463,.006)+seam(abs(y-.431)-.18,.005);

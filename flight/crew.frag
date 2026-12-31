@@ -1,6 +1,7 @@
 in vec3 N,P,W;
 flat in int kind;
 uniform float unitID;
+uniform vec4 servo,root;
 uniform vec4 arc;
 uniform vec4 phase,focus;
 uniform vec3 eye;
@@ -30,6 +31,7 @@ void main(){
   frag=vec4((led*d+vec3(.92,.97,1.)*exp(-r*r*195.))*(focus.x+.74*phase.z),0.);return;
  }
  vec3 n=normalize(N),p=normalize(P),v=normalize(eye-W);
+ if(dot(n,v)<-.025){frag=vec4(.022,.03,.038,1.);return;}
  vec3 L=normalize(vec3(-.72,.52,-.97));
  vec3 R=reflect(-v,n);
  float h=dot(n,L),f=pow(1.-sat(dot(v,n)),3.);
@@ -48,7 +50,11 @@ void main(){
  col+=vec3(.085,.127,.177)*pow(max(0.,-R.y),7.)*(.27+.75*black);
  col+=vec3(1.,.884,.733)*spec*(.136+.27*black);
  col+=vec3(.045,.07,.083)*f+vec3(.43,.395,.344)*f*sat(.41+h);
- float rimBand=p.z-.556;
+ float pitch=servo.x*.69, bank=.33*root.w;
+ vec3 mask=p;
+ mask.yz=mat2(cos(pitch),-sin(pitch),sin(pitch),cos(pitch))*mask.yz;
+ mask.xy=mat2(cos(bank),-sin(bank),sin(bank),cos(bank))*mask.xy;
+ float rimBand=mask.z-.556;
  col*=1.-.73*ink(rimBand,.008);
  col+=vec3(.142,.158,.167)*ink(rimBand+.022,.006);
  float slot=abs(p.x)-.548;
@@ -79,14 +85,18 @@ void main(){
   col+=vec3(.37,.43,.48)*ink(r-.177,.014);
  }
  float port=length(p.xz);
- if(p.y<-.86){
+ if(p.y<-.86&&unitID>=2.&&unitID<=8.){
+  if(port<.389)discard;
+  col*=1.-.66*ink(port-.436,.014);
+  col+=vec3(.2,.234,.267)*ink(port-.472,.01);
+ }else if(p.y<-.86){
   col*=1.-.67*ink(port-.44,.011);
   col=mix(col,vec3(.022,.044,.079),1.-smoothstep(.32,.37,port));
   col+=led*(ink(port-.255,.026)+exp(-port*port*20.)*(.68+focus.x*1.55));
  }
- if(p.z>.48){
+ if(mask.z>.52){
   float blink=.055+.945*smoothstep(.008,.082,abs(t-1.49-unitID*.137))*smoothstep(.0,.08,abs(t-6.48-unitID*.67))*smoothstep(.0,.08,abs(t-12.09-unitID*.76));
-  vec2 q=vec2(abs(p.x)-.286,p.y-.018+.14*focus.x);
+  vec2 q=vec2(abs(mask.x-servo.y)-.286,mask.y-.018+.21*servo.x+servo.z);
   float d=length(vec2(q.x,max(abs(q.y)-.145*blink,0.)/blink))-.092;
   float smile=length(vec2(max(0.,abs(q.x)-.123),q.y-.122+4.22*q.x*q.x))-.047;
   d=mix(d,smile,phase.z);

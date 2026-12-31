@@ -19,7 +19,7 @@ const tr=(a,b)=>chinese?b:a;
 let fitted=false,soundOn=false,lastStatus='';
 const serviceAudio=new Audio(), soundBtn=$('#sound');
 serviceAudio.preload='none';
-serviceAudio.src="service.m4a?p=12";
+serviceAudio.src="service.m4a?p=14";
 serviceAudio.volume=.76;
 function syncServiceAudio(){
  const yes=crewTime>=0&&!document.hidden&&!watching&&!paused&&soundOn;
@@ -31,13 +31,19 @@ document.addEventListener('visibilitychange',syncServiceAudio);
 soundBtn.onclick=()=>{soundOn=!soundOn;syncServiceAudio();caption()};
 function operation(t){
  if(t<1.06)return tr('Opening the starboard hatch','右舷舱门开启');
- if(t<3.88)return tr('Service crew deploying','维修蜂群出舱');
- if(t<4.91)return tr('Taking positions','分队就位');
- if(t<7.22)return tr('Canopy scan','座舱玻璃扫描')+' · '+Math.round(Crew.progress(t,0)*100)+'%';
- if(t<9.57)return tr('Engine casing scan','引擎外壳扫描')+' · '+Math.round(Crew.progress(t,1)*100)+'%';
+ if(t<3.42)return tr('Service crew deploying','维修蜂群出舱');
+ if(t<4.26)return tr('Antenna locker opening','雷达备件舱开启');
+ if(t<5.41)return tr('Carriage extending','折叠雷达滑出');
+ if(t<6.73)return tr('Extending manipulators','开启腹舱 · 展开机械臂');
+ if(t<7.43)return tr('Grippers locking','双侧夹爪锁紧');
+ if(t<9.91)return tr('Lifting antenna clear','双机提取雷达 · 托盘回收');
+ t-=5;
+ if(t<7.22)return tr('Canopy scan','座舱玻璃扫描')+' · '+Math.round(Crew.progress(t+5,0)*100)+'%';
+ if(t<9.57)return tr('Engine casing scan','引擎外壳扫描')+' · '+Math.round(Crew.progress(t+5,1)*100)+'%';
  if(t<11.84)return tr('Carrying the folded antenna','协同搬运折叠雷达');
  if(t<13.87)return tr('Securing the mount','锁紧雷达基座');
- if(t<17.31)return tr('Wing seam weld','机翼补焊')+' · '+(t<15.48?'01':'02')+' / 02';
+ if(t<17.03)return tr('Wing seam weld','机翼补焊')+' · '+(t<15.48?'01':'02')+' / 02';
+ if(t<17.89)return tr('Stowing welding arm','焊枪折回腹舱');
  if(t<19.38)return tr('Deploying the reflector','雷达天线展开');
  if(t<23.55)return tr('Crew returning','蜂群回舱');
  return tr('Hatch closing','舱门闭合');
@@ -98,7 +104,7 @@ $('#lang').onclick=()=>{lang(!chinese);syncAddress(true)};
 function animatePanel(){
  if(!watching||!ride)return;
  const t=video.currentTime, sample=Departure.at(t);
- const title=t<2.38?tr('HANGAR   /   IGNITION','机库   /   点火'):t<6.91?tr('RAIL   /   RELEASE','导轨   /   加速'):t<13.13?tr('FREE FLIGHT','脱离空间站'):t<37.73?operation(t-Crew.start):tr('ORBIT INSERTION','入轨');
+ const title=t<2.38?tr('HANGAR   /   IGNITION','机库   /   点火'):t<6.91?tr('RAIL   /   RELEASE','导轨   /   加速'):t<13.13?tr('FREE FLIGHT','脱离空间站'):t<42.73?operation(t-Crew.start):tr('ORBIT INSERTION','入轨');
  $('#phase').textContent=title;
  $('#meters').textContent=tr('REL  ','相对空间站 ')+sample[1].toFixed(1)+' m/s  ·  '+tr('ECI  ','地心 ')+Math.hypot(sample[10],sample[11]).toFixed(3)+' km/s';
  $('#thrust').textContent=tr('ACC  ','切向加速度 ')+sample[2].toFixed(1)+' m/s²';
@@ -108,7 +114,7 @@ function play(launch,auto=false){
  ride=launch;
  const src=ride?'porcelain-launch.mp4':'daybreak.mp4';
  video.poster=ride?'porcelain-launch.jpg':'cinema.jpg';
- video.src=src+"?p=12";video.muted=auto||!ride;
+ video.src=src+"?p=14";video.muted=auto||!ride;
  $('#close span').textContent=ride?tr('Skip','跳过'):tr('Close','关闭');
  $('.strip').hidden=!ride;
  movie.showModal();watching=true;syncServiceAudio();video.play().catch(()=>{video.muted=true;video.play().catch(()=>{})});
@@ -146,7 +152,7 @@ function camera([pan,pitch,bank,range,...center],ratio){
  return [eye,columns(scale(x,q/ratio),scale(y,q),sum(scale(z,-1.00143),[0,0,0,-.200143]),scale(z,-1))];
 }
 async function asset(name){
- const r=await fetch(name+"?p=12");if(!r.ok)throw Error(name);
+ const r=await fetch(name+"?p=14");if(!r.ok)throw Error(name);
  return name.endsWith('.bin')?r.arrayBuffer():r.text();
 }
 async function start(){
@@ -166,7 +172,7 @@ async function start(){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const loc={};return {bind:()=>gl.useProgram(p),u:n=>loc[n]??=gl.getUniformLocation(p,n)};
  }
- const readImg=async url=>{const im=new Image();im.src=url+"?p=12";await im.decode();return im};
+ const readImg=async url=>{const im=new Image();im.src=url+"?p=14";await im.decode();return im};
  const [v,f,skyF,pv,pf,data,paint,cloudImg,landImg,cityImg]=await Promise.all([...['ship.vert','ship.frag','sky.frag','plume.vert','plume.frag','daybreak.bin'].map(asset),readImg('livery.png'),readImg('clouds.webp'),readImg('daymap.webp'),readImg('nightmap.webp')]);
  const [cv,cf,yv,yf]=await Promise.all(['crew.vert','crew.frag','yard.vert','yard.frag'].map(asset));
  const crew=new Crew(gl,program,cv,cf,data);
@@ -296,7 +302,7 @@ async function start(){
  }
  boost.onclick=burn;
  function finishService(){
-  fitted=fitted||crewTime>=12.56;
+  fitted=fitted||crewTime>=17.56;
   crewTime=-1;autoCrew=false;dirty=true;syncServiceAudio();caption();
  }
  inspect.onclick=event=>{
@@ -387,17 +393,23 @@ async function start(){
    info.hidden=!(map||flight.burning);
    if(!info.hidden)info.textContent=(map?tr('APOGEE ','远地点 ')+flight.apoapsis.toFixed(1)+' km  ·  ':'')+flight.acceleration.toFixed(1)+' m/s²  ·  '+tr('FUEL ','燃料 ')+Math.round(flight.mass-flight.dry)+' kg';
    if(!map&&crewTime>=0){
-    const k=crewTime;
+    const k=crewTime-5;
     info.hidden=false;
-    const bots=Array.from({length:Crew.count},(_,i)=>Crew.state(k,i));
+    const bots=Array.from({length:Crew.count},(_,i)=>Crew.state(crewTime,i));
     const docked=bots.filter((p,i)=>Math.hypot(...Crew.home(i).map((q,j)=>q-p[j]))<.012).length;
     let read=tr('DOCKED  ','在舱 ')+String(docked).padStart(2,'0')+' / 12';
-    if(k>=4.91&&k<9.57){
+    if(crewTime>2.43&&crewTime<3.42||k>=21.34&&k<22.41){
+     const id=crewTime<5?3:1;
+     const a=Crew.path(id)[Math.round(crewTime*120)].slice(7,10);
+     read='RCS  0'+(id+1)+'   ·   '+(1.65*Math.hypot(...a)).toFixed(1)+' m/s²';
+    }else if(k>=17.03&&k<17.89)read=tr('ARM  ','机械臂 ')+Math.round(Crew.arm(crewTime,7)*100)+'%';
+    else if(crewTime>=4.26&&crewTime<9.91)read=tr('GRIP  ','锁紧 ')+(+ (crewTime>=6.85)+ +(crewTime>=7.06))+' / 2';
+    else if(k>=4.91&&k<9.57){
      const id=+(k>=7.22),s=bots[id],q=Crew.trace(crew.patches[id],s);
      const m=Math.hypot(q.row[72]-s[0],q.row[73]-s[1]+.054,q.row[74]-s[2])*1.65;
      read=tr('RANGE  ','测距 ')+m.toFixed(2)+' m   ·   '+q.hits+' / 49';
-    }else if(k>=9.57&&k<12.5)read=tr('MOUNT GAP  ','距基座 ')+(Math.hypot(...Crew.part(k).map((q,j)=>q-Crew.part(13)[j]))*1.65).toFixed(2)+' m';
-    else if(k>=13.87&&k<17.31)read=tr('SEAM  ','焊缝 ')+((Crew.seam(k,k<15.48?6:7)[0]-3.113)*1.65*Math.hypot(1,.19)).toFixed(2)+' m';
+    }else if(k>=9.57&&k<12.5)read=tr('MOUNT GAP  ','距基座 ')+(Math.hypot(...Crew.part(crewTime).map((q,j)=>q-Crew.part(18)[j]))*1.65).toFixed(2)+' m';
+    else if(k>=13.87&&k<17.31)read=tr('SEAM  ','焊缝 ')+((Crew.seam(crewTime,k<15.48?6:7)[0]-3.113)*1.65*Math.hypot(1,.19)).toFixed(2)+' m';
     info.textContent=read;
    }
    boost.classList.toggle('firing',firing);
@@ -433,10 +445,10 @@ async function start(){
   }
  }
  enterOrbit=()=>{
-  const sample=Departure.at(39.5);
+  const sample=Departure.at(44.5);
   flight.p=sample.slice(8,10);flight.v=sample.slice(10,12);
-  flight.mass=sample[12];flight.level=sample[3];flight.elapsed=39.5;flight.spin=39.5*2*Math.PI/86164.0905;
-  flight.intro=false;flight.lag=sample[4];flight.lagV=sample[5];flight.gas=sample[7];flight.clock=39.5;flight.pulse=.34;flight.deltaV=0;
+  flight.mass=sample[12];flight.level=sample[3];flight.elapsed=44.5;flight.spin=44.5*2*Math.PI/86164.0905;
+  flight.intro=false;flight.lag=sample[4];flight.lagV=sample[5];flight.gas=sample[7];flight.clock=44.5;flight.pulse=.34;flight.deltaV=0;
   crewTime=-1;fitted=true;syncServiceAudio();openBay=false;deploy=0;paused=false;mode(0);pose=goal.slice();dirty=true;
  };
  if(carry)enterOrbit();
