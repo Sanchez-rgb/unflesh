@@ -5,10 +5,14 @@ in vec2 tex;
 flat in int surface;
 out vec4 frag;
 uniform vec3 eye,light;
-uniform sampler2D paint;
+uniform sampler2D paint,mirrorClouds;
+uniform float spinMap;
 uniform highp sampler2DShadow shadowMap;
 uniform vec2 joints;
 uniform float time;
+uniform vec4 arc;
+uniform vec3 helpers[10];
+uniform vec4 drone0,drone1,sweep0,sweep1;
 float sat(float a){return clamp(a,0.,1.);}
 float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float grid(vec2 p,float t){
@@ -38,6 +42,68 @@ float shade(vec3 n){
 }
 float lead(float z){
  return z<1.05?-2.49+(z-.9)*5.6:z<1.32?-1.65+(z-1.05)*4.037:z<1.65?-.56+(z-1.32)*1.558:z<2.15?-.046+(z-1.65)*1.452:z<3.15?.68+(z-2.15)*1.34:2.02+(z-3.15)*1.156;
+}
+// Contact shadow plus the reflected probe on the clear canopy and titanium.
+vec3 probeLight(vec3 c,vec3 r,vec4 probe,float reflectivity){
+ vec3 delta=probe.xyz-world;
+ float d=length(delta),u=dot(delta,light);
+ float shadow=length(delta-light*max(u,0.));
+ float beamShadow=(1.-smoothstep(.034,.058+.028*d,shadow))*smoothstep(0.,.084,u);
+ float ao=exp(-9.*max(d-.10,0.));
+ c*=1.-.37*ao-.43*beamShadow;
+ float e=length(delta-r*max(0.,dot(delta,r)));
+ float ambient=(1.-smoothstep(.037,.085,e))*reflectivity;
+ c=mix(c,vec3(.071,.183,.261),ambient);
+ c+=vec3(.018,.281,.412)*probe.w*exp(-d*3.8);
+ return c;
+}
+vec3 inspectSurface(vec3 c,vec4 pod,vec4 s,bool engine){
+ float strength=pod.w,done=s.z,t=s.w;
+ vec2 center=engine?vec2(2.8495,1.312):vec2(-4.9755,.267);
+ vec2 e=engine?vec2(.6245,.308):vec2(.5945,.37);
+ vec2 p=world.xz-center,q=p/e;
+ float live=strength+done;
+ if(live<.0001||world.y<.095||abs(q.x)>1.35||abs(q.y)>1.41)return c;
+ float dist=world.x-s.x;
+ float front=1.-smoothstep(-.008,.006,dist);
+ float bound=(1.-smoothstep(.94,1.,max(abs(q.x),abs(q.y))))*smoothstep(.144,.35,world.y);
+ float sweep=exp(-abs(dist)*33.);
+ float edge=seam(dist,.0042)+.61*seam(dist+.021,.0016);
+ vec3 read=mix(vec3(.027,.811,1.),vec3(.055,.644,1.),float(engine));
+ vec3 pigment=mix(read,vec3(.108,1.,.67),done);
+ vec2 cells=p*vec2(18.,18.);
+ float lines=grid(cells,.011)+.43*grid(cells*.25,.009);
+ float dots=1.-smoothstep(.027,.067,length(fract(cells+.5)-.5));
+ float parity=hash(floor(cells));
+ float mesh=.335*lines+.56*dots+.087*parity;
+ float reveal=front*(.68+.32*exp(-abs(dist)*4.));
+ float y=abs(q.y);
+ float bars=seam(y-1.036,.007)*step(.16,fract(q.x*24.));
+ bars+=seam(abs(q.x)-1.033,.004)*step(.43,fract(q.y*13.));
+ vec2 xx=abs(q)-vec2(1.093,1.137);
+ float corners=seam(xx.x,.006)*step(-.23,xx.y)*step(xx.y,.0)+seam(xx.y,.011)*step(-.135,xx.x)*step(xx.x,.0);
+ float ring=0.;
+ if(engine){
+  vec2 h=p*vec2(1.,1.12);float r=length(h),ang=atan(h.y,h.x);
+  float marker=step(.52,fract(ang*9.55))*step(.289,r)*step(r,.313);
+  float grow=seam(r-.27,.0038)*smoothstep(-.09,.02,6.284*s.y-mod(ang+1.57,6.284));
+  ring=marker*.53+grow+seam(r-.319,.0013)*.56;
+  ring+=seam(r-.229,.0019)*smoothstep(.02,.5,sin(ang*4.+t*5.))*.62;
+ }else{
+  float band=seam(abs(q.y)-.762,.0042)*step(.64,fract(q.x*31.));
+  ring=band+.56*seam(abs(q.x)-.78,.004)*step(.6,fract(q.y*12.));
+ }
+ float meters=(.35*bars+corners+ring)*min(1.,live);
+ vec3 shaded=mix(c,c*vec3(.076,.252,.33)+vec3(.005,.041,.057),bound*sat(.059*live+.198*reveal*live));
+ shaded=mix(shaded,vec3(.009,.069,.112),sat(meters*.44));
+ shaded+=pigment*(meters*.52+bound*(reveal*mesh*live*.63+.335*sweep*strength));
+ shaded+=vec3(.59,.952,1.)*edge*strength*bound;
+ shaded+=pigment*exp(-abs(dist)*7.)*.112*strength*(1.-smoothstep(.97,1.38,y));
+ if(done>.01){
+  float radius=length(p*vec2(1.,1.2));
+  shaded+=pigment*(.165*exp(-abs(radius-.31*done)*18.)+.07*bound)*done;
+ }
+ return shaded;
 }
 void main(){
 vec3 v=normalize(eye-world),n=normalize(N+vec3(.00001));if(dot(n,v)<0.)n=-n;
@@ -152,11 +218,11 @@ vec3 v=normalize(eye-world),n=normalize(N+vec3(.00001));if(dot(n,v)<0.)n=-n;
 
  // Porcelain ceramic, machined edge lines and inset inspection panels.
  if(m==35){
-  float c=x<2.17?1.652:2.684;
-  float dist=abs(x-c);
-  base=mix(bone,vec3(.097,.164,.185),smoothstep(.106,.11,dist));
-  if(abs(z-.39)<.022&&dist>.069)base=vec3(.18,.82,.92);
-  if(abs(z-.39)>.159)base=vec3(.41,.49,.53);
+  base=bone*.931;uv=vec2(x,y);
+  lines=seam(abs(x-.62)-.463,.006)+seam(abs(y-.431)-.18,.005);
+  if(abs(y-.298)<.01)base=vec3(.206,.451,.48);
+  if(abs(x-.62)<.30&&abs(y-.453)<.058)
+   base=stamp(base,decal(vec2((x-.62)/.55+.5,(.453-y)/.09+.5),vec4(.648,.463,.991,.523)),true);
   coating=1.;
  }
  if(m==20||m==21||m==22||m==23||m==24||m==27){
@@ -199,28 +265,117 @@ vec3 v=normalize(eye-world),n=normalize(N+vec3(.00001));if(dot(n,v)<0.)n=-n;
   }
   if((m==22||m==24)&&y<-.39)base*=.46;
  }
+ // Lighting is integrated in linear RGB. Unpolished alumina, clear
+ // glazing and the bare alloy rings share the same sun / Earth model.
  float vis=shade(n);
  float sun=dot(n,light);
- float exposure=(.22+.78*vis)*smoothstep(-.08,.62,sun);
- float sky=smoothstep(-.28,.68,n.y);
- vec3 fill=mix(vec3(.23,.34,.49),vec3(.43,.56,.72),smoothstep(-.876,-.32,n.y));
- fill=mix(fill,vec3(.62,.72,.85),sky);
- vec3 col=base*mix(fill,vec3(1.13,1.04,.91),exposure);
- col+=vec3(.041,.030,.015)*exposure;
- if(sun<-.35)col=mix(col,col*vec3(.79,.77,.87),.52);
- if(y<-.12&&x> -2.1&&x<3.42&&z<1.24&&m!=26)col*=.80;
- col=mix(col,vec3(.031,.021,.061),sat(lines*.25));
- float rim=1.-sat(dot(n,v));
+ float exposure=max(0.,sun)*vis;
+ float nv=max(.002,dot(n,v));
+ float rim=1.-min(1.,nv);
  vec3 refl=reflect(-v,n);
- if(m==4||m==16){
-  // Glossy, coherent dark visor with a reflected blue horizon and small warm sky glint.
-  float horizon=exp(-pow(abs((refl.y+.13)*5.5),2.));
-  float reflectsky=smoothstep(-.48,.57,refl.y);
-  col=mix(vec3(.028,.059,.088),vec3(.10,.24,.31),reflectsky);
-  col+=vec3(.15,.36,.43)*horizon;
-  col+=vec3(.62,.74,.81)*pow(sat(dot(refl,light)),20.)*.55;
-  col+=vec3(.09,.15,.19)*pow(rim,2.8);
+ float sky=smoothstep(-.84,.97,n.y);
+ bool alloy=m==29||m==30||m==31||m==34||m==2||m==7||m==25||m==6||m==15;
+ bool window=m==4||m==16;
+
+ if(m==27||alloy)uv=vec2(x,atan(y-.115,z-1.466)*.577);
+ float footprint=max(length(dFdx(uv)),length(dFdy(uv)));
+ float close=1.-smoothstep(.004,.031,footprint);
+ vec2 panels=uv*vec2(1.39,1.24);
+ float variation=hash(floor(panels));
+ float etch=hash(floor(uv*vec2(306.,16.)));
+ float grit=hash(floor(uv*384.));
+ float brush=(etch-.5)*close;
+ float specks=(grit-.5)*(1.-smoothstep(.0012,.007,footprint));
+ // Localized grime and recessed gaskets, kept at a fixed scale in object space.
+ if(coating>.5&&m!=27){
+  vec2 f=fract(panels);
+  vec2 gap=min(f,1.-f);
+  float lip=min(gap.x,gap.y);
+  float wear=exp(-lip*54.);
+  base*=1.-(.10+.055*variation+.08*brush)*wear;
+  base+=.034*seam(lip-.007,.0015);
+  if(m!=35){
+   float rivet=length(vec2(fract(f.x*6.+.5)-.5,(gap.y-.023)*6.));
+   base*=1.-.63*seam(rivet-.031,.014);
+   base+=.114*seam(rivet-.053,.009);
+  }
+  base*=1.+.04*specks+.023*brush;
  }
+ if(m==23){
+  float k=mod(x+1.96,1.032);
+  if(x>1.14&&obj.z>0.){
+   float rail=abs(z-.39)-.213;
+   base*=1.-.14*exp(-abs(rail)*32.)*(1.-smoothstep(.31,.36,abs(k-.516)));
+  }
+  float joint=min(k,1.032-k);
+  base*=1.-.36*exp(-joint*41.);
+  float latch=length(vec2(joint-.038,abs(z-.42)-.242));
+  base*=1.-.66*seam(latch-.012,.004);
+ }
+ if(m==27){
+  float axis=atan(y-.115,z-1.466);
+  float s=fract(axis*3.819718);
+  base*=.94+.075*hash(vec2(floor(axis*3.819718),floor(x*1.8)))+.068*brush;
+  base*=1.-.53*seam(min(s,1.-s),.009);
+  base*=1.-.39*seam(length(vec2((s-.09)*.166,abs(x-2.65)-.574))-.007,.003);
+  base*=1.-.25*exp(-abs(x-2.972)*36.);
+  if(x>3.6)base*=vec3(.79,.78,.74);
+ }
+ if(m==20||m==9){
+  float dist=length(vec2((y-.115)*.94,z-1.466))-.595;
+  base*=1.-.49*exp(-max(0.,dist)*6.)*smoothstep(1.,2.,x);
+  base*=1.-.36*exp(-max(0.,z-.91)*3.75);
+ }
+ if(m==9||((m==22||m==24)&&y<-.347)){
+  vec2 tile=vec2(x*.86,abs(n.y)>.57?z:y)*7.2;
+  tile.x+=.5*mod(floor(tile.y),2.);
+  base*=.74+.19*hash(floor(tile));
+  base*=1.-.53*grid(tile,.018);
+ }
+ base*=1.-.61*sat(lines);
+ if(alloy)base*=.94+.146*brush+.052*specks;
+ float metal=alloy?.87:(m==27?.56:0.);
+ float rough=alloy?.32:(m==27?.39:.66);
+ rough=clamp(rough+.063*(variation-.5)+.064*brush,.23,.89);
+ if(window){base=vec3(.035,.065,.103);rough=.144;}
+ vec3 albedo=pow(max(vec3(.001),base),vec3(2.2));
+ vec3 H=normalize(light+v);
+ float nh=sat(dot(n,H)),vh=sat(dot(v,H));
+ vec3 F0=mix(vec3(window?.062:.034),albedo,metal);
+ vec3 F=F0+(1.-F0)*pow(1.-vh,5.);
+ float a2=rough*rough*rough*rough;
+ float dd=nh*nh*(a2-1.)+1.;
+ float D=a2/(3.141593*dd*dd+.00001);
+ float k=(1.+rough)*(1.+rough)*.125;
+ float nl=sat(sun);
+ float G=.25/((nv*(1.-k)+k)*(nl*(1.-k)+k));
+ vec3 irradiance=vec3(2.36,2.13,1.82)*exposure;
+ vec3 ambient=mix(vec3(.062,.094,.139),vec3(.19,.24,.308),sky);
+ if(y<-.12&&x> -2.1&&x<3.42&&z<1.24&&m!=26)ambient*=.61;
+ if(m==27)ambient*=.83+.17*smoothstep(1.,1.5,z);
+ vec3 energy=albedo*(1.-metal)*(ambient+irradiance*(1.-F));
+ energy+=min(vec3(2.2),D*G*F*irradiance);
+ if(alloy||window||m==27){
+  float roll=dot(refl,vec3(.13,.986,-.103));
+  float limb=exp(-abs(roll+.27)/(window?.018:.133));
+  float facing=1.-smoothstep(-.36,-.15,roll);
+  vec2 eUV=vec2(.765+.15*refl.x+.05*refl.z+spinMap,.411+.136*roll);
+  float fog=textureLod(mirrorClouds,eUV,window?1.8:4.4).r;
+  vec3 planet=mix(vec3(.054,.111,.214),vec3(.63,.699,.77),fog);
+  vec3 env=mix(vec3(.021,.034,.057),planet,facing)+vec3(.116,.252,.401)*limb;
+  env+=vec3(.22,.258,.289)*smoothstep(.6,1.,roll);
+  vec3 grazing=F0+(max(vec3(1.-rough),F0)-F0)*pow(rim,5.);
+  energy+=env*grazing*(window?1.52:.79);
+  if(window){
+   energy+=vec3(.003,.012,.022)+vec3(.21,.147,.079)*pow(sat(dot(refl,light)),22.)*vis;
+   energy+=vec3(.147,.299,.373)*smoothstep(.0,.53,refl.y)*(.076+.924*fog)*.54;
+  }
+ }else{
+  energy+=vec3(.023,.033,.049)*pow(rim,4.)*sky;
+ }
+ // Filmic shoulder. Preserve the value differences in sunlit white paint.
+ vec3 linearRGB=max(energy,vec3(.00003));
+ vec3 col=pow((linearRGB*(1.+.16*linearRGB))/(1.+.9*linearRGB),vec3(1./2.2));
  if(m==8&&x>1.401&&x<1.52){
   float a=atan(y-.115,z-1.466),r=length(vec2(y-.115,z-1.466));
   col+=vec3(.116,.166,.22)*(seam(r-.442,.009)+seam(r-.29,.01)+seam(r-.121,.017));
@@ -249,56 +404,70 @@ vec3 v=normalize(eye-world),n=normalize(N+vec3(.00001));if(dot(n,v)<0.)n=-n;
   col=mix(dormant,litDisc,(.245+power*.67)*(1.-smoothstep(0.,.26,joints.x)))+vec3(.62,.91,1.35)*sqrt(power)*exp(-r*r*6.);
  }
  if(m==32)col=mix(vec3(.20,.48,.54),vec3(.24,.70,.83),1.-smoothstep(0.,.4,joints.x));
- if(m==29||m==31||m==34){
-  float goldbounce=smoothstep(4.9,5.34,x);
-  col+=vec3(.19,.083,.022)*goldbounce*(.20+.80*pow(rim,1.4));
-  float phi=atan(obj.y-.115,abs(obj.z)-1.466);
-  float env=pow(sat(.5+.5*reflect(-v,n).y),3.);
-  col+=vec3(.34,.43,.49)*env*(m==31?.48:.90);
-  col+=vec3(.46,.39,.27)*pow(sat(dot(refl,light)),20.)*.65*vis;
-  col+=vec3(.17,.22,.27)*pow(rim,2.8);
- }
- if(m==15){col+=vec3(.25,.145,.026)+vec3(.48,.30,.055)*pow(sat(dot(refl,light)),12.);}
- if(m==7||m==2||m==25)col+=vec3(.554,.407,.261)*vis*smoothstep(.844,.86,dot(refl,light));
-
- float glint=pow(rim,4.)*smoothstep(-.48,.64,sun)*vis;
- col+=glint*vec3(.43,.31,.18);
- if(m==27||m==21||coating>.5){
-  col+=vec3(.18,.24,.32)*smoothstep(.68,1.,rim)*smoothstep(.25,1.,-sun);
-  col+=vec3(.31,.34,.37)*pow(sat(dot(refl,light)),18.)*vis;
- }
-
- if(coating>.5){
-  float band=exp(-abs(refl.y+.165)*18.);
-  col*=mix(vec3(.65,.711,.788),vec3(.995,.985,.976),.18+.82*exposure);
-  col+=vec3(.113,.216,.274)*band*(.31+.69*rim);
-  col+=vec3(.13,.22,.26)*pow(rim,3.);
-  col*=1.-sat(lines)*.48;
-  if(m==20)col*=1.-.41*exp(-abs(z-1.53)*2.4);
- }
- if(m==27||m==29||m==34||m==30){
-  float phi=atan(y-.115,z-1.466);
-  float k=fract(phi*3.82);
-  float strip=exp(-abs(refl.y+.33)*7.);
-  col*=vec3(.64,.72,.79)*(.83+.17*smoothstep(.0,.26,k));
-  col+=vec3(.31,.456,.595)*strip;
-  if(x>4.18)col+=vec3(.322,.183,.079)*pow(.5+.5*refl.y,12.);
+ if(m==15)col+=vec3(.27,.133,.021);
+ if(m==22||m==24){
+  if(x< -4.57&&y>-.19){
+   float hit=seam(x+5.84,.006)+seam(x+6.87,.007)+seam(x+4.92,.004);
+   col*=1.-hit*.48;
+   if(z>.42&&x> -5.85&&x< -5.19&&y>-.09&&y<-.024){
+    col=mix(vec3(.04,.084,.106),vec3(.24,.65,.78),step(.79,fract(x*19.)));
+   }
+  }
  }
  if(m==4){
-  col=vec3(.012,.042,.062)+vec3(.028,.125,.162)*smoothstep(.09,.37,refl.y);
-  col+=vec3(.23,.515,.691)*exp(-abs(refl.y-.25)*7.);
-  col+=vec3(.89,.626,.31)*pow(sat(dot(refl,light)),12.);
-  col+=vec3(.32,.67,.772)*pow(rim,3.);
+  vec2 u=world.xz;
+  float seal=seam(u.x+5.246,.009)+seam(u.x+4.814,.009)+seam(abs(u.y)-.236,.004);
+  col*=1.-.62*sat(seal);
+  col+=vec3(.14,.41,.53)*grid(u*vec2(31.,26.),.004)*.144;
+ }
+ if(drone0.y>0.){
+  float reflectivity=m==4?.63:.08;
+  for(int j=0;j<10;j++){
+   vec3 vj=helpers[j]-world;
+   float h=dot(vj,light);
+   float dist=length(vj);
+   float radius=length(vj-light*max(.0,h));
+   float castShade=(1.-smoothstep(.031,.06+.04*min(2.,dist),radius))*smoothstep(0.,.055,h);
+   float occlusion=1.-smoothstep(.05,.305,dist);
+   col*=1.-.32*castShade-.33*occlusion;
+  }
+  col=probeLight(col,refl,drone0,reflectivity);
+  col=probeLight(col,refl,drone1,reflectivity);
+  col=inspectSurface(col,drone0,sweep0,false);
+  col=inspectSurface(col,drone1,sweep1,true);
  }
  col+=vec3(.006,.013,.022);
  float grain=hash(gl_FragCoord.xy);
  col+=(grain-.5)*.004;
- col=col/(1.+.09*col);
- col*=mix(vec3(.634,.708,.886),vec3(1.),day);
+ col=col/(1.+.033*col);
+ col*=mix(vec3(.775,.835,.954),vec3(1.),day);
  if(m==28||m==32)col*=1.+1.84*power;
  if(x>3.45){
   float glow=smoothstep(3.45,5.37,x)*exp(-abs(z-1.466)*1.32);
   col+=vec3(.087,.421,.795)*power*glow*(.49+.12*sin(time*32.6));
+ }
+ // The repair strip follows the wing. The unfinished joint is visible before the pass.
+ if(m==20&&obj.z>0.){
+  vec2 u=world.xz-vec2(3.113,2.635);
+  float crossline=u.y-u.x*.19;
+  float edge=abs(crossline);
+  if(u.x>-.053&&u.x<.802&&edge<.089){
+   float zone=1.-smoothstep(.069,.074,edge);
+   col*=1.-zone*.17;
+   col*=1.-seam(edge-.069,.003)*.74;
+   col*=1.-seam(edge-.077,.0018)*.56;
+   col+=vec3(.163,.188,.201)*seam(edge-.064,.0015);
+   float rivet=length(vec2(fract((u.x+.016)*10.)-.5,(edge-.046)*10.));
+   col*=1.-seam(rivet-.068,.032)*.79;
+   col*=1.-.41*seam(crossline,.0047);
+   col*=1.-.25*exp(-edge*91.)*(.6+.4*hash(floor(world.xz*109.)));
+  }
+  vec2 mark=vec2((u.x-.17)/.32+.5,(crossline+.128)/.059+.5);
+  col=stamp(col,decal(mark,vec4(.648,.463,.991,.523)),true);
+ }
+ if(arc.w>0.){
+  float falloff=exp(-length(world-arc.xyz)*9.85);
+  col+=vec3(.31,.58,.916)*arc.w*falloff*(.6+.4*abs(n.y));
  }
  frag=vec4(col,1.);
 }

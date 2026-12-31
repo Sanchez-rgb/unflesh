@@ -18,10 +18,13 @@ void main(){
   vec2 axis=vec2(.02,side*.915);
   mat2 turn=rot(side*joints.x*2.115);
   p.yz=turn*(p.yz-axis)+axis;N.yz=turn*N.yz;
- }else if(r>=4){
-  float a=(r==4||r==6)?locks.x:locks.y;
-  p.y+=smoothstep(0.,.18,a)*.026;
-  p.x+=(r<6?-1.:1.)*.153*smoothstep(.1,1.,a);
+ }else if(r==4){
+  vec2 pin=vec2(.655,.776);
+  mat2 openHatch=rot(-2.32*locks.x);
+  p.yz=openHatch*(p.yz-pin)+pin;
+  mat2 turn=rot(joints.x*2.115);
+  p.yz=turn*(p.yz-vec2(.02,.915))+vec2(.02,.915);
+  N.yz=turn*openHatch*N.yz;
  }else if(r==3){
   mat2 tilt=rot(-1.21*joints.y);
   p.x=(p.x+1.505)*.72-1.505;
@@ -30,6 +33,7 @@ void main(){
  }
  // Graphic sculpture pass: more elongated, lowered and softly tapered.
  float breadth=mix(.83,1.03,smoothstep(.85,3.6,abs(p.z)));
+ p.y+=smoothstep(4.83,7.89,-p.x)*.14;
  p=vec3(p.x*1.19+smoothstep(4.7,7.9,-p.x)*.76,p.y*.83,p.z*breadth);
  N=normalize(N/vec3(1.19,.83,breadth)+vec3(.000001));
  world=p;

@@ -11,8 +11,8 @@ float noise(vec2 p){
  return mix(mix(h(a),h(a+vec2(1.,0.)),b.x),mix(h(a+vec2(0.,1.)),h(a+vec2(1.)),b.x),b.y);
 }
 void main(){
- vec3 blue=vec3(.061,.296,.712);
- vec3 cyan=vec3(.137,.765,1.04);
+ vec3 blue=vec3(.094,.263,.512);
+ vec3 cyan=vec3(.231,.562,.858);
  vec3 white=vec3(1.28,1.22,1.);
  float power=thrust;
  if(part==1){
@@ -30,7 +30,7 @@ void main(){
  float extent=4.8+power*15.4;
  float v=x/extent;
  float jitter=noise(vec2(x*.795-t*.66,seed*9.25+ray.y*4.))-.5;
- float r=ray.y-jitter*(.115+.29*v)*smoothstep(0.,2.,x);
+ float r=ray.y-jitter*(.072+.21*v)*smoothstep(0.,2.,x);
  vec2 p=vec2(x*1.21-t+seed*7.6,r*11.+seed);
  float turb=noise(p)*.55+noise(p*vec2(2.6,1.97)+41.)*.3+noise(p*vec2(4.3,3.2))*.15;
  float width=.308+.109*(1.-exp(-x*.54))+.28*v;
@@ -44,12 +44,12 @@ void main(){
  float spark=exp(-abs(y-.835)*6.)*exp(-x*.55);
  float wave=.5+.5*sin(5.67*x-1.04*t+seed*.51+turb*.86);
  vec3 result=white*(.79+.25*power)*core*(.63+.34*turb+.79*cell);
- result+=cyan*jet*(.21+.63*turb+.16*wave+.48*cell)+blue*outer*(.49+.83*turb);
+ result+=cyan*jet*(.21+.63*turb+.16*wave+.48*cell)+blue*outer*(.39+.67*turb);
  result+=vec3(1.,.45,.187)*exp(-x*1.68)*exp(-y*y*1.94);
  result+=vec3(.41,.73,1.)*spark*wave;
  result+=blue*exp(-r*r*1.82-x*.273)*.26;
  float filament=exp(-abs(y-(.79+.32*turb+.12*wave))*16.)*exp(-x*.29);
- result+=cyan*.54*filament+vec3(.329,.157,.74)*outer*.41*(1.-cell);
+ result+=cyan*.54*filament+vec3(.215,.139,.435)*outer*.41*(1.-cell);
  result*=energy*pow(max(.00001,power),.64)*(1.-smoothstep(.54,1.,v));
  frag=vec4(result,0.);
 }

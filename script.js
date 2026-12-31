@@ -5,6 +5,7 @@ const input=$('#brief'), service=$('#service'), statusLine=$('#status');
 let zh=false,selected=0,live=null,inView=true,view='';
 const copy=(en,cn)=>zh?cn:en;
 const title=document.title;
+$('[data-yard]').onclick=()=>location.href='flight/?inspect=1&lang='+copy('en','zh');
 function flightLinks(){
  all('[data-flight-link]').forEach(a=>a.href='flight/?lang='+copy('en','zh'));
  $('[data-launch]').href='flight/?launch=1&lang='+copy('en','zh');
@@ -60,7 +61,7 @@ function gpu(){
 const canRender=location.protocol!=='file:'&&gpu();
 function embed(url,label){const frame=document.createElement('iframe');frame.src=url;frame.title=label;frame.allowFullscreen=true;return frame}
 if(canRender&&!navigator.connection?.saveData){
- live=embed('flight/?v=flight11&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
+ live=embed('flight/?v=flight12&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
  scene.append(live);
  setTimeout(()=>{if(!scene.classList.contains('live'))fallback()},14000);
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;pauseHero()}).observe(scene);

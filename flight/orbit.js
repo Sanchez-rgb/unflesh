@@ -80,12 +80,12 @@ class Orbit {
   const v=source.slice(),t=this.clock;
   const push=this.lag*2.74*amount;
   const shake=amount*(.039*this.acceleration+.16*Math.abs(this.lagV));
-  v[0]+=amount*2.6*Math.sin(t*.43)+push*7.5;
-  v[1]+=amount*1.4*Math.sin(t*.59)-push*3.7;
-  v[2]+=amount*1.04*Math.sin(t*.93)+push*3.5+.36*shake*Math.sin(t*53.);
+  v[0]+=amount*2.6*Math.sin(t*.43)+push*3.8;
+  v[1]+=amount*1.4*Math.sin(t*.59)-push*2.5;
+  v[2]+=amount*1.04*Math.sin(t*.93)+push*.51+.36*shake*Math.sin(t*53.);
   v[1]+=shake*(.125*Math.sin(t*72.)+.088*Math.sin(t*42.));
   v[3]*=1+push*.048;
-  v[4]+=.96*push;
+  v[4]+=.58*push;
   v[5]+=.04*amount*Math.sin(t*1.2)+push*.12;
   return v;
  }

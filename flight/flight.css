@@ -175,6 +175,12 @@ h1{font-size:clamp(23px,2.65vw,57px);font-weight:600;letter-spacing:.006em}
 #bay{font-weight:530}
 #bay:hover,.views button:hover,#reset:hover{background:#1e3446}
 #bay:disabled,.views button:disabled{opacity:.5;cursor:default}
+body.service #detail{letter-spacing:.045em;background:#071420bf;border-left:2px solid #8be4fe;padding:6px 12px;line-height:1.25}
+body.service #hint{color:#fff;background:#06131cc4;padding:6px 12px}
+body.service .caption h1{display:none}
+body.service #sound[aria-pressed=true]{color:#93e8ff}
+@media(max-width:480px){body.service #reel{display:none}body.service footer{gap:8px}body.service #detail{font-size:10px}}
+@media(max-height:570px){body.service #hint{display:block;font-size:10px}body.service footer{gap:5px}}
 #inspect[aria-pressed=true]{opacity:1;color:var(--ice)}
 .strip{color:#c9e0ec;gap:24px;font:12px/1.5 Consolas,monospace;letter-spacing:.04em}
 .strip b{color:#fff;font-weight:520}
