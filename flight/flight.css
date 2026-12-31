@@ -189,3 +189,9 @@ body.service #sound[aria-pressed=true]{color:#93e8ff}
 @media(max-width:480px){.strip{max-width:calc(100% - 125px);letter-spacing:0;font-size:10px}#meters{white-space:normal}.views button{padding-inline:8px}#hint{font-size:11px}.verbs{gap:5px}#watch{padding:0 14px;min-height:36px}.clock button{padding-inline:8px}.numbers b{font-size:13px}.numbers{font-size:10px}.earth-credit{opacity:.63}#velocity:before,#alt:before{font-size:9px;margin-right:7px}}
 @media(max-width:360px){.views button{padding-inline:5px}.caption h1{font-size:18px}.clock button{padding-inline:6px}#detail{letter-spacing:-.5px}}
 @media(max-height:570px){.strip{left:19px;font-size:10px;gap:4px}#close{top:10px}.views button{padding-inline:6px}#detail{display:none}}
+
+/* Contact route on the standalone viewer; no changes to the spacecraft. */
+#commission{font-size:12px;letter-spacing:-.01em;justify-content:flex-start;min-height:34px;color:#b9d8ff;width:fit-content;pointer-events:auto;text-shadow:0 1px 12px #020307}
+#commission:hover{color:#fff}
+@media(max-width:520px){#commission{font-size:10px;max-width:150px;min-height:26px}}
+@media(max-height:570px){#commission{display:none}}

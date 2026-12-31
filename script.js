@@ -18,6 +18,9 @@ function language(isChinese){
  messages.forEach(([e,en])=>e.textContent=copy(en,e.dataset.zh));
  $('#lang span').textContent=copy('中文','EN');
  flightLinks();
+ syncCases();
+ $('#timeline').placeholder=copy('e.g. within two weeks','例：两周内');
+ $('#budget').placeholder=copy('Currency and range','货币及预算范围');
  $('#lang').ariaLabel=copy('切换中文','Switch to English');
  $('#close').ariaLabel=copy('Close','关闭');
  input.placeholder=copy('What would you like people to see or do?','希望访客看到什么，或者完成什么操作？');
@@ -27,10 +30,26 @@ function language(isChinese){
 let pref;
 try{pref=localStorage.getItem('unflesh-language')}catch{}
 language(new URLSearchParams(location.search).get('lang')==='zh'||(!location.search.includes('lang=en')&&pref==='zh'));
+const requestedService=new URLSearchParams(location.search).get('service');
+if(['web','motion','tools'].includes(requestedService))service.value=requestedService;
 $('#lang').onclick=()=>{
  language(!zh);
  if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('lang',copy('en','zh'));history.replaceState(null,'',u)}
 };
+function syncCases(){
+ all('[data-case]').forEach(root=>{
+  const active=root.querySelector('[data-stage][aria-pressed="true"]');if(!active)return;
+  const image=root.querySelector('.case-image'), note=root.querySelector('.case-note');
+  if(image.getAttribute('src')!==active.dataset.image)image.src=active.dataset.image;
+  image.alt=copy(active.dataset.alt,active.dataset.altZh);root.dataset.format=active.dataset.format;
+  note.textContent=copy(active.dataset.note,active.dataset.noteZh);
+ });
+}
+all('[data-stage]').forEach(button=>button.onclick=()=>{
+ const root=button.closest('[data-case]');
+ root.querySelectorAll('[data-stage]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+ syncCases();
+});
 function tell(payload){if(live?.contentWindow&&location.origin!=='null')live.contentWindow.postMessage(payload,location.origin)}
 function pauseHero(){tell({paused:!inView||dialog.open||document.hidden})}
 all('[data-daybreak-mode]').forEach(b=>b.onclick=()=>{all('[data-daybreak-mode]').forEach(x=>x.setAttribute('aria-pressed',String(b.dataset.daybreakMode==='4'?x.dataset.daybreakMode==='0':x===b)));tell({daybreakMode:Number(b.dataset.daybreakMode)})});
@@ -79,7 +98,7 @@ function show(id){
  if(!dialog.open)dialog.showModal();
  pauseHero();
  if(['camera','assembly','rings'].includes(id)){
-  const frame=embed(id==='camera'?'orbital.html':id+'.html'+(zh?'?zh':''),label);
+  const frame=embed(id==='camera'?'orbital.html?v=portfolio13&lang='+copy('en','zh'):id+'.html'+(zh?'?zh':''),label);
   frame.addEventListener('load',()=>{
     try{
      const w=frame.contentWindow;
@@ -98,7 +117,7 @@ function show(id){
  }
  $('#close').focus({preventScroll:true});
 }
-all('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+all('[data-view]').forEach(b=>b.onclick=()=>{if(b.hasAttribute('data-camera-open'))selected=Number($('[data-case=\"camera\"] [data-stage][aria-pressed=\"true\"]').dataset.stage)||0;show(b.dataset.view)});
 alt.onclick=()=>show(view==='camera'?'film':'camera');
 $('#close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
@@ -111,10 +130,13 @@ function getBrief(){
  const txt=input.value.trim();
  input.setCustomValidity(txt?'':copy('Please add a short description.','请先写下项目简述。'));
  if(!input.reportValidity())return;
- return [copy('Hi Stellar,','你好，Stellar！'),'',service.selectedOptions[0].textContent,txt].join('\n');
+ const timeline=$('#timeline').value.trim(), budget=$('#budget').value.trim();
+ const meta=[timeline&&copy('Target date: ','交付期：')+timeline,budget&&copy('Budget: ','预算：')+budget].filter(Boolean);
+ return [copy('Hi Stellar,','你好，Stellar！'),'',service.selectedOptions[0].textContent,...meta,'',txt].join('\n');
 }
 input.oninput=()=>{input.setCustomValidity('');statusLine.textContent=copy(messages.find(([e])=>e===statusLine)[1],statusLine.dataset.zh)};
 service.onchange=input.oninput;
+$('#timeline').oninput=$('#budget').oninput=input.oninput;
 $('#brief-form').onsubmit=e=>{
  e.preventDefault();
  const text=getBrief();if(!text)return;

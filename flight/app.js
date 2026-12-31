@@ -76,6 +76,7 @@ function caption(){
 }
 function syncAddress(remember=false){
  $('#home').href='../?lang='+tr('en','zh');
+ $('#commission').href='../?lang='+tr('en','zh')+'&service=motion#contact';
  if(remember&&!embedded&&location.protocol!=='file:'){
   const u=new URL(location.href);u.searchParams.delete('look');u.searchParams.set('lang',tr('en','zh'));history.replaceState(null,'',u);
  }
