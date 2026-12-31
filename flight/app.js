@@ -27,6 +27,7 @@ function caption(){
  $('#speed').textContent=flight.rate+'×';
  if(crewTime>=0)hint.textContent=crewTime<1.1?tr('Opening drone bays','机背舱门开启'):crewTime<4.16?tr('Pair deployed','巡检球出舱'):crewTime<7.32?tr('Scanning canopy and engine','扫描座舱和引擎'):crewTime<10.5?tr('Returning to cradle','巡检球返航入舱'):tr('Securing hatches','闭合舱门');
  inspect.setAttribute('aria-pressed',crewTime>=0);
+ if(crewTime>=0&&autoCrew)$$('.view').forEach(b=>b.setAttribute('aria-pressed','false'));
  inspect.disabled=openBay||deploy>0||crewTime>=0;
  bay.disabled=crewTime>=0;
  $$('.view')[3].disabled=crewTime>=0;
@@ -63,14 +64,14 @@ function animatePanel(){
  const title=t<2.38?tr('HANGAR   /   IGNITION','机库   /   点火'):t<6.91?tr('RAIL   /   RELEASE','导轨   /   加速'):t<13.13?tr('FREE FLIGHT','脱离空间站'):t<24.73?tr('HULL INSPECTION','机体巡检'):tr('ORBIT INSERTION','入轨');
  $('#phase').textContent=title;
  $('#meters').textContent=tr('REL  ','相对空间站 ')+sample[1].toFixed(1)+' m/s  ·  '+tr('ECI  ','地心 ')+Math.hypot(sample[10],sample[11]).toFixed(3)+' km/s';
- $('#thrust').textContent=tr('ACC  ','推力加速度 ')+sample[2].toFixed(1)+' m/s²';
+ $('#thrust').textContent=tr('ACC  ','切向加速度 ')+sample[2].toFixed(1)+' m/s²';
  movieTick=requestAnimationFrame(animatePanel);
 }
 function play(launch,auto=false){
  ride=launch;
  const src=ride?'porcelain-launch.mp4':'daybreak.mp4';
  video.poster=ride?'porcelain-launch.jpg':'cinema.jpg';
- video.src=src+"?p=10";video.muted=auto||!ride;
+ video.src=src+"?p=11";video.muted=auto||!ride;
  $('#close span').textContent=ride?tr('Skip','跳过'):tr('Close','关闭');
  $('.strip').hidden=!ride;
  movie.showModal();watching=true;video.play().catch(()=>{video.muted=true;video.play().catch(()=>{})});
@@ -108,7 +109,7 @@ function camera([pan,pitch,bank,range,...center],ratio){
  return [eye,columns(scale(x,q/ratio),scale(y,q),sum(scale(z,-1.00143),[0,0,0,-.200143]),scale(z,-1))];
 }
 async function asset(name){
- const r=await fetch(name+"?p=10");if(!r.ok)throw Error(name);
+ const r=await fetch(name+"?p=11");if(!r.ok)throw Error(name);
  return name.endsWith('.bin')?r.arrayBuffer():r.text();
 }
 async function start(){
@@ -128,7 +129,7 @@ async function start(){
   if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const loc={};return {bind:()=>gl.useProgram(p),u:n=>loc[n]??=gl.getUniformLocation(p,n)};
  }
- const readImg=async url=>{const im=new Image();im.src=url+"?p=10";await im.decode();return im};
+ const readImg=async url=>{const im=new Image();im.src=url+"?p=11";await im.decode();return im};
  const [v,f,skyF,pv,pf,data,paint,cloudImg,landImg,cityImg]=await Promise.all([...['ship.vert','ship.frag','sky.frag','plume.vert','plume.frag','daybreak.bin'].map(asset),readImg('livery.png'),readImg('clouds.webp'),readImg('daymap.webp'),readImg('nightmap.webp')]);
  const crew=new Crew(gl,program,await asset('crew.vert'),await asset('crew.frag'));
  const ship=program(v,f),depth=program(v,'void main(){}'),flame=program(pv,pf);
@@ -162,7 +163,7 @@ async function start(){
  });
  [ship,depth].forEach((pr,i)=>{pr.bind();gl.uniformMatrix4fv(pr.u('LVP'),false,lightVP);gl.uniform1i(pr.u('pass'),i)});
  ship.bind();gl.uniform1i(ship.u('shadowMap'),0);gl.uniform1i(ship.u('paint'),1);gl.uniform3fv(ship.u('light'),sun);
- sky.bind();gl.uniform1i(sky.u('clouds'),2);gl.uniform1i(sky.u('land'),3);gl.uniform1i(sky.u('city'),4);
+ sky.bind();gl.uniform1i(sky.u('lunar'),route.get('sky')==='moon'?1:0);gl.uniform1i(sky.u('clouds'),2);gl.uniform1i(sky.u('land'),3);gl.uniform1i(sky.u('city'),4);
  let lastDep=-1,lastLocks="";
  function render(pose,t){
   const w=canvas.width,h=canvas.height,[eye,VP]=camera(pose,w/h);
@@ -253,8 +254,8 @@ async function start(){
  }
  boost.onclick=burn;
  inspect.onclick=()=>{
-  if(crewTime>=0)return
-  mode(0);crewTime=0;autoCrew=true;paused=false;idle=false;flight.pulse=0;caption();
+  if(crewTime>=0)return;
+  mode(0);crewTime=0;autoCrew=true;flight.intro=false;paused=false;idle=false;flight.pulse=0;caption();
  };
  pause.onclick=()=>{paused=!paused;caption();dirty=true};
  speedBtn.onclick=()=>{flight.speed=flight.speed===1?24:flight.speed===24?120:1;paused=false;caption();dirty=true};
@@ -311,7 +312,7 @@ async function start(){
     crewTime+=dt;
     if(crewTime>=Crew.duration){
      crewTime=-1;
-     if(autoCrew&&!map)mode(0);
+     if(autoCrew&&!map)mode(0);autoCrew=false;
      caption();
     }
    }
@@ -348,7 +349,7 @@ async function start(){
    const a=Crew.shot(crewTime,ratio);
    a[0]+=360*Math.round((pose[0]-a[0])/360);goal=a;
   }
-  const blend=reduced||autoCrew&&!map?1:1-Math.exp(-dt*(current===-1?21:5.65));
+  const blend=reduced||autoCrew&&!map&&crewTime>.46?1:autoCrew&&!map?1-Math.exp(-dt*11.):1-Math.exp(-dt*(current===-1?21:5.65));
   pose=pose.map((q,i)=>{
    const d=goal[i]-q;
    if(Math.abs(d)<.00015)return goal[i];
@@ -374,6 +375,7 @@ async function start(){
   crewTime=-1;openBay=false;deploy=0;paused=false;mode(0);pose=goal.slice();dirty=true;
  };
  if(carry)enterOrbit();
+ if(route.has('inspect')&&!reduced&&!embedded&&!watching)inspect.click();
  frame(performance.now());
 }
 function fail(err){

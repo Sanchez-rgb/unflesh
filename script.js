@@ -60,7 +60,7 @@ function gpu(){
 const canRender=location.protocol!=='file:'&&gpu();
 function embed(url,label){const frame=document.createElement('iframe');frame.src=url;frame.title=label;frame.allowFullscreen=true;return frame}
 if(canRender&&!navigator.connection?.saveData){
- live=embed('flight/?v=clean-sky10&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
+ live=embed('flight/?v=flight11&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
  scene.append(live);
  setTimeout(()=>{if(!scene.classList.contains('live'))fallback()},14000);
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;pauseHero()}).observe(scene);

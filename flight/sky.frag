@@ -1,6 +1,7 @@
 out vec4 frag;
 uniform highp sampler2D land,city,clouds;
 uniform vec2 res;
+uniform bool lunar;
 uniform float time;
 uniform vec4 orbit; // normalized radial axis, altitude in km, planet spin
 uniform vec4 lens;  // bearing, roll, elevation, orbital map distance
@@ -35,6 +36,25 @@ vec3 stars(vec3 d){
  vec3 s=vec3(.006,.008,.021)+vec3(.56,.735,1.)*dust*.86;
  float halo=max(0.,dot(d,sun));
  return s+vec3(1.,.576,.35)*(.21*pow(halo,45.)+.47*pow(halo,720.)+2.*pow(halo,6200.));
+}
+// Art-directed apparent angular sizes for the Moon and a distant conjunction.
+float rock(vec3 n){
+ vec2 a=vec2(atan(n.x,n.z),asin(clamp(n.y,-1.,1.)))*9.;
+ vec2 f=fract(a);f=f*f*(3.-2.*f);
+ vec2 i=floor(a);
+ return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);
+}
+vec3 body(vec3 bg, vec2 at,float r,vec3 hue,float phase){
+ vec2 xy=at/r;
+ float d=length(xy);
+ if(d>1.15)return bg;
+ vec3 n=vec3(xy,sqrt(max(.0,1.-dot(xy,xy))));
+ float l=dot(n,normalize(vec3(.79,.36,phase)));
+ float craters=.695+.315*rock(n)+.13*rock(n*2.14)+.093*rock(n*5.);
+ vec3 c=hue*craters*(.105+.991*max(.0,l));
+ c+=vec3(.07,.113,.192)*pow(1.-n.z,3.);
+ float width=clamp(1.22/(r*res.y),.001,.54);
+ return mix(bg,c,1.-smoothstep(1.-width,1.+width,d));
 }
 void main(){
  vec2 ndc=(gl_FragCoord.xy-.5*res)/res.y;
@@ -127,7 +147,20 @@ void main(){
   else color+=vec3(1.,.59,.18)*.82*exp(-abs(dist-4.)*1.34);
  }
  if(!farview){
-  // Clean sky: no illustrative moons or decorative planetary alignment.
+  float trackAngle=atan(orbit.y,orbit.x);
+  // The lunar crescent and star group share a distant direction.
+  vec3 axis=normalize(vec3(-.265,.135,1.));
+  float dl=dot(ray,axis);
+  if(lunar&&tc>=1.e6&&dl>.93){
+   vec3 rt=normalize(cross(vec3(1.,0.,0.),axis)),up=cross(axis,rt);
+   vec2 m=vec2(dot(ray,rt),dot(ray,up));
+   color=body(color,m,.017,vec3(.88,.913,.941),-.39);
+   for(int k=1;k<=3;k++){
+    float i=float(k);
+    float dis=length(m-vec2(-.071*i,.032*i-.003*i*i));
+    color+=vec3(.84,.88,1.)*(.85*exp(-dis*984.)+.047*exp(-dis*155.));
+   }
+  }
   // Lens scatter at the daybreak limb, partially obscured by the globe.
   vec3 sol=normalize(vec3(-.391,.22,.89));
   float dis=length(ray-sol);
