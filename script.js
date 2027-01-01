@@ -1,158 +1,263 @@
-'use strict';
-const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
-const scene=$('#scene'), dialog=$('dialog'), media=$('#media'), alt=$('#alternative');
-const input=$('#brief'), service=$('#service'), statusLine=$('#status');
-let zh=false,selected=0,live=null,inView=true,view='';
-const copy=(en,cn)=>zh?cn:en;
-const title=document.title;
-$('[data-yard]').onclick=()=>location.href='flight/?inspect=1&lang='+copy('en','zh');
-function flightLinks(){
- all('[data-flight-link]').forEach(a=>a.href='flight/?lang='+copy('en','zh'));
- $('[data-launch]').href='flight/?launch=1&lang='+copy('en','zh');
-}
-const messages=all('[data-zh]').map(e=>[e,e.textContent]);
-function language(isChinese){
- zh=isChinese;tell({chinese:zh});
- document.documentElement.lang=zh?'zh-CN':'en';
- document.title=copy(title,'Unflesh Studio — 交互网站与三维体验');
- messages.forEach(([e,en])=>e.textContent=copy(en,e.dataset.zh));
- $('#lang span').textContent=copy('中文','EN');
- flightLinks();
- syncCases();
- $('#timeline').placeholder=copy('e.g. within two weeks','例：两周内');
- $('#budget').placeholder=copy('Currency and range','货币及预算范围');
- $('#lang').ariaLabel=copy('切换中文','Switch to English');
- $('#close').ariaLabel=copy('Close','关闭');
- input.placeholder=copy('What would you like people to see or do?','希望访客看到什么，或者完成什么操作？');
- input.setCustomValidity('');
- try{localStorage.setItem('unflesh-language',copy('en','zh'))}catch{}
-}
-let pref;
-try{pref=localStorage.getItem('unflesh-language')}catch{}
-language(new URLSearchParams(location.search).get('lang')==='zh'||(!location.search.includes('lang=en')&&pref==='zh'));
-const requestedService=new URLSearchParams(location.search).get('service');
-if(['web','motion','tools'].includes(requestedService))service.value=requestedService;
-$('#lang').onclick=()=>{
- language(!zh);
- if(location.protocol!=='file:'){const u=new URL(location.href);u.searchParams.set('lang',copy('en','zh'));history.replaceState(null,'',u)}
-};
-function syncCases(){
- all('[data-case]').forEach(root=>{
-  const active=root.querySelector('[data-stage][aria-pressed="true"]');if(!active)return;
-  const image=root.querySelector('.case-image'), note=root.querySelector('.case-note');
-  if(image.getAttribute('src')!==active.dataset.image)image.src=active.dataset.image;
-  image.alt=copy(active.dataset.alt,active.dataset.altZh);root.dataset.format=active.dataset.format;
-  note.textContent=copy(active.dataset.note,active.dataset.noteZh);
- });
-}
-all('[data-stage]').forEach(button=>button.onclick=()=>{
- const root=button.closest('[data-case]');
- root.querySelectorAll('[data-stage]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
- syncCases();
-});
-function tell(payload){if(live?.contentWindow&&location.origin!=='null')live.contentWindow.postMessage(payload,location.origin)}
-function pauseHero(){tell({paused:!inView||dialog.open||document.hidden})}
-all('[data-daybreak-mode]').forEach(b=>b.onclick=()=>{all('[data-daybreak-mode]').forEach(x=>x.setAttribute('aria-pressed',String(b.dataset.daybreakMode==='4'?x.dataset.daybreakMode==='0':x===b)));tell({daybreakMode:Number(b.dataset.daybreakMode)})});
-function fallback(){scene.classList.remove('live');$('#drag').hidden=true;$('#flight-actions').hidden=true;live?.remove();live=null}
-window.addEventListener('message',e=>{
- if(e.origin!==location.origin)return;
- if(e.source===live?.contentWindow&&e.data?.daybreak==='state'){
-  $('[data-daybreak-mode="4"]').disabled=!e.data.readyToBurn;
-  return;
- }
- if(e.source===live?.contentWindow&&e.data?.daybreak==='ready'){scene.classList.add('live');tell({chinese:zh});$('#drag').hidden=false;$('#flight-actions').hidden=false;pauseHero();return}
- if(e.source===live?.contentWindow&&e.data?.daybreak==='fallback')return fallback();
- if(!e.data?.camera)return;
- if(e.source===live?.contentWindow){
-   if(e.data.camera==='still')return fallback();
-   if(e.data.camera==='ready'){
-    scene.classList.add('live');tell({chinese:zh});$('#drag').hidden=false;tell({mode:selected});pauseHero();
-   }
- }else if(e.source===media.querySelector('iframe')?.contentWindow&&e.data.camera==='close')dialog.close();
-});
-function gpu(){
- try{
-  const ctx=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true});
-  if(!ctx)return false;
-  ctx.getExtension('WEBGL_lose_context')?.loseContext();return true;
- }catch{return false}
-}
-const canRender=location.protocol!=='file:'&&gpu();
-function embed(url,label){const frame=document.createElement('iframe');frame.src=url;frame.title=label;frame.allowFullscreen=true;return frame}
-if(canRender&&!navigator.connection?.saveData){
- live=embed('flight/?v=flight14&embed=1&lang='+copy('en','zh'),'UF-01 Daybreak — drag the spaceplane to orbit');
- scene.append(live);
- setTimeout(()=>{if(!scene.classList.contains('live'))fallback()},14000);
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;pauseHero()}).observe(scene);
- document.addEventListener('visibilitychange',pauseHero);
-}
-const titles={camera:'Orbital Darkroom',film:'Orbital Darkroom',orbit:'Orbit 06',reel:'Unflesh Studio',rings:'What if Earth had rings?',assembly:'Modular assembly'};
-function show(id){
- if(!Object.hasOwn(titles,id))return;
- if(id==='camera'&&!canRender)id='film';
- view=id;
- const label=({rings:copy(titles.rings,'如果地球也有环'),reel:copy('Studio showreel','工作室作品集'),assembly:copy(titles.assembly,'模块化组件')})[id]||titles[id];
- $('#viewer-title').textContent=label;
- alt.hidden=!['camera','film'].includes(id)||!canRender;
- alt.textContent=id==='camera'?copy('Watch film','播放短片'):copy('Explore in 3D','查看 3D');
- if(!dialog.open)dialog.showModal();
- pauseHero();
- if(['camera','assembly','rings'].includes(id)){
-  const frame=embed(id==='camera'?'orbital.html?v=portfolio13&lang='+copy('en','zh'):id+'.html'+(zh?'?zh':''),label);
-  frame.addEventListener('load',()=>{
-    try{
-     const w=frame.contentWindow;
-     w.addEventListener('keydown',e=>{if(e.key==='Escape')dialog.close()});
-     if(id==='camera'&&selected!==0)w.document.querySelectorAll('nav button')[selected]?.click();
-    }catch{}
+(() => {
+  'use strict';
+
+  const byId = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const params = new URLSearchParams(location.search);
+  const offline = location.protocol === 'file:';
+  const email = 'unflesh.studio@proton.me';
+  const languageKey = 'unflesh-language';
+  const langButton = byId('lang');
+  const phrases = all('[data-zh]').map(el => [el, el.textContent]);
+  const labels = all('[data-aria-zh]').map(el => [el, el.getAttribute('aria-label') || el.title]);
+  let zh = false;
+  const tr = (en, cn) => zh ? cn : en;
+
+  // Only language and service type belong in a URL. The brief stays in the form.
+  const form = byId('brief-form');
+  const service = byId('service');
+  const brief = byId('brief');
+  const timeline = byId('timeline');
+  const budget = byId('budget');
+  const status = byId('status');
+  const defaultStatus = status.textContent;
+  const prompts = {
+    web: ['Which page needs work? Share a link and what visitors should be able to do.', '哪个页面需要改进？可以附上链接，告诉我们希望访客能完成什么操作。'],
+    motion: ['Which product feature would you like to show? Where will people see it?', '你想演示产品的哪项功能？访客会在哪里看到它？'],
+    tools: ['What do you do by hand today? Describe one example, from input to output.', '现在有什么工作需要反复手动处理？举个例子，说明从什么材料开始、要得到什么结果。'],
+    other: ['What is getting in the way? A short example is enough.', '你遇到了什么问题？简单举一个例子就好。']
+  };
+  let manualCopy;
+  let revision = 0;
+
+  function resetFeedback() {
+    revision++;
+    manualCopy?.remove();
+    brief.setCustomValidity('');
+    status.textContent = tr(defaultStatus, status.dataset.zh || '请在邮件应用中确认发送，或复制需求自行发送。');
+  }
+
+  function updatePrompt() {
+    brief.placeholder = tr(...(prompts[service.value] || prompts.other));
+    resetFeedback();
+  }
+
+  function setService(value) {
+    if (Object.hasOwn(prompts, value)) service.value = value;
+    updatePrompt();
+  }
+
+  function language(chinese) {
+    zh = chinese;
+    const lang = tr('en', 'zh');
+    document.documentElement.lang = tr('en', 'zh-CN');
+    document.title = tr('Unflesh Studio — B2B Websites & Automation', 'Unflesh Studio — 企业网站与流程自动化');
+    for (const [el, en] of phrases) el.textContent = tr(en, el.dataset.zh);
+    for (const [el, en] of labels) {
+      const label = tr(en, el.dataset.ariaZh);
+      el.setAttribute('aria-label', label);
+      if (el.tagName === 'IFRAME') el.title = label;
+    }
+    langButton.querySelector('span').textContent = tr('中文', 'EN');
+    langButton.setAttribute('aria-label', tr('切换中文', 'Switch to English'));
+    byId('close').setAttribute('aria-label', tr('Close viewer', '关闭预览'));
+    timeline.placeholder = tr('e.g. 2 weeks', '例如，两周内');
+    budget.placeholder = tr('Range, currency', '金额与币种');
+    updatePrompt();
+
+    // Keep the Daybreak renderer and the full films behind explicit navigation.
+    for (const link of all('[data-flight-link], [data-launch], [data-yard]')) {
+      const launch = link.hasAttribute('data-launch');
+      const yard = link.hasAttribute('data-yard');
+      const mode = launch ? 'launch=1&' : yard ? 'inspect=1&' : '';
+      const film = launch ? 'porcelain-launch' : yard ? 'inspection' : 'daybreak';
+      link.href = offline || (yard && matchMedia('(prefers-reduced-motion: reduce)').matches)
+        ? 'flight/' + film + '.mp4' : 'flight/?' + mode + 'lang=' + lang;
+      const text = link.querySelector('.fly-text');
+      if (text && offline) text.textContent = tr('Watch the film', '观看短片');
+    }
+    try { localStorage.setItem(languageKey, lang); } catch {}
+    document.dispatchEvent(new CustomEvent('studio:lang', { detail: { zh } }));
+  }
+
+  setService(params.get('service'));
+  let preferred;
+  try { preferred = localStorage.getItem(languageKey); } catch {}
+  language((params.get('lang') || preferred) === 'zh');
+  langButton.addEventListener('click', () => {
+    language(!zh);
+    const url = new URL(location.href);
+    url.searchParams.set('lang', tr('en', 'zh'));
+    try { history.replaceState(history.state, '', url); } catch {}
   });
-  media.replaceChildren(frame);
- }else{
-  const video=document.createElement('video');
-  video.controls=true;video.playsInline=true;video.loop=id!=='reel';video.muted=true;
-  video.poster='media/'+(id==='orbit'?'keys':'s01')+'.jpg';
-  video.src='media/'+(id==='film'?'camera':id)+'.mp4';
-  video.addEventListener('error',()=>{const link=document.createElement('a');link.href=video.src;link.className='direct';link.textContent=copy('Open the MP4 file','打开 MP4 视频');if(media.contains(video))media.replaceChildren(link)});
-  media.replaceChildren(video);video.play().catch(()=>{});
- }
- $('#close').focus({preventScroll:true});
-}
-all('[data-view]').forEach(b=>b.onclick=()=>{if(b.hasAttribute('data-camera-open'))selected=Number($('[data-case=\"camera\"] [data-stage][aria-pressed=\"true\"]').dataset.stage)||0;show(b.dataset.view)});
-alt.onclick=()=>show(view==='camera'?'film':'camera');
-$('#close').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
-dialog.onclose=()=>{media.replaceChildren();pauseHero()};
-all('[data-service]').forEach(b=>b.onclick=()=>{
- service.value=b.dataset.service;
- $('#contact').scrollIntoView();input.focus({preventScroll:true});
-});
-function getBrief(){
- const txt=input.value.trim();
- input.setCustomValidity(txt?'':copy('Please add a short description.','请先写下项目简述。'));
- if(!input.reportValidity())return;
- const timeline=$('#timeline').value.trim(), budget=$('#budget').value.trim();
- const meta=[timeline&&copy('Target date: ','交付期：')+timeline,budget&&copy('Budget: ','预算：')+budget].filter(Boolean);
- return [copy('Hi Stellar,','你好，Stellar！'),'',service.selectedOptions[0].textContent,...meta,'',txt].join('\n');
-}
-input.oninput=()=>{input.setCustomValidity('');statusLine.textContent=copy(messages.find(([e])=>e===statusLine)[1],statusLine.dataset.zh)};
-service.onchange=input.oninput;
-$('#timeline').oninput=$('#budget').oninput=input.oninput;
-$('#brief-form').onsubmit=e=>{
- e.preventDefault();
- const text=getBrief();if(!text)return;
- const subject=encodeURIComponent('Unflesh Studio / '+service.selectedOptions[0].textContent);
- statusLine.textContent=copy('If your mail app did not open, copy the brief and email unflesh.studio@proton.me.','若邮件应用没有打开，请复制需求并发到 unflesh.studio@proton.me。');
- location.href='mailto:unflesh.studio@proton.me?subject='+subject+'&body='+encodeURIComponent(text);
-};
-$('#copy').onclick=async()=>{
- const text=getBrief();if(!text)return;
- try{await navigator.clipboard.writeText(text)}
- catch{
-  const temp=document.createElement('textarea');temp.value=text;temp.readOnly=true;
-  statusLine.after(temp);temp.select();
-  let success=false;try{success=document.execCommand('copy')}catch{}
-  if(!success){statusLine.textContent=copy('Select and copy the draft below.','请手动复制下方的项目简述。');temp.onblur=()=>temp.remove();return}
-  temp.remove()
- }
- statusLine.textContent=copy('Brief copied. Paste it into an email or X message to Stellar.','已复制，请粘贴到邮件或 X 私信中发送给 Stellar。');
-};
+
+  for (const el of all('[data-service]')) {
+    el.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      setService(el.dataset.service);
+      byId('contact').scrollIntoView({ block: 'start' });
+      brief.focus({ preventScroll: true });
+    });
+  }
+  service.addEventListener('change', updatePrompt);
+  for (const input of [brief, timeline, budget]) input.addEventListener('input', resetFeedback);
+
+  function draft() {
+    const message = brief.value.trim();
+    brief.setCustomValidity(message ? '' : tr('Describe your project in a few words.', '请简单描述一下你的需求。'));
+    if (!form.reportValidity()) return;
+    const type = service.selectedOptions[0].textContent.trim();
+    const lines = [tr('Hi Stellar,', '你好，Stellar！'), '', tr('Project: ', '项目类型：') + type];
+    if (timeline.value.trim()) lines.push(tr('Target date: ', '期望交付时间：') + timeline.value.trim());
+    if (budget.value.trim()) lines.push(tr('Budget: ', '预算：') + budget.value.trim());
+    lines.push('', message);
+    return { subject: 'Unflesh Studio / ' + type, body: lines.join('\n') };
+  }
+
+  form.noValidate = true;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = draft();
+    if (!text) return;
+    resetFeedback();
+    status.textContent = tr('Send the draft in your mail app. If it does not open, copy the brief and email ', '请在邮件应用中确认发送。若没有打开，请复制需求发到 ') + email;
+    const body = text.body.replace(/\r?\n/g, '\r\n');
+    location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(text.subject) + '&body=' + encodeURIComponent(body);
+  });
+
+  byId('copy').addEventListener('click', async event => {
+    event.preventDefault();
+    const text = draft();
+    if (!text) return;
+    resetFeedback();
+    const version = revision;
+    try {
+      await navigator.clipboard.writeText(text.body);
+    } catch {
+      if (version !== revision) return;
+      // In an insecure context or with clipboard access denied, keep the draft selectable.
+      manualCopy = document.createElement('textarea');
+      manualCopy.readOnly = true;
+      manualCopy.rows = 6;
+      manualCopy.value = text.body;
+      manualCopy.setAttribute('aria-label', tr('Project email draft', '项目邮件草稿'));
+      status.after(manualCopy);
+      manualCopy.focus({ preventScroll: true });
+      manualCopy.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch {}
+      if (!copied) {
+        status.textContent = tr('Copy the selected draft below and send it to ', '请手动复制下方选中的草稿，发送至 ') + email;
+        manualCopy.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      manualCopy.remove();
+      byId('copy').focus({ preventScroll: true });
+    }
+    if (version === revision) {
+      status.textContent = tr('Brief copied. Paste it into your email to ', '需求已复制。请粘贴到邮件中并发给 ') + email;
+    }
+  });
+
+  const viewer = byId('viewer');
+  const media = byId('media');
+  const alternate = byId('alternative');
+  const close = byId('close');
+  const clips = {
+    film: ['media/camera.mp4', 'media/s01.jpg'],
+    orbit: ['media/orbit.mp4', 'media/keys.jpg'],
+    reel: ['media/studio-reel.mp4', 'media/s01.jpg'],
+    launch: ['flight/porcelain-launch.mp4', 'flight/porcelain-launch.jpg']
+  };
+  const names = {
+    camera: ['Orbital Darkroom', '轨道暗房'],
+    film: ['Orbital Darkroom', '轨道暗房'],
+    orbit: ['Orbit 06', 'Orbit 06 控制器'],
+    reel: ['Studio showreel', '工作室作品集'],
+    launch: ['Daybreak · Launch', '破晓号 · 起飞'],
+    proof: ['Proof · Delivery review', 'Proof · 交付审核']
+  };
+  let opener;
+  let cameraStage = 0;
+
+  // Browsers isolate the DOM of file: iframes, so they forward Escape explicitly.
+  if (offline) window.addEventListener('message', event => {
+    if (event.source !== media.querySelector('iframe')?.contentWindow) return;
+    if (event.origin !== 'null' && event.origin !== location.origin) return;
+    if (event.data?.studioViewer === 'close') viewer.close();
+  });
+
+  function clearMedia() {
+    media.querySelector('video')?.pause();
+    media.replaceChildren();
+  }
+
+  function show(view) {
+    if (!Object.hasOwn(names, view)) return;
+    clearMedia();
+    viewer.dataset.view = view;
+    const title = tr(...names[view]);
+    byId('viewer-title').textContent = title;
+    alternate.hidden = view !== 'camera' && view !== 'film';
+    alternate.textContent = view === 'camera' ? tr('Watch film', '播放短片') : tr('Explore in 3D', '查看 3D');
+    if (!viewer.open) viewer.showModal();
+    if (Object.hasOwn(clips, view)) {
+      const [path, poster] = clips[view];
+      const video = document.createElement('video');
+      video.setAttribute('aria-label', title);
+      video.controls = video.playsInline = true;
+      video.loop = (view === 'film' || view === 'orbit') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      video.muted = view !== 'launch';
+      video.poster = poster;
+      video.addEventListener('error', () => {
+        if (!media.contains(video)) return;
+        const link = document.createElement('a');
+        link.href = path;
+        link.className = 'direct';
+        link.textContent = tr('Open the MP4 file', '打开 MP4 视频');
+        media.replaceChildren(link);
+      });
+      video.src = path;
+      media.append(video);
+      video.play().catch(() => {});
+    } else {
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.allowFullscreen = true;
+      frame.src = (view === 'camera' ? 'orbital.html' : 'proof/index.html') + '?lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
+      frame.addEventListener('load', () => {
+        // The camera includes a film fallback for devices without WebGL.
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        doc.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !event.defaultPrevented && !doc.querySelector('dialog[open]') && !doc.fullscreenElement) viewer.close();
+        });
+
+      });
+      media.append(frame);
+    }
+    close.focus({ preventScroll: true });
+  }
+
+  for (const el of all('[data-view]')) {
+    el.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = el;
+      const active = document.querySelector('[data-case="camera"] [data-stage][aria-pressed="true"]');
+      cameraStage = el.hasAttribute('data-overview') ? 0 : Number(active?.dataset.stage) || 0;
+      show(el.dataset.view);
+    });
+  }
+  alternate.addEventListener('click', () => show(viewer.dataset.view === 'camera' ? 'film' : 'camera'));
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    clearMedia();
+    opener?.focus({ preventScroll: true });
+  });
+})();

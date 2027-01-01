@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Quote intake · Unflesh Studio</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="intake.css">
+  <script defer src="intake.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M4 3h20v4H4zM4 11h13v4H4zM4 19h8v4H4z"/>
+        <path d="M21 13v11m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.7"/>
+      </svg>
+      <span data-zh="询价整理">Quote intake</span>
+    </h1>
+    <div class="samples">
+      <span id="examples" data-zh="示例">Samples</span>
+      <div role="group" aria-labelledby="examples">
+        <button type="button" aria-pressed="true">01</button>
+        <button type="button" aria-pressed="false">02</button>
+        <button type="button" aria-pressed="false">03</button>
+      </div>
+    </div>
+  </header>
+  <div class="columns">
+    <section class="source">
+      <div class="heading">
+        <label for="message" data-zh="买家询价">Buyer message</label>
+        <button type="button" id="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.5 11a8 8 0 1 1 2.2 7"/></svg>
+          <span data-zh="重置">Reset</span>
+        </button>
+      </div>
+      <div class="editor">
+        <textarea id="message" rows="4" maxlength="1200" autocomplete="off" spellcheck="false" aria-describedby="hint"></textarea>
+        <label for="message" id="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12 5 5L9 20l-6 1ZM13 6l5 5"/></svg>
+          <span data-zh="修改原文，规格单同步更新">Edit to update the fields</span>
+        </label>
+      </div>
+    </section>
+    <section class="result">
+      <div class="heading">
+        <h2 data-zh="规格单">Order details</h2>
+        <span id="count"></span>
+      </div>
+      <dl>
+        <div><dt data-zh="型号">Model</dt><dd id="model"></dd></div>
+        <div><dt data-zh="数量">Quantity</dt><dd id="quantity"></dd></div>
+        <div><dt data-zh="配色">Finish</dt><dd id="finish"></dd></div>
+        <div><dt data-zh="收货地">Ship to</dt><dd id="destination"></dd></div>
+        <div><dt data-zh="交货日期">Needed by</dt><dd id="date"></dd></div>
+      </dl>
+    </section>
+  </div>
+  <footer>
+    <div>
+      <p role="status" aria-live="polite" aria-atomic="true">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path id="state-icon" d="m6 10 3 3 5-6"/></svg>
+        <span id="state"></span>
+      </p>
+      <small data-zh="按规则提取，内容仅留在本机">Rule-based · No uploads</small>
+    </div>
+    <button type="button" id="export">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+      <span data-zh="导出 CSV">Export CSV</span>
+    </button>
+  </footer>
+</main>
+</body>
+</html>

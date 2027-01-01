@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Orbital Darkroom · STELLAR</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Orbital Darkroom · Unflesh Studio</title><meta name="description" content="Explore the S-01 concept camera. Change its lighting and take apart the lens in this interactive study by Unflesh Studio."><link rel="icon" href="studio-mark.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#070a0f;color:#f3f4f6;font:14px Arial,"Microsoft YaHei",sans-serif;overflow:hidden;user-select:none;--m:clamp(22px,4.3vw,78px);--hot:#ff6735}canvas,#mask{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0;cursor:grab}canvas.hold{cursor:grabbing}#mask{pointer-events:none;background:linear-gradient(180deg,#03071166,transparent 18%,transparent 65%,#02050bd4),radial-gradient(ellipse,transparent 49%,#02030944)}
 header,footer,nav,.brand,.side,.tools,.action,.level,.row{display:flex;align-items:center}header,footer{position:fixed;left:var(--m);right:var(--m);justify-content:space-between}header{top:5.3vh}footer{bottom:6.3vh;align-items:end}.brand{font-weight:900;font-size:19px;letter-spacing:.115em;gap:12px}.brand svg{height:35px;width:35px;color:var(--hot)}.brand span{font-size:12px;font-weight:500;letter-spacing:3px;border-left:1px solid #ffffff52;padding-left:17px;margin-left:3px}
@@ -35,6 +35,13 @@ kbd{border-color:#8093a23a;font-size:10px;color:#526575}
 </style>
 <script>
 const compact=location.search.includes('embed');
+if (parent !== window && location.protocol === 'file:') {
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && !document.fullscreenElement) {
+      parent.postMessage({ studioViewer: 'close' }, '*');
+    }
+  });
+}
 const cameraChinese=new URLSearchParams(location.search).get('lang')==='zh';if(cameraChinese)document.documentElement.lang='zh-CN';
 if(compact)document.documentElement.className='compact';
 function noGPU(){
@@ -42,7 +49,18 @@ function noGPU(){
  else document.body.innerHTML='<video id="film" muted controls autoplay loop playsinline src="media/camera.mp4" poster="media/s01.jpg"></video>';
 }
 window.addEventListener('error',noGPU,{once:true});
-</script></head><body>
+</script><style>
+    .brand{gap:0}
+    .brand span{display:none}
+    #studio-back,#studio-quote{display:flex;align-items:center;color:#eee;text-decoration:none;font-weight:540;letter-spacing:-.016em;gap:10px}
+    #studio-back:hover,#studio-quote:hover{color:#ff8554}
+    #studio-back{font-size:17px}
+    #studio-quote{font-size:14px;margin-right:9px}
+    #studio-back i{font:18px Arial,sans-serif}
+    @media(max-width:910px){#studio-quote{display:none}}
+    @media(max-width:660px){#studio-back{font-size:15px}}
+    @media(max-width:660px) and (max-height:520px){.brand{display:none}nav{left:0;transform:none;top:0}.tools{margin-left:auto}}
+  </style></head><body>
 <canvas id="view" aria-label="Drag to rotate the scene"></canvas><div id="mask"></div>
 <header><div class="brand"><svg viewBox="-18 -18 36 36" fill="currentColor"><path d="M0-17Q1-2 14 0Q1 2 0 17Q-1 2-14 0Q-1-2 0-17"/><ellipse stroke="currentColor" rx="18" ry="5.3" transform="rotate(-35)" stroke-width="1.5" fill="none"/></svg>STELLAR<span>Orbital Darkroom</span></div>
 <nav aria-label="Scene"><button><small>01</small><span>Campaign</span></button><button><small>02</small><span>Studio</span></button><button><small>03</small><span>Construction</span></button></nav>
@@ -3918,5 +3936,27 @@ void main() {
    window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();ya+=e.key==='ArrowLeft'?-.24:.24;Qn=true}});
  }
  xn.addEventListener('webglcontextlost',noGPU);
- bi(0);requestAnimationFrame(gu);})();
-</script></body></html>
+ bi(Number(new URLSearchParams(location.search).get('stage'))===2?2:Number(new URLSearchParams(location.search).get('stage'))===1?1:0);requestAnimationFrame(gu);})();
+</script><script>
+  (() => {
+    if (compact) return;
+    const brand=document.querySelector('.brand');
+    if(!brand) return;
+    if (cameraChinese) {
+      const t = document.getElementById('reset'), c = document.getElementById('capture');
+      t.title = t.ariaLabel = '还原视角与布光';
+      c.title = c.ariaLabel = '保存画面';
+      document.getElementById('view').ariaLabel='拖动旋转场景';
+    }
+    const root=(location.protocol === 'file:' ? 'index.html' : './') + '?lang=' + (cameraChinese?'zh':'en');
+    if (parent===window) {
+      const back=document.createElement('a');
+      back.id='studio-back';back.href=root+'#work';back.innerHTML='<i>←</i> Unflesh Studio';
+      brand.replaceChildren(back);
+      const q=document.createElement('a');q.id='studio-quote';q.href=root+'&service=motion#contact';
+      q.textContent=cameraChinese?'定制 3D 演示 ↗':'Get a 3D quote ↗';document.querySelector('.tools').prepend(q);
+    } else {
+      brand.textContent='S–01 / STELLAR';
+    }
+  })();
+  </script></body></html>

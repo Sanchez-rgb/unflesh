@@ -1,94 +1,281 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Unflesh Studio — Websites &amp; 3D Experiences</title>
-<meta name="description" content="Unflesh Studio is a founder-led digital studio for websites, interactive 3D experiences and workflow automation. Scope, build and review your project together.">
-<meta name="theme-color" content="#06080d"><meta property="og:title" content="Unflesh Studio — Websites &amp; 3D Experiences"><meta property="og:description" content="Beyond tools. Built for outcomes. Explore our independent projects and the collaborative process behind Unflesh Studio.">
-<meta property="og:image" content="https://sanchez-rgb.github.io/unflesh/flight/cover.jpg?p=12">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:creator" content="@StellarSanuu1w">
-<link rel="icon" href="mark.svg"><link rel="preload" href="media/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="flight/cover.jpg?p=12" as="image"><link rel="stylesheet" href="styles.css?v=portfolio13">
-<script defer src="script.js?v=portfolio13-flight14"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Unflesh Studio — B2B Websites &amp; Automation</title>
+  <meta name="description" content="Unflesh Studio builds B2B product websites, interactive 3D demos and tools that turn sales inquiries into clear quote requests. Explore our work and request a project quote.">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:title" content="Unflesh Studio — B2B Websites &amp; Automation">
+  <meta property="og:description" content="Explore our interactive product demos, websites and automation tools for B2B sales teams.">
+  <meta property="og:image" content="https://sanchez-rgb.github.io/unflesh/media/studio-share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@StellarSanuu1w">
+  <link rel="icon" href="studio-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="media/orbit-hero.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=studio2">
+  <script defer src="script.js?v=studio2"></script>
+  <script defer src="studio.js?v=studio2"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<symbol id="logo" viewBox="0 0 48 48"><path d="M8 12C8 6 13 4 18 7L38 24 M40 36C40 42 35 44 30 41L10 24" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="24" r="3.8" fill="#81afff"/></symbol>
-<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path d="M5 4.6c0-1.35 1.24-2.04 2.36-1.37l12 7.4a1.6 1.6 0 010 2.74l-12 7.4C6.24 21.44 5 20.75 5 19.4Z" fill="currentColor" stroke="none"/></symbol>
-<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
-<symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><ellipse cx="12" cy="12" rx="11" ry="3.6" transform="rotate(-28 12 12)"/></symbol>
-<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="logo" viewBox="0 0 48 48">
+    <path d="M7 14V11C7 5 12 3 17 7L40 25M41 34V37C41 43 36 45 31 41L8 23" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="24" cy="24" r="4.3" fill="#ff5722" stroke="none"/>
+  </symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6.5 5c0-1.3 1-1.8 2-1.2l11.3 7c1 .55 1 1.85 0 2.4l-11.3 7c-1 .6-2 .1-2-1.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="turn" viewBox="0 0 24 24"><path d="M3.5 11A8.5 8.5 0 1 1 6 18M3.5 5.5V11H9"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M8 17C4 16 1 14 1 12c0-3.2 5-5.2 11-5.2s11 2 11 5.2c0 2.5-4.2 5-10 5.1m3-3.5-3.5 3.5 3.5 3.2"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5h5v-5"/></symbol>
+  <symbol id="copy-icon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></symbol>
+  <symbol id="workflow" viewBox="0 0 44 44">
+    <path d="M4 6h12v12H4zm24 20h12v12H28zM16 12h11q7 0 7 7v7M28 32H17q-7 0-7-7v-7"/>
+    <path d="m29 21 5 5 5-5M5 23l5-5 5 5"/>
+  </symbol>
+  <symbol id="browser" viewBox="0 0 44 44"><rect x="3.5" y="6" width="37" height="32" rx="4"/><path d="M4 15h36M10 10.5h.5m4 0h.5M10 21h10v11H10zm16 1h8m-8 5h8m-8 5h4"/></symbol>
+  <symbol id="cube" viewBox="0 0 44 44"><path d="M22 2 40 12 22 22 4 12Zm0 20v20L4 32V12m36 0v20L22 42M13 7l18 10v9l-4 2v-9L9 9"/></symbol>
 </svg>
-<a href="#work" class="skip" data-zh="跳到作品">Skip to work</a>
-<header class="wrap">
-<a href="#top" class="brand"><svg><use href="#logo"/></svg>Unflesh Studio</a>
-<nav aria-label="Main"><a href="#work" data-zh="作品">Work</a><a href="#services" data-zh="服务">Services</a><a href="#process" data-zh="协作">Process</a><a href="#about" data-zh="关于">About</a></nav>
-<div class="actions"><button type="button" id="lang"><svg><use href="#globe"/></svg><span>中文</span></button><a class="contact-link" href="#contact" data-zh="联系我">Get in touch</a></div>
+<a class="skip" href="#services" data-zh="跳至解决方案">Skip to solutions</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Unflesh Studio</a>
+    <nav id="menu" aria-label="Main" data-aria-zh="主导航">
+      <a href="#services" data-zh="解决方案">Solutions</a>
+      <a href="#work" data-zh="作品">Work</a>
+      <a href="#products" data-zh="产品">Products</a>
+      <a href="#about" data-zh="工作室">Studio</a>
+      <a class="mobile-link" href="#contact" data-zh="项目询价">Get a quote</a>
+    </nav>
+    <div class="actions">
+      <button id="lang" type="button" aria-label="切换中文"><svg aria-hidden="true"><use href="#globe"/></svg><span>中文</span></button>
+      <a href="#contact" class="btn dark small"><span data-zh="项目询价">Get a quote</span><span class="short" data-zh="询价">Inquire</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
+      <button id="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-aria-zh="菜单"><i></i><i></i></button>
+    </div>
+  </div>
 </header>
 <main>
-<section class="hero" aria-label="Unflesh Studio">
-<div class="scene" id="scene">
-<img src="flight/cover.jpg?p=12" fetchpriority="high" id="still" alt="UF-01 Daybreak, the fictional Unflesh spaceplane above the Earth">
-</div>
-<div class="wrap hero-content">
-<div class="intro">
-<div class="label"><i></i><span data-zh="创始人主导 · 协同工作室">Founder-led · collaborative studio</span></div>
-<h1><span data-zh="交互网站">Websites &amp;</span><br><span data-zh="与三维体验">3D experiences</span><b>.</b></h1>
-<p data-zh="我们将界面设计、3D 视觉与软件开发集成在同一个项目中，与你共同把想法变成作品。">We unite interface design, 3D visuals and software development into one project, built in collaboration with you.</p>
-<div class="hero-actions"><a class="pill" href="#contact" data-zh="开始一个项目">Start a project <span aria-hidden="true">↗</span></a><a data-flight-link href="flight/" data-zh="探索破晓号">Explore Daybreak</a><a data-launch href="flight/?launch=1"><svg><use href="#play"/></svg><span data-zh="短片">Launch film</span></a></div>
-</div>
-</div>
-<div class="controls wrap">
-<div class="caption"><strong>UF–01 DAYBREAK</strong><span data-zh="实时轨道飞行">Orbital flight</span></div>
-<div class="switches">
-<div class="flight-ops">
-<span id="drag" hidden><svg><use href="#orbit"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
-<div class="modes" id="flight-actions" role="group" aria-label="Daybreak visual modes" hidden><button type="button" data-daybreak-mode="0" aria-pressed="true" data-zh="全机">Orbit</button><button type="button" data-daybreak-mode="4" aria-pressed="false" data-zh="加速">Boost</button><button type="button" data-daybreak-mode="3" aria-pressed="false" data-zh="开舱">Payload</button><button type="button" data-yard data-zh="检修">Service</button></div><a class="circle" href="flight/" data-flight-link aria-label="Open Daybreak"><svg><use href="#expand"/></svg></a>
-</div>
-</div>
-</div>
+<section class="wrap hero" aria-labelledby="intro-title">
+  <div class="intro">
+    <p class="kicker"><i class="signal" aria-hidden="true"></i><span data-zh="企业数字设计与自动化">B2B design &amp; automation</span></p>
+    <h1 id="intro-title"><span data-zh="让产品一看就懂，">Show the product.</span><br><span data-zh="让询价更简单">Simplify the sale</span><b data-zh="。">.</b></h1>
+    <p class="summary" data-zh="我们用网站和 3D 演示讲清复杂产品，再把买家的询价邮件自动整理成销售团队能直接用的需求单。">We build product websites and 3D demos that help buyers choose. Our tools turn their emails into structured quote requests.</p>
+    <div class="hero-cta">
+      <a href="#services" class="btn hot"><span data-zh="探索解决方案">Explore solutions</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="reel" type="button" data-view="reel"><span class="disc"><svg aria-hidden="true"><use href="#play"/></svg></span><span data-zh="作品短片">Showreel</span><time datetime="PT20S">00:20</time></button>
+    </div>
+  </div>
+  <figure class="instrument" id="orbit">
+    <div class="bed">
+      <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
+      <div class="model">
+        <img src="media/orbit-hero.webp" id="poster" width="1200" height="1200" alt="Orbit 06, a studio-designed six-key controller separated into five layers" fetchpriority="high">
+        <canvas id="pad" tabindex="0" aria-label="Orbit 06. Drag or use left and right arrows to rotate. Home resets the view." data-aria-zh="Orbit 06 控制器。左右拖动或使用方向键旋转，按 Home 还原。"></canvas>
+      </div>
+      <div class="figure-no"><span>FIG. 01</span><b>Orbit 06</b></div>
+      <span id="spinHint" hidden><svg aria-hidden="true"><use href="#rotate"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
+    </div>
+    <figcaption>
+      <div class="slider">
+        <button type="button" data-split="0" data-zh="组装">Assemble</button>
+        <input id="split" type="range" min="0" max="100" step="1" value="65" aria-label="Component separation" data-aria-zh="零件分解程度">
+        <button type="button" data-split="100" data-zh="拆解">Explode</button>
+        <button type="button" class="reset" aria-label="Reset view" data-aria-zh="还原视角" id="restore"><svg aria-hidden="true"><use href="#turn"/></svg></button>
+      </div>
+      <noscript><a href="media/orbit.mp4">Watch Orbit 06 ↗</a></noscript>
+    </figcaption>
+  </figure>
 </section>
-<section class="wrap project-bridge" aria-label="Commission a project">
-<div class="bridge-intro"><span class="eyebrow" data-zh="可接受有偿项目">Available for paid projects</span><p data-zh="把一个想法变成可用的成品。先确定单个页面、产品展示或工作流程，再开始开发。">Turn one idea into something real. Start with a focused page, product experience, or workflow.</p></div>
-<div class="bridge-options"><button type="button" data-service="web"><span>01</span><strong data-zh="网站">Website</strong><small data-zh="展示·品牌·产品界面">Brand, launch, product UI</small><b aria-hidden="true">↗</b></button><button type="button" data-service="motion"><span>02</span><strong data-zh="3D 体验">3D experience</strong><small data-zh="交互·产品展示·短片">Interactive demos, films</small><b aria-hidden="true">↗</b></button><button type="button" data-service="tools"><span>03</span><strong data-zh="自动化">Automation</strong><small data-zh="数据·文档·工作流">Data, documents, workflows</small><b aria-hidden="true">↗</b></button></div>
+<section id="services" aria-label="Solutions" data-aria-zh="解决方案">
+  <div class="wrap picker" role="tablist" aria-label="Solutions" data-aria-zh="选择解决方案">
+    <button role="tab" id="tools-tab" aria-selected="true" aria-controls="tools">
+      <svg class="glyph"><use href="#workflow"/></svg><span data-zh="流程自动化">Workflow automation</span><svg class="direction"><use href="#arrow"/></svg>
+    </button>
+    <button role="tab" id="web-tab" aria-selected="false" aria-controls="web" tabindex="-1">
+      <svg class="glyph"><use href="#browser"/></svg><span data-zh="企业产品网站">Product websites</span><svg class="direction"><use href="#arrow"/></svg>
+    </button>
+    <button role="tab" id="motion-tab" aria-selected="false" aria-controls="motion" tabindex="-1">
+      <svg class="glyph"><use href="#cube"/></svg><span data-zh="3D 演示与短片">3D demos &amp; films</span><svg class="direction"><use href="#arrow"/></svg>
+    </button>
+  </div>
+  <div class="solutions">
+    <div class="wrap">
+      <article class="solution" role="tabpanel" id="tools" aria-labelledby="tools-tab">
+        <div class="detail">
+          <p class="kicker"><i class="signal"></i><span data-zh="方案 01  /  询价处理">Solution 01 &nbsp;/&nbsp; Quote intake</span></p>
+          <h2 data-zh="把一封询价邮件，整理成一张需求单。">Pull order details from an email.</h2>
+          <p data-zh="销售不用再逐条抄录邮件。试着改动示例中的数量或交期，看工具如何整理规格、标出缺项，并导出可复核的表格。">Give your sales team a structured request they can check before quoting. Edit the sample inquiry to see which details are missing, then export the result.</p>
+          <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="针对一种询价格式，交付字段提取、缺项提示和 CSV 导出工具。">A tool for one inquiry format, with field checks and CSV export.</span></div>
+          <a class="link" data-service="tools" href="?service=tools#contact"><span data-zh="为我的流程询价">Get a workflow quote</span><svg><use href="#ne"/></svg></a>
+        </div>
+        <div class="demo intake"><iframe id="rfq" title="Try the quote intake demo" loading="lazy" data-aria-zh="试用询价整理工具" allow="clipboard-write"></iframe></div>
+      </article>
+      <article class="solution" role="tabpanel" id="web" aria-labelledby="web-tab" hidden>
+        <div class="detail">
+          <p class="kicker"><i class="signal"></i><span data-zh="方案 02  /  产品选型">Solution 02 &nbsp;/&nbsp; Product selection</span></p>
+          <h2 data-zh="让买家自己选对规格。">Help buyers pick the right model.</h2>
+          <p data-zh="选择轴体和采购数量，再打开销售端，查看这两项选择如何写入询价单。">Pick a switch type and quantity. Then open the sales view to see how those choices appear in a quote request.</p>
+          <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="一个响应式产品页，包含选项、询价预览和手机端测试记录。">One responsive product page with options, a quote summary and mobile test notes.</span></div>
+          <a class="link" data-service="web" href="?service=web#contact"><span data-zh="为我的网站询价">Get a website quote</span><svg><use href="#ne"/></svg></a>
+        </div>
+        <div class="demo configurator">
+          <div class="config-head"><b>ORBIT / 06</b><span data-zh="选型演示">Configuration demo</span></div>
+          <div class="config-body">
+            <img src="media/orbit-hero-closed.webp" alt="Orbit 06" loading="lazy" width="640" height="640">
+            <div>
+              <h3 data-zh="六键控制器">Six-key controller</h3>
+              <label for="switches" data-zh="轴体">Switches</label>
+              <select id="switches"><option value="LN" data-zh="线性轴">Linear</option><option value="TC" data-zh="段落轴">Tactile</option><option value="SL" data-zh="静音轴">Silent</option></select>
+              <label for="qty" data-zh="数量">Quantity</label>
+              <div class="counter"><button id="less" aria-label="Decrease quantity" data-aria-zh="减少数量">−</button><input type="number" min="1" max="9999" id="qty" aria-label="Quantity" data-aria-zh="数量" value="25"><button id="more" aria-label="Increase quantity" data-aria-zh="增加数量">+</button></div>
+            </div>
+          </div>
+          <div class="order"><output id="spec" for="switches qty">ORB–06–LN × 25</output><button id="handoff" class="minor"><span data-zh="预览销售端">See sales view</span><svg><use href="#arrow"/></svg></button></div>
+        </div>
+      </article>
+      <article class="solution" role="tabpanel" id="motion" aria-labelledby="motion-tab" hidden>
+        <div class="detail">
+          <p class="kicker"><i class="signal"></i><span data-zh="方案 03  /  结构演示">Solution 03 &nbsp;/&nbsp; Product visualization</span></p>
+          <h2 data-zh="看清产品内部如何运作。">Show what’s under the surface.</h2>
+          <p data-zh="把一项不易解释的构造做成交互演示或短片。这里可以切换相机成片、布光现场和镜头结构，也可以进入 3D 场景自己操作。">Show a feature that’s hard to explain in a photo. Switch between the finished shot, the lighting rig and the lens assembly, or explore the scene in 3D.</p>
+          <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="为一个产品特性制作一段嵌入式交互演示，或一支产品短片。">One embeddable demo or short film focused on a single feature.</span></div>
+          <a class="link" data-service="motion" href="?service=motion#contact"><span data-zh="为我的演示询价">Get a demo quote</span><svg><use href="#ne"/></svg></a>
+        </div>
+        <div class="demo darkroom" data-case="camera">
+          <button class="enlarge" data-view="camera" aria-label="Explore Orbital Darkroom in 3D" data-aria-zh="进入轨道暗房 3D 场景"><img width="1280" height="800" loading="lazy" src="media/s01.jpg" alt="Orbital Darkroom"><svg><use href="#expand"/></svg></button>
+          <div class="stages">
+            <button data-stage="0" data-file="s01" aria-pressed="true" data-zh="成片">Campaign</button>
+            <button data-stage="1" data-file="studio" aria-pressed="false" data-zh="布光">Studio</button>
+            <button data-stage="2" data-file="parts" aria-pressed="false" data-zh="结构">Parts</button>
+            <button data-view="film"><svg><use href="#play"/></svg><span data-zh="短片">Film</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
-<section id="work" class="wrap block portfolio">
-<div class="heading"><div><h2 data-zh="独立作品">Selected work</h2><p class="work-caption" data-zh="以独立研发和实验项目展示我们的能力。">Independent projects and experiments demonstrating our capabilities.</p></div></div>
-<div class="portfolio-category"><span>01</span><h3 data-zh="视觉创意与交互">Creative Visual &amp; Interactive</h3></div><div class="signature-cases"><article class="case-feature"><div class="case-visual"><div class="case-art visual-space"><img class="case-image" src="flight/cover.jpg?p=12" alt="UF-01 Daybreak fictional spaceplane above Earth" loading="lazy" width="1600" height="1000"><span class="case-number">01</span></div></div><div class="case-info"><div class="case-meta"><span>UF / 01</span><i></i><span data-zh="标志交互体验">Signature experience</span></div><h3 data-zh="UF–01 破晓号">UF–01 Daybreak</h3><p class="case-thesis" data-zh="让观众从旁观者变成探索者。">Exploration, not just spectacle.</p><p class="case-description" data-zh="将虚构航天器化为品牌交互体验：轨道全景、近距离观察、科学载荷展开与发射短片。">A fictional spaceplane as an interactive brand experience: an orbital portrait, close inspection, payload deployment and a launch film.</p><div class="case-deliver"><span class="case-label" data-zh="能力展示">What this demonstrates</span><p data-zh="如电影的视觉指导 · 实时交互 · 视觉叙事">Cinematic art direction · real-time interaction · visual storytelling</p></div><div class="case-actions"><a class="case-link primary-case" href="flight/" data-flight-link><span data-zh="进入 3D 体验">Explore in 3D</span> <span aria-hidden="true">↗</span></a></div></div></article><article class="case-feature" data-case="camera"><div class="case-visual"><div class="case-art visual-camera"><img class="case-image" src="media/s01.jpg" alt="Finished S-01 fictional camera campaign image" loading="lazy" width="1600" height="1000"><span class="case-number">02</span></div><div class="case-stages" role="group" aria-label="Project chapters"><button data-stage="0" data-image="media/s01.jpg" data-alt="Finished S-01 fictional camera campaign image" data-alt-zh="S-01 虚构相机广告成片" data-note="The final visual: ceramic white and graphite, warm accents and precise rim light." data-note-zh="瓷白、石墨黑、暖色点缀和边缘光构成品牌性格。" data-format="wide" aria-pressed="true" type="button"><span class="stage-number">01</span><span data-zh="广告画面">Campaign</span></button><button data-stage="1" data-image="media/studio.jpg" data-alt="The same camera on the modeled studio set with lighting equipment" data-alt-zh="同一相机的三维摄影现场" data-note="Pull back to reveal the set. In the live scene, move the key light to change the shot." data-note-zh="拉远看见完整布光现场；在交互场景中可移动主光。" data-format="wide" aria-pressed="false" type="button"><span class="stage-number">02</span><span data-zh="摄影现场">Studio</span></button><button data-stage="2" data-image="media/parts.jpg" data-alt="The same S-01 camera with illustrative lens components separated" data-alt-zh="同一相机的镜头和机身分解" data-note="Reveal the illustrative lens stack and enclosure; control separation in the live viewer." data-note-zh="镜片与外壳的示意性结构；交互界面可控制分解程度。" data-format="wide" aria-pressed="false" type="button"><span class="stage-number">03</span><span data-zh="内部结构">Construction</span></button></div><p class="case-note" aria-live="polite"></p></div><div class="case-info"><div class="case-meta"><span>S / 01</span><i></i><span data-zh="交互式产品广告">Interactive product campaign</span></div><h3 data-zh="轨道暗房">Orbital Darkroom</h3><p class="case-thesis" data-zh="同一产品，三种视角。">One object. Three perspectives.</p><p class="case-description" data-zh="为虚构相机设计的广告项目，逐步揭示成片、成片的制作过程和产品结构。">A campaign concept for a fictional camera. The same project reveals its hero shot, how the shot is made, and how the modeled product comes apart.</p><div class="case-deliver"><span class="case-label" data-zh="能力展示">What this demonstrates</span><p data-zh="产品可视化 · 实时布光 · 示意性分解">Product visualization · interactive lighting · illustrative exploded views</p></div><div class="case-actions"><button class="case-link primary-case" data-view="camera" type="button" data-camera-open><span data-zh="进入交互场景">Open interactive scene</span> <span aria-hidden="true">↗</span></button><button class="case-link" data-view="film" type="button"><span data-zh="观看产品短片">Watch campaign film</span> <span aria-hidden="true">↗</span></button></div></div></article><article class="case-feature" data-case="orbit" data-format="square"><div class="case-visual"><div class="case-art visual-orbit"><img class="case-image" src="media/keys.jpg" alt="Assembled Orbit 06 fictional desktop controller" loading="lazy" width="1600" height="1000"><span class="case-number">03</span></div><div class="case-stages" role="group" aria-label="Project chapters"><button data-stage="0" data-image="media/keys.jpg" data-alt="Assembled Orbit 06 fictional desktop controller" data-alt-zh="Orbit 06 六键桌面控制器完整外观" data-note="A restrained industrial palette and tactile form. Six keys and a rotary control define the object." data-note-zh="克制的工业配色、紧凑外形，六个按键和旋钮决定产品性格。" data-format="square" aria-pressed="true" type="button"><span class="stage-number">01</span><span data-zh="完整外观">Assembled</span></button><button data-stage="1" data-image="media/macro.jpg" data-alt="Exploded render of the controller keycaps, switches, plate, board and enclosure" data-alt-zh="控制器键帽、开关、面板、电路板和底壳分解" data-note="Keycaps, switches, top plate, board and enclosure in a readable visual hierarchy. A concept, not a production specification." data-note-zh="键帽、开关、面板、电路板、底壳逐层展开；概念模型，非量产规格。" data-format="wide" aria-pressed="false" type="button"><span class="stage-number">02</span><span data-zh="结构分解">Exploded</span></button><button data-stage="2" data-image="media/orbit-reassembled.jpg" data-alt="Frame from the original animation showing the reassembled controller" data-alt-zh="原始动画中控制器重新组装的画面" data-note="The sequence resolves back into the assembled product. A real frame from the eight-second film." data-note-zh="分解动画回到完整成品；此图是八秒短片的真实渲染帧。" data-format="square" aria-pressed="false" type="button"><span class="stage-number">03</span><span data-zh="回到成品">Reassembled</span></button></div><p class="case-note" aria-live="polite"></p></div><div class="case-info"><div class="case-meta"><span>ORBIT / 06</span><i></i><span data-zh="工业产品动效">Industrial product motion</span></div><h3 data-zh="Orbit 06 控制器">Orbit 06</h3><p class="case-thesis" data-zh="让产品结构一目了然。">Make construction understandable.</p><p class="case-description" data-zh="为虚构桌面控制器制作八秒结构动画：逐层展开，再还原完整成品。让陌生硬件变成易懂的产品叙事。">A fictional desktop controller presented through an eight-second assembly animation: expose the layers, then return to the clean finished object. A study in making unfamiliar hardware intuitive.</p><div class="case-deliver"><span class="case-label" data-zh="能力展示">What this demonstrates</span><p data-zh="工业产品可视化 · 装配动画 · 产品说明">Industrial visualization · assembly animation · product education</p></div><div class="case-actions"><button class="case-link primary-case" data-view="orbit" type="button"><span data-zh="观看 8 秒短片">Watch the 8s film</span> <span aria-hidden="true">↗</span></button></div></div></article></div><section class="software-cases" aria-labelledby="software-title"><div class="portfolio-category"><span>02</span><h3 id="software-title" data-zh="软件与商业解决方案">Software &amp; Business Solutions</h3></div><article class="software-feature"><a class="art dmarc" href="https://dmarcor.com/" target="_blank" rel="noopener" aria-label="Visit Dmarcor"><span class="tag" data-zh="独立产品 · 网站">Web application</span>
-<div class="dash" aria-hidden="true"><div class="db-brand"><i>◈</i> Dmarcor</div><div class="db-ttl">Domain overview<span>Sample data</span></div><div class="domain">example.com <b>● &nbsp;Verified</b></div><div class="checks"><span>✓ &nbsp; SPF</span><span>✓ &nbsp; DKIM</span><span>✓ &nbsp; DMARC</span></div><svg viewBox="0 0 330 70" preserveAspectRatio="none"><defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a77fc" stop-opacity=".33"/><stop offset="1" stop-color="#4a77fc" stop-opacity=".01"/></linearGradient></defs><path fill="url(#shade)" d="M0 61 22 52 44 55 66 38 88 42 110 35 132 40 154 28 176 33 198 26 220 14 242 27 264 18 286 21 308 8 330 4V70H0Z"/><path fill="none" stroke="#4871ff" stroke-width="2.4" d="M0 61 22 52 44 55 66 38 88 42 110 35 132 40 154 28 176 33 198 26 220 14 242 27 264 18 286 21 308 8 330 4"/></svg></div>
-</a><div class="case-info"><div class="case-meta"><span data-zh="已上线的网页应用">Live web application</span></div><h3>Dmarcor</h3><p class="case-thesis" data-zh="让邮件认证状态清晰可见。">Make email authentication visible.</p><p class="case-description" data-zh="面向域名邮件认证的监控应用：DNS 检测和 DMARC 报告。本卡片的界面为示意图，使用示例数据。">A web application for domain authentication monitoring: DNS checks and DMARC reporting. The visual on this card is an illustration using sample data.</p><a class="case-link primary-case" href="https://dmarcor.com/" target="_blank" rel="noopener"><span data-zh="查看应用">Visit application</span> <span aria-hidden="true">↗</span></a></div></article></section>
+<section id="work" class="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-zh="精选作品">Selected work</h2>
+      <p data-zh="工作室自主创作的交互体验与实验短片。">Self-initiated experiments in interaction and film.</p>
+    </div>
+    <article class="daybreak">
+      <img loading="lazy" src="flight/cover.jpg" width="1600" height="1000" alt="UF–01 Daybreak in orbit over Earth">
+      <div class="day-caption">
+        <p class="kicker"><i class="signal"></i><span data-zh="实时 3D  /  概念飞行器">Real-time 3D &nbsp;/&nbsp; Concept vehicle</span></p>
+        <h3 data-zh="UF–01 破晓号">UF–01 Daybreak</h3>
+        <p data-zh="环绕飞船观察双引擎，再跟随检修机器人把雷达从货舱送上机身。">Orbit a spaceplane, then follow its maintenance crew as they move a radar dish from the bay to the hull.</p>
+        <div class="cluster">
+          <a href="flight/" data-flight-link class="btn light small"><span class="fly-text" data-zh="进入 3D 场景">Explore in 3D</span><svg><use href="#ne"/></svg></a>
+          <a href="flight/?inspect=1" data-yard class="minor"><span data-zh="检修现场">Watch the crew</span><svg><use href="#ne"/></svg></a>
+        </div>
+      </div>
+      <button class="watch" data-view="launch"><span class="disc"><svg><use href="#play"/></svg></span><span data-zh="发射短片">Launch film</span></button>
+    </article>
+    <div class="work-pair">
+      <article>
+        <button class="cover" data-view="camera" data-overview aria-label="Open Orbital Darkroom" data-aria-zh="打开轨道暗房">
+          <img loading="lazy" width="1600" height="1000" src="media/s01.jpg" alt="Orbital Darkroom">
+          <span class="cover-cta"><svg><use href="#expand"/></svg></span>
+        </button>
+        <div class="caption">
+          <div><h3 data-zh="轨道暗房">Orbital Darkroom</h3><p data-zh="交互布光与镜头分解">Interactive lighting &amp; lens teardown</p></div>
+          <button class="minor" data-view="film"><svg><use href="#play"/></svg><span data-zh="短片">Film</span> 00:12</button>
+        </div>
+      </article>
+      <article>
+        <a class="cover" href="#orbit" id="to-orbit" aria-label="Explore Orbit 06" data-aria-zh="体验 Orbit 06">
+          <img loading="lazy" width="1600" height="1000" src="media/orbit-campaign.webp" alt="Orbit 06">
+          <span class="cover-cta"><svg><use href="#stack"/></svg></span>
+        </a>
+        <div class="caption">
+          <div><h3 data-zh="Orbit 06 控制器">Orbit 06</h3><p data-zh="工业设计与装配动画">Industrial design &amp; assembly animation</p></div>
+          <button class="minor" data-view="orbit"><svg><use href="#play"/></svg><span data-zh="短片">Film</span> 00:08</button>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
-<section id="services" class="wrap block split">
-<h2 data-zh="服务">Services</h2>
-<div class="list">
-<details open><summary><strong data-zh="网页设计与开发">Web design &amp; development</strong><svg><use href="#plus"/></svg></summary><p data-zh="从单页实验到可用的产品界面。我们共同梳理内容，构建响应式页面，在手机和电脑上测试，并交接源文件。">From a single landing page to a working product interface. Together we structure the content, build responsive pages, test on mobile and desktop, and hand over the source files.</p><button class="text-link" data-service="web" data-zh="聊聊网站需求">Discuss a website</button></details>
-<details><summary><strong data-zh="3D 演示与产品短片">3D demos &amp; product films</strong><svg><use href="#plus"/></svg></summary><p data-zh="用产品照片、参考图和一项核心功能做起点，交付可嵌入网站的 3D 场景、发布短片，或两者兼有。">Start with product photos, a reference and one feature to explain. The result can be an interactive scene for your site, a short launch film or both.</p><button class="text-link" data-service="motion" data-zh="聊聊产品演示">Discuss a demo</button></details>
-<details><summary><strong data-zh="工作流程自动化">Workflow automation</strong><svg><use href="#plus"/></svg></summary><p data-zh="从一份已脱敏的示例文件开始，把重复的清理、导入或文档生成变成可重用的工具，并保留人工审核环节。">With a sample file stripped of private data, we can turn repetitive cleanup, imports or document generation into a reusable tool with a review step.</p><button class="text-link" data-service="tools" data-zh="聊聊自动化">Discuss a workflow</button></details></div>
+<section id="products" class="wrap rows">
+  <div class="section-head"><h2 data-zh="自研产品与原型">Products &amp; prototypes</h2><p data-zh="直接打开应用，或用示例数据试用原型。">Open the app or try a prototype with sample data.</p></div>
+  <a class="product" href="https://dmarcor.com/" target="_blank" rel="noopener">
+    <span class="product-name"><svg class="dm-symbol" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 1 35 10 35 26 18 35 1 26V10ZM18 7l-11 6v10l11 6 11-6V13Z" fill="currentColor" fill-rule="evenodd" stroke="none"/><path d="m10 16 8 4 8-4M18 20v6" stroke-width="3.5"/></svg>Dmarcor</span>
+    <span class="note" data-zh="集中查看多个域名的邮件认证配置和 DMARC 报告。">Monitor email authentication and review DMARC reports across domains.</span>
+    <span class="tag" data-zh="已上线">Live product</span>
+    <span class="go"><span data-zh="访问应用">Open app</span><svg><use href="#ne"/></svg></span>
+  </a>
+  <button class="product" data-view="proof">
+    <span class="product-name"><svg class="proof-symbol" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#3547e8" stroke="none"/><path d="m8 18 7 7 13-13M8 11l7 7 6-6" stroke="white" stroke-width="2.7"/></svg>Proof</span>
+    <span class="note" data-zh="切换买家和创作者视角，体验提出修改、重新交付和验收短片的流程。">Review a film as the buyer, request changes and switch to the creator’s side to deliver a revision.</span>
+    <span class="tag" data-zh="交互原型">Prototype</span>
+    <span class="go"><span data-zh="试用原型">Try demo</span><svg><use href="#ne"/></svg></span>
+  </button>
 </section>
-<section id="process" class="wrap block process" aria-labelledby="process-title">
-<div class="process-head"><div><div class="eyebrow process-eyebrow"><i></i><span data-zh="工作室协作系统">Studio operating model</span></div><h2 id="process-title"><span data-zh="同一个项目，">One project.</span><br><span data-zh="同一个方向。">One shared direction.</span></h2></div><p data-zh="你不需要在设计、视觉、技术之间分别协调。Stellar 作为创始人和项目负责人，是你的统一联系人；我们以统一的计划协同每个环节。">You do not have to coordinate design, visuals and development separately. Stellar, the founder and delivery lead, is your accountable point of contact from the first brief to the final handover.</p></div>
-<div class="capability-rail" aria-label="Coordinated capabilities"><span data-zh="策略 与 设计">01 / Direction &amp; design</span><span data-zh="3D 与 动效">02 / 3D &amp; motion</span><span data-zh="开发 与 集成">03 / Development &amp; integration</span><span data-zh="测试 与 交付">04 / QA &amp; handover</span></div>
-<ol class="process-grid">
-<li><div class="phase-top"><span>01</span><span data-zh="定义">ALIGN</span></div><h3 data-zh="共同对齐">Define the outcome</h3><p data-zh="从你的目标、参考和约束开始，共同确定范围、预算和交付标准。">Start with your goals, references and constraints. Agree on scope, budget and acceptance criteria before work begins.</p><div class="checkpoint"><i></i><span data-zh="检查点：项目范围">Checkpoint: agreed brief</span></div></li>
-<li><div class="phase-top"><span>02</span><span data-zh="原型">PROTOTYPE</span></div><h3 data-zh="先看见再决定">Make it tangible</h3><p data-zh="通过视觉方向、交互草图或小型原型，早期共同确定方向，不浪费开发成本。">Review a visual direction, interaction sketch or small prototype early. Decide together before committing to the full build.</p><div class="checkpoint"><i></i><span data-zh="检查点：原型审核">Checkpoint: direction review</span></div></li>
-<li><div class="phase-top"><span>03</span><span data-zh="构建">BUILD</span></div><h3 data-zh="协同制作">Build and iterate</h3><p data-zh="按统一计划协同设计、视觉与技术。通过可使用的版本和约定的反馈节奏，持续推进。">Coordinate design, visuals and code against one plan. Review working versions and iterate within agreed feedback rounds.</p><div class="checkpoint"><i></i><span data-zh="检查点：可用版本">Checkpoint: working preview</span></div></li>
-<li><div class="phase-top"><span>04</span><span data-zh="交付">DELIVER</span></div><h3 data-zh="测试与交接">Ship with confidence</h3><p data-zh="按双方约定的验收标准测试，处理范围内的问题，交付需要的文件和说明。">Test against the agreed acceptance criteria, address in-scope issues and deliver the required files and practical handover notes.</p><div class="checkpoint"><i></i><span data-zh="检查点：验收交接">Checkpoint: acceptance</span></div></li>
-</ol>
-<div class="process-bottom"><p><strong data-zh="过程透明，反馈有节奏，责任归一处。">Visible progress. Structured feedback. One accountable lead.</strong></p><a class="text-link" href="#contact" data-zh="讨论你的项目">Discuss your project</a></div>
+<section id="about">
+  <div class="wrap process" id="process">
+    <div>
+      <p class="kicker"><i class="signal"></i><span data-zh="合作方式">Working with us</span></p>
+      <h2 data-zh="先做一个固定报价的小项目。">Start with a fixed-fee pilot.</h2>
+      <p class="about" data-zh="我是 Stellar，Unflesh Studio 的创始人。你会直接和我沟通。我会先和你定下一个能验证的小目标，比如让买家在手机上完成一次询价。">I’m Stellar, founder of Unflesh Studio. You’ll work directly with me. We start with one task we can test together, like completing a quote request on a phone.</p>
+    </div>
+    <ol>
+      <li><h3 data-zh="确定范围与费用">Scope &amp; price</h3><p data-zh="发来一个链接、参考图或脱敏示例。开工前，双方书面确认交付范围、固定报价、工期和付款节点。">Send a link, reference or anonymized example. We agree on the deliverable, fixed fee, timeline and payment terms in writing before work starts.</p></li>
+      <li><h3 data-zh="试用并反馈">Review a working version</h3><p data-zh="用真实业务场景测试预览版。我们根据约定的验收标准和修改轮次完善细节。">Try the preview on a real task. We check it against the agreed criteria and refine it within the planned review rounds.</p></li>
+      <li><h3 data-zh="验收与交接">Handover</h3><p data-zh="验收后交付约定文件、测试记录和使用说明。是否继续扩展，由你决定。">Receive the agreed files, test notes and instructions. You decide whether a larger rollout makes sense.</p></li>
+    </ol>
+  </div>
 </section>
-<section id="about" class="wrap block split"><h2 data-zh="关于工作室">The studio</h2><div><p class="about" data-zh="我们是 Unflesh Studio，一个由 Stellar 创立和主导的跨领域数字工作室。每个项目都在共同的目标下运用设计、3D 与软件技术。">Unflesh Studio is a founder-led multidisciplinary digital studio. We approach design, 3D and software as parts of one shared project.</p><p class="body" data-zh="我是 Stellar，你的项目负责人和主要联系人。破晓号、产品概念和这里的软件作品都是独立研发作品，用于展示工作室的实际能力。">I’m Stellar, your project lead and main point of contact. Daybreak, the product concepts and software shown here are independent work, built to demonstrate what the studio can do.</p></div></section>
-<section id="contact" class="wrap block split">
-<div><h2 data-zh="聊聊项目">Get in touch</h2><p class="body" data-zh="告诉我们你正在做什么。一起确定你需要的结果、范围与下一步行动。">Tell us what you are building. Let’s agree on the outcome, scope and next step.</p>
-<a class="contact-address" href="mailto:unflesh.studio@proton.me">unflesh.studio@proton.me</a><a class="social" href="https://x.com/StellarSanuu1w" target="_blank" rel="noopener">X &nbsp; @StellarSanuu1w</a></div>
-<form id="brief-form"><label for="service" data-zh="项目类型">Project type</label><select id="service"><option value="other" data-zh="还没想好">Not sure yet</option><option value="web" data-zh="网站与应用">Website or web app</option><option value="motion" data-zh="3D 互动与产品短片">3D demo or product film</option><option value="tools" data-zh="流程自动化">Workflow automation</option></select>
-<div class="brief-fields"><div><label for="timeline" data-zh="期望交付时间（选填）">Target date (optional)</label><input id="timeline" maxlength="120" autocomplete="off" placeholder="e.g. within two weeks"></div><div><label for="budget" data-zh="预算范围（选填）">Budget range (optional)</label><input id="budget" maxlength="120" autocomplete="off" placeholder="Currency and range"></div></div>
-<label for="brief" data-zh="项目简述">Project brief</label><textarea id="brief" rows="4" maxlength="1400" required placeholder="What would you like people to see or do?"></textarea>
-<div class="form-actions"><button type="submit" class="pill" data-zh="打开邮件草稿">Draft an email</button><button type="button" class="text-link" id="copy" data-zh="复制需求">Copy brief</button></div>
-<p id="status" aria-live="polite" data-zh="内容只留在此设备。请在邮件应用或 X 中确认发送。">Nothing is sent here. Send the draft in your email app or paste the brief into X.</p></form>
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <p class="kicker"><i class="signal"></i><span data-zh="项目询价">Request a quote</span></p>
+      <h2><span data-zh="聊聊你的项目">Start a project</span><b data-zh="。">.</b></h2>
+      <p data-zh="用一两句话说说现在卡在哪一步。我们会据此确认还需要哪些资料，再给你首期方案与报价。">What’s slowing your team down? A short example helps us work out what we’ll need to quote the first step.</p>
+      <a class="email" href="mailto:unflesh.studio@proton.me">unflesh.studio@proton.me <svg><use href="#ne"/></svg></a>
+      <a class="social" href="https://x.com/StellarSanuu1w" target="_blank" rel="noopener">X &nbsp; @StellarSanuu1w <svg><use href="#ne"/></svg></a>
+    </div>
+    <form id="brief-form">
+      <label for="service" data-zh="需要什么帮助？">What do you need?</label>
+      <select id="service">
+        <option value="other" data-zh="先聊聊问题">Help figuring out where to start</option>
+        <option value="tools" data-zh="工作流程自动化">Workflow automation</option>
+        <option value="web" data-zh="企业产品网站与应用">Product website or web app</option>
+        <option value="motion" data-zh="3D 演示或产品短片">3D demo or product film</option>
+      </select>
+      <label for="brief" data-zh="项目简述">Project brief</label>
+      <textarea id="brief" rows="4" maxlength="1400" required placeholder="What is getting in the way?"></textarea>
+      <div class="brief-fields">
+        <div><label for="timeline" data-zh="期望时间（选填）">Timeline (optional)</label><input id="timeline" maxlength="120" autocomplete="off"></div>
+        <div><label for="budget" data-zh="预算（选填）">Budget (optional)</label><input id="budget" maxlength="120" autocomplete="off"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn hot" type="submit"><span data-zh="打开邮件草稿">Draft an email</span><svg><use href="#ne"/></svg></button>
+        <button class="minor" type="button" id="copy"><svg><use href="#copy-icon"/></svg><span data-zh="复制需求">Copy brief</span></button>
+      </div>
+      <p id="status" aria-live="polite" data-zh="请在邮件应用中确认发送，也可复制需求自行发送。">Review and send the draft in your email app, or copy the brief to send it yourself.</p>
+      <noscript>Please email your brief directly to unflesh.studio@proton.me.</noscript>
+    </form>
+  </div>
+  <footer class="wrap">
+    <a href="#top" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Unflesh Studio</a>
+    <span>© 2027 &nbsp; Unflesh Studio</span>
+    <a href="flight/credits.html" data-zh="地图署名">Map credits</a>
+    <a class="up" href="#top"><span data-zh="回到顶部">Back to top</span><svg><use href="#arrow"/></svg></a>
+  </footer>
 </section>
 </main>
-<footer class="wrap"><span>© 2026 Unflesh Studio · <a href="flight/credits.html" data-zh="地图署名">Map credits</a></span><a href="#top" data-zh="回到顶部">Back to top</a></footer>
-<dialog aria-labelledby="viewer-title"><div class="bar"><h2 id="viewer-title"></h2><button id="alternative" hidden></button><button class="circle" id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div><div id="media"></div></dialog>
-</body></html>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="bar">
+    <h2 id="viewer-title"></h2>
+    <button id="alternative" hidden></button>
+    <button id="close" aria-label="Close viewer"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div id="media"></div>
+</dialog>
+</body>
+</html>
