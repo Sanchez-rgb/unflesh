@@ -91,40 +91,148 @@
     try { history.replaceState(history.state, '', url); } catch {}
   });
 
+  const review = byId('review');
+  const helper = byId('delivery-tip');
+  const templates = {
+    other: ['What we do\n\nWhat we want to change\n\nWhat a good result looks like\n', '我们的业务\n\n目前遇到的问题\n\n希望达到的效果\n'],
+    web: ['Product or current URL\n\nWho visits the site\n\nWhat buyers should be able to do\n', '产品或现有网址\n\n目标客户\n\n希望访客在页面完成什么操作\n'],
+    tools: ['Task we repeat\n\nWhat comes in\n\nWhat we need out\n\nA step that needs human review\n', '反复处理的任务\n\n原始材料\n\n期望输出\n\n需要人工复核的环节\n'],
+    motion: ['Product and feature to explain\n\nWhere the demo will appear\n\nPhotos, models or references available\n', '产品与想展示的功能\n\n投放场景\n\n现有的照片、模型或参考链接\n']
+  };
+  const starter = byId('starter');
+  const reference = byId('reference');
+  const exampleNames = {camera:'Orbital Darkroom',film:'Orbital Darkroom · Film',orbit:'Orbit 06',proof:'Proof',launch:'UF–01 Daybreak',reel:'Unflesh Studio · Showreel'};
+  let referenceKey = '';
+  function setReference(key) {
+    referenceKey = Object.hasOwn(exampleNames,key) ? key : '';
+    reference.hidden = !referenceKey;
+    reference.querySelector('strong').textContent = exampleNames[referenceKey] || '';
+  }
+  reference.querySelector('button').onclick = () => { setReference(''); resetFeedback(); brief.focus(); };
+  function updateTemplateVisibility() {
+    starter.hidden = !!brief.value.trim();
+  }
+  function templateOnly() {
+    return Object.values(templates).flat().some(t => t.trim() === brief.value.trim());
+  }
+  starter.onclick = () => {
+    if (brief.value.trim()) return;
+    brief.value = tr(...templates[service.value]);
+    brief.focus();
+    const start = brief.value.indexOf('\n')+1;
+    brief.setSelectionRange(start,start);
+    brief.dispatchEvent(new Event('input'));
+  };
+  brief.addEventListener('input',updateTemplateVisibility);
+  document.addEventListener('studio:lang', () => {
+    if (templateOnly()) brief.value = tr(...templates[service.value]);
+  });
+  updateTemplateVisibility();
+  function goToContact(type, key='') {
+    if (templateOnly() && service.value!==type) brief.value='';
+    setReference(key);
+    setService(type);
+    updateTemplateVisibility();
+    if (!offline) {
+      const url = new URL(location.href);
+      url.searchParams.set('service', type);
+      url.searchParams.delete('work');
+      url.hash='contact';
+      if (url.href!==location.href) history.pushState(null,'',url);
+    }
+    byId('contact').scrollIntoView({block:'start'});
+    if (!matchMedia('(pointer:coarse)').matches) brief.focus({preventScroll:true});
+  }
   for (const el of all('[data-service]')) {
     el.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      setService(el.dataset.service);
-      byId('contact').scrollIntoView({ block: 'start' });
-      brief.focus({ preventScroll: true });
+      goToContact(el.dataset.service);
     });
   }
-  service.addEventListener('change', updatePrompt);
+  service.addEventListener('change', () => {
+    if (templateOnly()) brief.value = tr(...templates[service.value]);
+    updatePrompt();
+  });
   for (const input of [brief, timeline, budget]) input.addEventListener('input', resetFeedback);
-
   function draft() {
     const message = brief.value.trim();
-    brief.setCustomValidity(message ? '' : tr('Describe your project in a few words.', '请简单描述一下你的需求。'));
+    brief.setCustomValidity(message && !templateOnly() ? '' : tr('Add a few details about your project.', '请补充具体的项目需求。'));
     if (!form.reportValidity()) return;
     const type = service.selectedOptions[0].textContent.trim();
     const lines = [tr('Hi Stellar,', '你好，Stellar！'), '', tr('Project: ', '项目类型：') + type];
+    if (referenceKey) lines.push(tr('Reference: ','参考作品：')+exampleNames[referenceKey]);
     if (timeline.value.trim()) lines.push(tr('Target date: ', '期望交付时间：') + timeline.value.trim());
     if (budget.value.trim()) lines.push(tr('Budget: ', '预算：') + budget.value.trim());
     lines.push('', message);
     return { subject: 'Unflesh Studio / ' + type, body: lines.join('\n') };
   }
-
-  form.noValidate = true;
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const text = draft();
-    if (!text) return;
+  function mailLink(text) {
+    return 'mailto:' + email + '?subject=' + encodeURIComponent(text.subject) + '&body=' + encodeURIComponent(text.body.replace(/\r?\n/g, '\r\n'));
+  }
+  let current;
+  form.noValidate=true;
+  form.onsubmit = e => {
+    e.preventDefault();
+    current=draft(); if (!current) return;
     resetFeedback();
-    status.textContent = tr('Send the draft in your mail app. If it does not open, copy the brief and email ', '请在邮件应用中确认发送。若没有打开，请复制需求发到 ') + email;
-    const body = text.body.replace(/\r?\n/g, '\r\n');
-    location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(text.subject) + '&body=' + encodeURIComponent(body);
-  });
+    byId('draft-subject').textContent=current.subject;
+    byId('draft-body').textContent=current.body;
+    helper.textContent = tr('Choose where to open your draft. You’ll send it there.', '请选择打开草稿的方式，在邮件应用中确认发送。');
+    review.showModal();
+    review.scrollTop = 0;
+  };
+  byId('compose').onclick = () => {
+    const link=mailLink(current);
+    helper.textContent=tr('If the app didn’t open or cut off the text, copy the message or download your brief.', '邮件应用未打开或文字被截断时，可复制正文或下载简述。');
+    location.href=link;
+  };
+  byId('open-gmail').onclick = () => {
+    const url=new URL('https://mail.google.com/mail/');
+    url.search=new URLSearchParams({view:'cm',fs:'1',to:email,su:current.subject,body:current.body});
+    window.open(url.href,'_blank','noopener,noreferrer');
+    helper.textContent=tr('Review the draft in Gmail. If it did not open, copy the message below.', '请在 Gmail 中确认发送。若没有打开，可复制正文自行发送。');
+  };
+  byId('save-draft').onclick = () => {
+    const a = document.createElement('a');
+    const body = [tr('To: ', '收件人：')+email, current.subject, '', current.body].join('\n');
+    a.href = URL.createObjectURL(new Blob(['\uFEFF',body], {type:'text/plain;charset=utf-8'}));
+    a.download='Unflesh-'+service.value+'-brief.txt';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+    helper.textContent = tr('The file is for your records. No message has been sent by this site.', '简述已生成，网站不会代发邮件。');
+  };
+  byId('edit-close').onclick=()=>review.close();
+  byId('edit-draft').onclick=()=>{review.close();brief.focus();};
+  review.addEventListener('click',e=>{if(e.target===review)review.close()});
+  async function copyValue(value,root) {
+    try { await navigator.clipboard.writeText(value);return true; }
+    catch {
+      const el = document.createElement('textarea');
+      el.value=value; el.readOnly=true;
+      el.style.cssText='position:fixed;top:0;left:0;opacity:0';
+      const before=document.activeElement;
+      root.append(el);el.select();
+      let ok=false;
+      try { ok=document.execCommand('copy'); }catch {}
+      el.remove();before?.focus({preventScroll:true});return ok;
+    }
+  }
+  function highlight(el) {
+    const sel=getSelection(), range = document.createRange();
+    range.selectNodeContents(el); sel.removeAllRanges();sel.addRange(range);
+  }
+  byId('copy-address').onclick=async()=>{
+    const ok=await copyValue(email,document.body);
+    if (!ok) highlight(document.querySelector('.mail-row a'));
+    const note=byId('address-note');
+    note.textContent=ok?tr('Address copied','邮箱已复制'):tr('Select and copy the address','请选择并复制邮箱');
+    setTimeout(()=>note.textContent='',3000);
+  };
+  byId('copy-draft').onclick=async()=>{
+    const ok = await copyValue(current.body, review);
+    if(!ok) highlight(byId('draft-body'));
+    helper.textContent=ok?tr('Message copied. Paste it into an email to ','正文已复制，请粘贴到邮件中，发送至 ')+email:tr('Copy the selected message.','请手动复制选中的正文。');
+  };
 
   byId('copy').addEventListener('click', async event => {
     event.preventDefault();
@@ -183,15 +291,58 @@
 
   // Browsers isolate the DOM of file: iframes, so they forward Escape explicitly.
   if (offline) window.addEventListener('message', event => {
-    if (event.source !== media.querySelector('iframe')?.contentWindow) return;
+    if (event.source !== media.querySelector('iframe:not([hidden])')?.contentWindow) return;
     if (event.origin !== 'null' && event.origin !== location.origin) return;
     if (event.data?.studioViewer === 'close') viewer.close();
   });
 
-  function clearMedia() {
-    media.querySelector('video')?.pause();
-    media.replaceChildren();
+  const shareResult=byId('share-result');
+  let shareTimeout, contactAfterClose;
+  function selectedStage() {
+    const doc=media.querySelector('iframe:not([hidden])')?.contentDocument;
+    if (!doc) return cameraStage;
+    const n=Array.from(doc.querySelectorAll('nav button')).findIndex(el=>el.getAttribute('aria-pressed')==='true');
+    return n>=0 ? n : cameraStage;
   }
+  function permalink(key) {
+    const url=offline ? new URL('https://sanchez-rgb.github.io/unflesh/') : new URL(location.pathname, location.origin);
+    url.searchParams.set('lang',tr('en','zh'));
+    url.searchParams.set('work',key);
+    if (key==='camera') {
+      const stage=selectedStage();
+      if(stage) url.searchParams.set('stage',stage);
+    }
+    return url.href;
+  }
+  byId('quote-work').onclick=()=>{
+    contactAfterClose=viewer.dataset.view;
+    viewer.close();
+  };
+  byId('share-work').onclick=async()=>{
+    const url=permalink(viewer.dataset.view);
+    const ok=await copyValue(url,viewer);
+    shareResult.textContent=ok?tr('Link copied','作品链接已复制'):url;
+    shareResult.hidden=false;
+    if (!ok) highlight(shareResult);
+    clearTimeout(shareTimeout);
+    shareTimeout=setTimeout(()=>shareResult.hidden=true,ok?2000:12000);
+  };
+  function clearMedia() {
+    shareResult.hidden=true;
+    clearTimeout(shareTimeout);
+    media.querySelector('video')?.pause();
+    // Keep the review in memory only for the lifetime of this page.
+    for (const child of [...media.children]) {
+      if (child.dataset.proof && child.contentDocument) {
+        child.contentDocument.querySelector('video')?.pause();
+        child.hidden=true;
+      } else child.remove();
+    }
+  }
+  document.addEventListener('studio:lang',()=>{
+    const doc=media.querySelector('[data-proof]')?.contentDocument;
+    if (doc && doc.documentElement.lang.startsWith('zh')!==zh) doc.getElementById('lang')?.click();
+  });
 
   function show(view) {
     if (!Object.hasOwn(names, view)) return;
@@ -221,11 +372,16 @@
       video.src = path;
       media.append(video);
       video.play().catch(() => {});
+    } else if (view==='proof' && media.querySelector('[data-proof]')) {
+      const frame=media.querySelector('[data-proof]');
+      frame.title=title;
+      frame.hidden=false;
     } else {
       const frame = document.createElement('iframe');
+      if (view==='proof') frame.dataset.proof='1';
       frame.title = title;
       frame.allowFullscreen = true;
-      frame.src = (view === 'camera' ? 'orbital.html' : 'proof/index.html') + '?lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
+      frame.src = (view === 'camera' ? 'orbital.html' : 'proof/index.html') + '?v=client4&lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
       frame.addEventListener('load', () => {
         // The camera includes a film fallback for devices without WebGL.
         const doc = frame.contentDocument;
@@ -250,7 +406,11 @@
       show(el.dataset.view);
     });
   }
-  alternate.addEventListener('click', () => show(viewer.dataset.view === 'camera' ? 'film' : 'camera'));
+  alternate.addEventListener('click', () => {
+    const inScene=viewer.dataset.view==='camera';
+    if (inScene) cameraStage=selectedStage();
+    show(inScene ? 'film' : 'camera');
+  });
   close.addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
     if (event.target === viewer) viewer.close();
@@ -258,6 +418,21 @@
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
     clearMedia();
-    opener?.focus({ preventScroll: true });
+    if (params.has('work') && !offline) {
+      const url = new URL(location.href);
+      url.searchParams.delete('work');
+      url.searchParams.delete('stage');
+      history.replaceState(null,'',url);
+    }
+    if (contactAfterClose) {
+      goToContact(contactAfterClose==='proof'?'tools':'motion',contactAfterClose);
+      contactAfterClose=null;
+    } else opener?.focus({preventScroll:true});
   });
+  const deepWork=params.get('work');
+  if (Object.hasOwn(names,deepWork) && !location.hash) {
+    cameraStage=['1','2'].includes(params.get('stage'))?Number(params.get('stage')):0;
+    opener=all('[data-view]').find(el=>el.dataset.view===deepWork && !el.closest('[hidden]'));
+    show(deepWork);
+  }
 })();

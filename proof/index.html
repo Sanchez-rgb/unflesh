@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Try a film review from both sides. Leave feedback, simulate a revised delivery and approve it in this independent demo by Unflesh Studio.">
+  <meta name="description" content="Try a product film review as buyer and creator, compare edits and export a local review record. An interactive prototype by Unflesh Studio.">
   <meta name="robots" content="noindex">
-  <title>Proof — Delivery review demo by Unflesh Studio</title>
-  <link rel="stylesheet" href="proof.css">
-  <script src="proof.js" defer></script>
+  <title>Proof — Film review by Unflesh Studio</title>
+  <link rel="stylesheet" href="proof.css?v=2">
+  <script src="proof.js?v=2" defer></script>
 </head>
 <body>
   <header>
     <div class="rail">
       <div class="brand">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3547e8"/><path d="M8 15l6 6L25 10M8 9l6 6 5-5" stroke="white" stroke-width="2.5" fill="none"/></svg>
-        Proof<small data-zh="交付审核演示">Delivery review demo</small>
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#4058f4"/><path d="M8 15l6 6L25 10M8 9l6 6 5-5" stroke="white" stroke-width="2.5" fill="none"/></svg>
+        Proof<small data-zh="交付审核演示">Film review demo</small>
       </div>
       <div class="controls">
         <div class="toggle" role="group" aria-label="View as">
@@ -28,53 +28,74 @@
   <main>
     <div class="row top">
       <div>
-        <p class="label"><span data-zh="演示 024">DEMO 024</span><span class="detail" data-zh="  /  成片交付"> &nbsp; / &nbsp; FINAL DELIVERY</span></p>
+        <p class="label"><span data-zh="演示 024">DEMO 024</span><span class="detail" data-zh="  /  产品短片"> &nbsp; / &nbsp; PRODUCT FILM</span></p>
         <h1>Orbital Camera</h1>
-        <p class="meta"><span data-zh="产品短片">Product film</span> &nbsp;·&nbsp; Unflesh Studio &nbsp;·&nbsp; <span id="ver">Version 1</span></p>
       </div>
       <span id="pill" class="pill" role="status"></span>
     </div>
     <div class="grid">
       <article>
-        <video muted playsinline controls preload="metadata" poster="../media/s01.jpg" aria-label="Orbital Camera, a silent 12-second film of a camera and its components" src="../media/camera.mp4"></video>
-        <div class="row caption">
-          <div class="file-info">
-            <span class="file">MP4</span>
-            <div><strong id="name"></strong><small>1280 × 800 &nbsp;·&nbsp; <span data-zh="12 秒 · 无声">12s · Silent</span></small></div>
+        <div class="player">
+          <video muted playsinline controls preload="metadata" poster="camera-0.webp" aria-label="Orbital Camera, a silent 12-second film of a camera and its components" src="../media/camera.mp4"></video>
+          <div id="side" hidden>
+            <div class="pair">
+              <figure><figcaption id="beforeLabel"></figcaption><img id="before" alt="" width="800" height="500"></figure>
+              <figure><figcaption id="afterLabel"></figcaption><img id="after" alt="" width="800" height="500"></figure>
+            </div>
+            <div class="samples">
+              <span data-zh="对比时间点">Compare frames</span>
+              <button data-frame="0">00:00</button><button data-frame="1">00:03</button><button data-frame="2">00:05</button>
+            </div>
           </div>
-          <button id="reset" class="reset" data-zh="↺ 重置演示">↺ Reset demo</button>
+        </div>
+        <div class="caption">
+          <div id="versions" hidden>
+            <label for="version" data-zh="版本">Version</label>
+            <select id="version"></select>
+            <button id="compare" aria-pressed="false"></button>
+          </div>
+          <div class="row info">
+            <div><strong id="name"></strong><small id="metadata"></small></div>
+            <button id="reset" class="quiet" data-zh="↺ 重置演示">↺ Reset demo</button>
+          </div>
         </div>
       </article>
       <aside aria-labelledby="title">
+        <div id="progress"><i></i><i></i><i></i></div>
         <h2 id="title"></h2>
-        <div class="row amount"><small data-zh="模拟项目款">Demo milestone</small><div id="sum">$90 <span class="currency">USD</span></div></div>
-        <ol class="steps" id="steps"></ol>
-        <div class="note" id="note" hidden>
-          <strong id="memoTitle"></strong>
-          <span id="memo" dir="auto"></span>
-        </div>
+        <p id="hint" aria-live="polite"></p>
+        <div id="note" hidden><strong id="memoTitle"></strong><span id="memo" dir="auto"></span></div>
         <div class="actions">
-          <p id="hint" class="hint" aria-live="polite"></p>
-          <button class="action primary" id="go"></button>
-          <button class="action" id="change" data-zh="要求修改">Request changes</button>
+          <button class="action primary" id="change" data-zh="要求修改">Request changes</button>
+          <button class="action" id="go"></button>
+        </div>
+        <div class="record">
+          <div class="row">
+            <h3 data-zh="审核记录">Review log</h3>
+            <button class="quiet" id="export"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg><span data-zh="导出 TXT">Export TXT</span></button>
+          </div>
+          <ol id="log"></ol>
         </div>
       </aside>
     </div>
     <footer>
       <a id="home" href="../index.html">UNFLESH &nbsp; / &nbsp; STUDIO</a>
-      <span data-zh="独立原型，使用示例数据。所有操作仅在本页模拟，不会收付款或发送消息。">Independent prototype with sample data. Nothing is paid or sent. Changes stay on this page.</span>
+      <span data-zh="独立原型。审核记录仅保留在当前页面，关闭前请导出。不会发送消息。">Independent demo. Nothing is sent. Export the log before closing this page to keep a copy.</span>
     </footer>
   </main>
   <dialog id="modal" aria-labelledby="heading" aria-describedby="explain">
     <h2 id="heading"></h2>
     <p id="explain"></p>
-    <label id="entry" hidden>
-      <span data-zh="修改意见">Revision note</span>
-      <textarea id="feedback" maxlength="280" aria-describedby="error" placeholder="For example, hold the final shot a little longer."></textarea>
-    </label>
-    <div id="error" role="alert"></div>
-    <button class="action primary" id="ok"></button>
-    <button class="action" id="cancel" data-zh="取消">Cancel</button>
+    <div id="entry" hidden>
+      <div id="choices"></div>
+      <label for="feedback" data-zh="补充说明（选填）">Additional note (optional)</label>
+      <textarea id="feedback" maxlength="280" rows="2" placeholder="What should the creator keep in mind?"></textarea>
+      <small data-zh="演示使用预剪版本。文字意见会存入记录，不会自动改片。">This demo uses pre-edited cuts. Notes go in the log and do not change the film.</small>
+    </div>
+    <div class="row">
+      <button class="action" id="cancel" data-zh="取消">Cancel</button>
+      <button class="action primary" id="ok"></button>
+    </div>
   </dialog>
 </body>
 </html>

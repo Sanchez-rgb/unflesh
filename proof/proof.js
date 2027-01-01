@@ -3,174 +3,318 @@
 const el = id => document.getElementById(id);
 const film = document.querySelector('video');
 const modal = el('modal');
-const translations = Array.from(document.querySelectorAll('[data-zh]'), node => [node, node.textContent]);
 const embedded = window.self !== window.top;
+const phrases = Array.from(document.querySelectorAll('[data-zh]'), node => [node, node.textContent]);
+let zh = new URLSearchParams(location.search).get('lang') === 'zh';
+const t = (en, cn) => zh ? cn : en;
+const cuts = {
+  camera: {
+    src:'../media/camera.mp4', seconds:12,
+    title:['Original', '原版'],
+    request:['Restore the studio scene', '恢复摄影棚片段'],
+    detail:['12s with the lighting setup and lens sequence.', '12 秒，保留布光现场和镜头分解。']
+  },
+  lens: {
+    src:'lens.mp4', seconds:6,
+    title:['Lens first', '镜头开场'],
+    request:['Open on the lens parts', '先展示镜头结构'],
+    detail:['6s from separate elements to the finished camera.', '6 秒，从零件分解画面过渡到完整相机。']
+  },
+  product: {
+    src:'product.mp4', seconds:8,
+    title:['Product cut', '产品版'],
+    request:['Hold the final shot', '延长成品定格'],
+    detail:['8s without the studio scene. Hold the camera for one extra second.', '8 秒，去掉摄影棚片段，成品画面多停 1 秒。']
+  }
+};
+let role = 'buyer', stage = 'review', versions = [{cut:'camera'}], current = 0;
+let comparing = false, frame = 1, intent = '';
+const latest = () => versions.length - 1;
+const preview = () => stage === 'revise' && role === 'maker';
+const target = () => latest() + Number(preview());
+const cutAt = i => i === versions.length ? versions[latest()].request.cut : versions[i].cut;
+const v = i => i === versions.length ? t('Draft', '预览') : 'V' + (i + 1);
+const label = i => v(i) + ' · ' + t(...cuts[cutAt(i)].title);
+const seconds = n => t(n + 's', n + ' 秒');
+
 if (embedded && location.protocol === 'file:') {
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !modal.open && !event.defaultPrevented && !document.fullscreenElement) {
-      parent.postMessage({ studioViewer: 'close' }, '*');
+      parent.postMessage({studioViewer:'close'}, '*');
     }
   });
 }
-let zh = new URLSearchParams(location.search).get('lang') === 'zh';
-let role = 'buyer', stage = 'review', version = 1, feedback = null;
+modal.addEventListener('keydown', event => {
+  if (event.key === 'Escape') event.stopPropagation();
+});
 
-const t = (en, cn) => zh ? cn : en;
-const versionLabel = n => t('Version ' + n, '第 ' + n + ' 版');
-
-function setLanguage() {
+function language() {
   document.documentElement.lang = t('en', 'zh-CN');
-  document.title = t('Proof — Delivery review demo by Unflesh Studio', 'Proof — Unflesh Studio 交付审核演示');
-  translations.forEach(([node, en]) => {node.textContent = t(en, node.dataset.zh)});
+  document.title = t('Proof — Film review by Unflesh Studio', 'Proof — Unflesh Studio 交付审核演示');
+  phrases.forEach(([node, en]) => {node.textContent = t(en, node.dataset.zh)});
   document.querySelector('.toggle').ariaLabel = t('View as', '切换身份');
   el('lang').textContent = t('中文', 'EN');
   el('lang').lang = t('zh-CN', 'en');
   el('lang').ariaLabel = t('切换中文', 'Switch to English');
-  film.ariaLabel = t('Orbital Camera, a silent 12-second film of a camera and its components', 'Orbital Camera，展示相机与内部结构的 12 秒无声短片');
-  el('feedback').placeholder = t('For example, hold the final shot a little longer.', '例如，最后一个镜头请多停留一秒。');
+  el('feedback').placeholder = t('What should the creator keep in mind?', '还有什么需要创作者留意？');
   if (embedded) el('home').removeAttribute('href');
   else el('home').href = '../index.html?lang=' + t('en', 'zh');
   render();
 }
 
-function step(state, title, detail) {
-  const li = document.createElement('li');
-  li.className = state;
-  if (state === 'now') li.setAttribute('aria-current', 'step');
-  const marker = document.createElement('i');
-  marker.textContent = state === 'done' ? '✓' : el('steps').childElementCount + 1;
-  const words = document.createElement('div');
-  const heading = document.createElement('b'), text = document.createElement('small');
-  heading.textContent = title;
-  text.textContent = detail;
-  words.append(heading, text);
-  li.append(marker, words);
-  el('steps').append(li);
+function events() {
+  const items = [];
+  versions.forEach(({cut, request}, i) => {
+    const edit = cuts[cut];
+    items.push({version:v(i), title:t(edit.title[0] + ' delivered', '创作者交付了' + edit.title[1]) + ' · ' + seconds(edit.seconds)});
+    if (request) {
+      const direction = t(...cuts[request.cut].request);
+      items.push({version:v(i), title:t('Buyer requested “' + direction + '”', '买方要求「' + direction + '」'), note:request.note});
+    }
+  });
+  if (stage === 'done') items.push({version:v(latest()), title:t('Buyer approved the film', '买方已验收成片')});
+  return items;
+}
+function showLog() {
+  const list = el('log');
+  list.replaceChildren();
+  for (const item of events().reverse()) {
+    const li = document.createElement('li');
+    const badge = document.createElement('b');
+    badge.textContent = item.version;
+    const text = document.createElement('div');
+    text.textContent = item.title;
+    if (item.note) {
+      const note = document.createElement('small');
+      note.dir = 'auto';
+      note.textContent = item.note;
+      text.append(note);
+    }
+    li.append(badge, text);
+    list.append(li);
+  }
+}
+function exportLog() {
+  const lines = ['Proof / Orbital Camera', t('Demo review log · Unflesh Studio', '审核演示记录 · Unflesh Studio'),
+    t('Status at export — ', '导出时状态 — ') + el('pill').textContent,
+    t('Pre-edited versions. Written notes are recorded separately.', '演示使用预剪版本。文字意见仅作记录。'), ''];
+  for (const item of events()) {
+    lines.push(item.version + ' · ' + item.title);
+    if (item.note) lines.push('   ' + t('Note — ', '备注 — ') + item.note.replaceAll('\n', '\n   '));
+  }
+  const url = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], {type:'text/plain;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Proof-Orbital-Camera-' + v(latest()) + '.txt';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function showFrame() {
+  const right = current || target(), left = current ? current - 1 : 0;
+  for (const [id, n] of [['before', left], ['after', right]]) {
+    const edit = cutAt(n);
+    el(id + 'Label').textContent = label(n);
+    el(id).src = edit + '-' + frame + '.webp';
+    el(id).alt = label(n) + ' · 00:0' + [0,3,5][frame];
+  }
+  document.querySelectorAll('[data-frame]').forEach(button => button.setAttribute('aria-pressed', String(frame) === button.dataset.frame));
+}
+function player() {
+  const id = cutAt(current), edit = cuts[id];
+  if (film.getAttribute('src') !== edit.src) {
+    film.pause();
+    film.poster = id + '-0.webp';
+    film.src = edit.src;
+  }
+  film.ariaLabel = 'Orbital Camera · ' + label(current) + ' · ' + seconds(edit.seconds) + t(' · Silent', ' · 无声');
+  el('name').textContent = comparing ? t('Frame comparison', '同一时刻对比') : label(current);
+  el('metadata').textContent = comparing ?
+    v(current - 1) + ' · ' + seconds(cuts[cutAt(current - 1)].seconds) + '  /  ' + v(current) + ' · ' + seconds(edit.seconds) :
+    '1280 × 800 · ' + seconds(edit.seconds) + t(' · Silent', ' · 无声');
+  el('versions').hidden = target() === 0;
+  el('version').replaceChildren();
+  for (let n = target(); n >= 0; n--) el('version').add(new Option(label(n), String(n)));
+  el('version').value = String(current);
+  el('compare').textContent = comparing ? t('Back to film', '返回短片') : t('Compare', '对比画面');
+  el('compare').setAttribute('aria-pressed', comparing);
+  film.hidden = comparing;
+  el('side').hidden = !comparing;
+  if (comparing) {
+    film.pause();
+    showFrame();
+  }
 }
 
 function render() {
   const buyer = role === 'buyer', done = stage === 'done', revising = stage === 'revise';
-  const status = done ? t('Approved', '已验收') : revising ? t('Changes requested', '待修改') : t('Ready for review', '待审核');
-  for (const id of ['buyer', 'maker']) el(id).setAttribute('aria-pressed', role === id);
-  el('pill').textContent = status;
+  const previous = current !== target();
+  const version = v(latest());
+  const request = versions[latest()].request;
+  const feedback = request || versions[latest() - 1]?.request;
+  for (const id of ['buyer','maker']) el(id).setAttribute('aria-pressed', role === id);
+  el('pill').textContent = version + ' · ' + (done ? t('Approved', '已验收') : revising ? t('Changes requested', '待修改') : t('In review', '待审核'));
   el('pill').dataset.stage = stage;
-  el('ver').textContent = versionLabel(version);
-  el('name').textContent = 'orbital_v' + String(version).padStart(2, '0') + '.mp4';
-  el('title').textContent = done ? t('Review complete', '验收完成') : revising ? t('Revision requested', '买方已提出修改') : buyer ? t('Review delivery', '审核成片') : t('Delivery submitted', '成片已提交');
-  el('steps').replaceChildren();
-  step('done', t('Milestone funded', '项目款已托管'), t('Sample funds are on hold.', '这里使用模拟资金。'));
-  step('done', t('Version ' + version + ' delivered', versionLabel(version) + '已交付'), t('12-second product film submitted.', '已提交 12 秒产品短片。'));
-  step(done ? 'done' : 'now',
-    done ? t('Delivery approved', '买方已验收') : revising ? status : t('Buyer review', '买方审核'),
-    done ? t('The buyer accepted the film.', '买方已确认成片。') :
-    revising ? t('The creator can now submit a revision.', '创作者可按意见重新交付。') :
-    buyer ? t('Review the film before approving.', '查看成片后，确认验收或提出修改意见。') : t('Waiting for the buyer’s decision.', '等待买方验收或提出修改意见。'));
-  step(done ? 'done' : '',
-    done ? t('Release simulated', '已模拟付款') : t('Simulate payment', '模拟付款'),
-    done ? t('No real payment was processed.', '未发生实际交易。') : t('Only after buyer approval.', '仅在买方验收后模拟付款。'));
-
-  el('note').hidden = !feedback;
-  if (feedback) {
-    el('note').classList.toggle('previous', !revising);
-    el('memoTitle').textContent = t('Buyer feedback on version ' + feedback.version, '买方对第 ' + feedback.version + ' 版的意见');
-    el('memo').textContent = feedback.text;
-  }
-  el('change').hidden = !(stage === 'review' && buyer);
-  let action, hint;
-  if (done) {
+  const progress = done ? 3 : revising || latest() > 0 ? 2 : 1;
+  el('progress').classList.toggle('complete', done);
+  el('progress').querySelectorAll('i').forEach((node, i) => node.classList.toggle('lit', i < progress));
+  player();
+  let title, hint, action;
+  if (previous) {
+    title = t('Viewing ' + v(current), '正在查看 ' + v(current));
+    hint = t('Return to the latest cut to continue the review.', '请回到最新版本继续审核。');
+    action = t('Back to ', '返回 ') + v(target());
+  } else if (done) {
+    title = t('Review complete', '验收完成');
+    hint = t(version + ' is approved. Export your review log below to keep a copy.', version + ' 已通过验收。导出下方审核记录即可留存。');
     action = t('Start over', '重新演示');
-    hint = t('Demo complete. No money or messages were sent.', '演示完成。未收付款或发送消息。');
   } else if (revising && buyer) {
+    title = t('Changes requested', '已提出修改');
+    hint = t('Switch roles to preview the revised cut and deliver it as the creator.', '切换到创作者视角，预览改版并重新交付。');
     action = t('View as creator', '切换到创作者');
-    hint = t('See how the creator handles your feedback.', '切换视角，看看创作者如何处理反馈。');
   } else if (revising) {
-    action = t('Simulate revised delivery', '模拟重新交付');
-    hint = t('The next version uses the same sample clip.', '模拟新版本会沿用同一条示例短片。');
+    title = t('Preview the revision', '预览修订版');
+    hint = t(...cuts[request.cut].detail) + t(' Compare the frames before delivery.', '交付前可对比同一时刻的画面。');
+    action = t('Deliver V', '交付 V') + (versions.length + 1);
   } else if (buyer) {
-    action = t('Approve delivery', '确认验收');
-    hint = version === 1 ? t('Approval simulates a $90 release. No money moves.', '验收后将模拟支付 90 美元，不会实际扣款。') :
-      t('This revision reuses the sample clip. Approval simulates payment.', '此版本沿用原示例短片，验收后仅模拟付款。');
+    title = latest() ? t('Review ' + version, '审核 ' + version) : t('Review the film', '审核成片');
+    hint = latest() ? t('Compare both cuts at the same timecode. Approve ' + version + ' or request another edit.', '对比同一时刻的画面，验收 ' + version + ' 或再次提出修改。') :
+      t('Watch the 12-second film. Request a change, then switch to the creator’s view to deliver a new cut.', '观看 12 秒短片。试着要求修改，再切换到创作者视角交付新版。');
+    action = t('Approve ', '验收 ') + version;
   } else {
+    title = t(version + ' delivered', version + ' 已交付');
+    hint = t('Switch to the buyer to review the film and decide whether to approve it.', '切换到买方视角，审核成片并决定是否验收。');
     action = t('View as buyer', '切换到买方');
-    hint = t('Switch to the buyer to review this version.', '切换到买方视角，审核当前版本。');
   }
-  el('go').textContent = action;
+  el('title').textContent = title;
   el('hint').textContent = hint;
+  el('note').hidden = !feedback || previous || done;
+  if (feedback) {
+    el('memoTitle').textContent = t(...cuts[feedback.cut].request);
+    el('memo').textContent = feedback.note;
+  }
+  el('change').hidden = previous || !buyer || stage !== 'review';
+  el('change').classList.toggle('primary', latest() === 0);
+  el('go').classList.toggle('primary', el('change').hidden || latest() > 0);
+  el('go').textContent = action;
+  showLog();
 }
 
-function rewind() {
+function navigate(newRole) {
   film.pause();
-  film.currentTime = 0;
+  role = newRole;
+  current = target();
+  comparing = false;
+  frame = 1;
+  render();
 }
 function reset() {
-  version = 1;
+  versions = [{cut:'camera'}];
   stage = 'review';
-  role = 'buyer';
-  feedback = null;
   el('feedback').value = '';
-  rewind();
-  render();
-  window.scrollTo(0, 0);
+  el('memo').textContent = '';
+  navigate('buyer');
+  film.currentTime = 0;
+  window.scrollTo(0,0);
   el('buyer').focus({preventScroll:true});
 }
-function showDialog(change) {
-  film.pause();
-  el('entry').hidden = !change;
-  el('heading').textContent = change ? t('What needs to change?', '哪里需要修改？') : t('Approve version ' + version + '?', '确认验收第 ' + version + ' 版？');
-  el('explain').textContent = change ? t('Leave a note for the creator. It stays on this page.', '给创作者写下修改意见。内容仅留在当前页面。') :
-    t('This simulates releasing $90 to Unflesh Studio. No payment will be made.', '此操作模拟向 Unflesh Studio 支付 90 美元，不会发生实际交易。');
-  el('ok').textContent = change ? t('Save request', '保存修改意见') : t('Confirm demo release', '确认模拟付款');
-  el('error').textContent = '';
-  modal.showModal();
-  el(change ? 'feedback' : 'cancel').focus();
+function choices() {
+  el('choices').replaceChildren();
+  for (const id of ['lens','product','camera']) {
+    if (id === cutAt(latest())) continue;
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'edit';
+    input.value = id;
+    input.checked = !el('choices').childElementCount;
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = id + (id === 'camera' ? '-1.webp' : '-0.webp');
+    const words = document.createElement('span');
+    const title = document.createElement('strong');
+    title.textContent = t(...cuts[id].request);
+    const detail = document.createElement('small');
+    detail.textContent = t(...cuts[id].detail);
+    words.append(title, detail);
+    label.append(input, img, words);
+    el('choices').append(label);
+  }
 }
-
-el('buyer').onclick = () => {role = 'buyer'; render()};
-el('maker').onclick = () => {role = 'maker'; render()};
-el('reset').onclick = reset;
+function ask(mode) {
+  intent = mode;
+  film.pause();
+  const version = v(latest());
+  el('entry').hidden = mode !== 'change';
+  if (mode === 'change') {
+    choices();
+    el('heading').textContent = t('Choose a revision', '选择修改方向');
+    el('explain').textContent = t('Pick the cut you want the creator to deliver.', '选择希望创作者交付的版本。');
+    el('ok').textContent = t('Save request', '保存修改意见');
+  } else if (mode === 'approve') {
+    el('heading').textContent = t('Approve ' + version + '?', '验收 ' + version + '？');
+    el('explain').textContent = t('This marks ' + label(latest()) + ' as the final cut in your local log.', '这将把「' + label(latest()) + '」记为本次演示的最终版本。');
+    el('ok').textContent = t('Confirm approval', '确认验收');
+  } else {
+    el('heading').textContent = t('Reset this demo?', '重置演示？');
+    el('explain').textContent = t('Your review log will be cleared. Cancel to export it first.', '重置将清空审核记录。如需留存，请先取消并导出。');
+    el('ok').textContent = t('Reset demo', '重置演示');
+  }
+  modal.showModal();
+  if (mode === 'change') el('choices').querySelector('input:checked').focus();
+  else el('cancel').focus();
+}
+el('buyer').onclick = () => navigate('buyer');
+el('maker').onclick = () => navigate('maker');
 el('lang').onclick = () => {
   zh = !zh;
-  setLanguage();
+  language();
   if (location.protocol !== 'file:') {
     const url = new URL(location.href);
-    url.searchParams.set('lang', t('en', 'zh'));
-    history.replaceState(null, '', url);
+    url.searchParams.set('lang', t('en','zh'));
+    try {history.replaceState(null, '', url)} catch {}
   }
 };
-el('feedback').oninput = () => {el('error').textContent = ''};
-el('change').onclick = () => showDialog(true);
-el('cancel').onclick = () => modal.close();
-modal.addEventListener('keydown', event => {
-  if (event.key === 'Escape') event.stopPropagation();
-});
-el('go').onclick = () => {
-  if (stage === 'done') return reset();
-  if (stage === 'review' && role === 'buyer') return showDialog(false);
-  if (stage === 'revise' && role === 'maker') {
-    version++;
-    stage = 'review';
-    rewind();
-  } else {
-    role = role === 'buyer' ? 'maker' : 'buyer';
-  }
+el('version').onchange = () => {
+  current = Number(el('version').value);
+  comparing = false;
   render();
+};
+el('compare').onclick = () => {
+  comparing = !comparing;
+  if (comparing && current === 0) current = target();
+  render();
+};
+document.querySelectorAll('[data-frame]').forEach(button => button.onclick = () => {
+  frame = Number(button.dataset.frame);
+  showFrame();
+});
+el('export').onclick = exportLog;
+el('reset').onclick = () => stage === 'review' && !latest() ? reset() : ask('reset');
+el('change').onclick = () => ask('change');
+el('cancel').onclick = () => modal.close();
+el('go').onclick = () => {
+  if (current !== target()) return navigate(role);
+  if (stage === 'done') return ask('reset');
+  if (stage === 'review' && role === 'buyer') return ask('approve');
+  if (preview()) {
+    versions.push({cut:versions[latest()].request.cut});
+    stage = 'review';
+    navigate('maker');
+    film.currentTime = 0;
+  } else navigate(role === 'buyer' ? 'maker' : 'buyer');
 };
 el('ok').onclick = () => {
-  if (!el('entry').hidden) {
-    const text = el('feedback').value.trim();
-    if (!text) {
-      el('error').textContent = t('Add a revision note first.', '请先填写修改意见。');
-      el('feedback').focus();
-      return;
-    }
-    feedback = {text, version};
+  modal.close();
+  if (intent === 'reset') return reset();
+  if (intent === 'change') {
+    versions[latest()].request = {cut:el('choices').querySelector('input:checked').value, note:el('feedback').value.trim()};
     el('feedback').value = '';
     stage = 'revise';
-  } else {
-    stage = 'done';
-  }
-  modal.close();
-  render();
-  el('go').focus();
+  } else stage = 'done';
+  navigate('buyer');
+  el('go').focus({preventScroll:true});
 };
-setLanguage();
+language();

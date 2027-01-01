@@ -30,6 +30,19 @@
   });
   compact.addEventListener('change', () => setMenu(false));
 
+  const navItems = all('#menu a');
+  let pendingNav = false;
+  function navState() {
+    pendingNav=false;
+    const current=navItems.filter(link => $(link.hash).getBoundingClientRect().top<=window.innerHeight*.3).at(-1);
+    for (const link of navItems) {
+      if (link===current) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('scroll',()=>{ if(!pendingNav){pendingNav=true;requestAnimationFrame(navState);} },{passive:true});
+  navState();
+
   // A local Three.js renderer with a three-state photographic fallback.
   const canvas = $('#pad');
   const model = $('.model');
@@ -111,8 +124,9 @@
   loader.onload = mount;
   loader.onerror = fallback;
   loader.fetchPriority = 'low';
-  if (navigator.connection?.saveData) {
-    $('.instrument').addEventListener('pointerdown', () => document.head.append(loader), {once:true});
+  const deep = new URLSearchParams(location.search).get('work');
+  if (navigator.connection?.saveData || deep) {
+    $('.instrument').addEventListener('pointerdown', () => { if (!loader.isConnected) document.head.append(loader); }, {once:true});
     canvas.addEventListener('focus', () => { if (!loader.isConnected) document.head.append(loader); }, {once:true});
   } else document.head.append(loader);
   $('#to-orbit').addEventListener('click', e => {
@@ -122,7 +136,7 @@
     (unit ? canvas : split).focus({preventScroll:true});
   });
 
-  // The live demo receives the language only. Keep draft inquiries in their own frame.
+  // Only sample selections and language are shared with the demo.
   const rfq = $('#rfq');
   function localizeFrame() {
     rfq.contentWindow?.postMessage({zh:zh()}, file ? '*' : location.origin);
@@ -138,7 +152,7 @@
     if (Number.isFinite(height) && height > 150 && height < 1600) rfq.style.height = Math.ceil(height) + 'px';
   });
   document.addEventListener('studio:lang', localizeFrame);
-  rfq.src = 'requests/index.html?lang=' + (zh() ? 'zh' : 'en');
+  rfq.src = 'requests/index.html?v=4&lang=' + (zh() ? 'zh' : 'en');
 
   const tabs = all('[role=tab]');
   const service = $('#service');
@@ -154,7 +168,7 @@
     if (!initial) {
       const key = tab.getAttribute('aria-controls');
       document.getElementById(key).classList.add('reveal');
-      if (!manualService && !$('#brief').value.trim() && !$('#budget').value.trim() && !$('#timeline').value.trim()) {
+      if (!manualService && $('#reference').hidden && !$('#brief').value.trim() && !$('#budget').value.trim() && !$('#timeline').value.trim()) {
         service.value = key;
         service.dispatchEvent(new Event('change'));
       }
@@ -165,6 +179,7 @@
         history.replaceState(history.state, '', url);
       }
     }
+    if (tab !== $('#tools-tab')) $('#from-config').hidden=true;
     if (focus) tab.focus({preventScroll:true});
   }
   tabs.forEach((tab,index) => {
@@ -183,29 +198,82 @@
   const params = new URLSearchParams(location.search);
   const fromLink = tabs.find(t => t.getAttribute('aria-controls') === params.get('service'));
   if (fromLink) select(fromLink, false, true);
-  const switches = $('#switches'), quantity = $('#qty');
-  $('#handoff').addEventListener('click', () => {
-    setQuantity(true);
-    queuedSpec = {switches:switches.value, quantity:Number(quantity.value)};
-    select($('#tools-tab'), false);
-    rfq.loading = 'eager';
-    sendSpec();
-    rfq.focus({preventScroll:true});
-    rfq.scrollIntoView({block:'center'});
+  window.addEventListener('popstate',()=>{
+    const key = new URL(location.href).searchParams.get('service');
+    const tab = tabs.find(t=>t.getAttribute('aria-controls')===key);
+    if (tab) select(tab,false,true);
   });
-  function setQuantity(force) {
-    if (force) quantity.value = Math.min(9999, Math.max(1, Math.round(Number(quantity.value) || 1)));
-    $('#spec').textContent = quantity.value && quantity.validity.valid
-      ? 'ORB–06–' + switches.value + ' × ' + Number(quantity.value).toLocaleString('en-US')
-      : '1 – 9,999';
-    $('#less').disabled = +quantity.value <= 1;
-    $('#more').disabled = +quantity.value >= 9999;
+  const config = $('#config-form');
+  const switches = $('#switches'), quantity = $('#qty'), date = $('#needed'), city = $('#destination');
+  const localDay = days => {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  };
+  date.min = localDay(1);
+  date.defaultValue = localDay(30);
+  const finishes = {
+    graphite:['media/orbit-hero-closed.webp?v=blue','G'],
+    silver:['media/orbit-silver.webp','S'],
+    white:['media/orbit-white.webp','W']
+  };
+  function renderConfig(report=false) {
+    const finish = config.elements.finish.value;
+    const [src, code] = finishes[finish];
+    const img = $('#variant-img');
+    if (img.getAttribute('src') !== src) img.src = src;
+    img.alt = 'Orbit 06 · ' + config.querySelector('input:checked + span').textContent;
+    const number = quantity.valueAsNumber;
+    const issue = !Number.isInteger(number) || number < 1 || number > 9999 ? quantity :
+      (!date.validity.valid || date.value.length !== 10 || date.value < localDay(1)) ? date : null;
+    const error = $('#config-error');
+    error.hidden = !issue || !report;
+    for (const el of [quantity,date]) {
+      el.setAttribute('aria-invalid', String(!error.hidden && issue===el));
+      el.setAttribute('aria-describedby','config-error');
+    }
+    if (issue && report) {
+      error.textContent = issue===quantity
+        ? (zh()?'数量须为 1 至 9,999 的整数。':'Enter a whole quantity from 1 to 9,999.')
+        : (zh()?'请选今天以后的日期。':'Choose a delivery date after today.');
+      issue.focus();
+    }
+    $('#spec').textContent = 'ORB–06–' + code + '–' + switches.value + ' × ' +
+      (issue===quantity?'—':number.toLocaleString('en-US'));
+    $('#less').disabled = number<=1;
+    $('#more').disabled = number>=9999;
+    return !issue;
   }
-  switches.onchange = () => setQuantity(true);
-  quantity.oninput = () => setQuantity(false);
-  quantity.onchange = () => setQuantity(true);
-  $('#less').onclick = () => { quantity.stepDown(); setQuantity(true); };
-  $('#more').onclick = () => { quantity.stepUp(); setQuantity(true); };
+  function configure(e){
+    e.preventDefault();
+    select($('#web-tab'), false);
+    $('#from-config').hidden=true;
+    $('#services').scrollIntoView({block:'start'});
+    $('#web-tab').focus({preventScroll:true});
+  }
+  $('#configure').onclick=configure;
+  $('#revise-config').onclick=configure;
+  config.addEventListener('submit', e=>{
+    e.preventDefault();
+    if (!renderConfig(true)) return;
+    queuedSpec = {switches:switches.value,quantity:quantity.valueAsNumber,finish:config.elements.finish.value,
+      destination:city.value,date:date.value};
+    select($('#tools-tab'), false);
+    $('#from-config').hidden=false;
+    rfq.loading='eager';
+    sendSpec();
+    $('#revise-config').focus({preventScroll:true});
+    // The sales panel changes height when its fields are measured after the tab switch.
+    // Keep the tab row or the edit control aligned just below the fixed header.
+    (compact.matches ? $('.intake') : $('#services')).scrollIntoView({block:'start'});
+  });
+  for(const type of ['change','input']) config.addEventListener(type,()=>renderConfig());
+  config.onreset=()=>requestAnimationFrame(()=>renderConfig());
+  $('#less').onclick=()=>{quantity.stepDown();renderConfig()};
+  $('#more').onclick=()=>{quantity.stepUp();renderConfig()};
+  document.addEventListener('studio:lang',()=>renderConfig(!$('#config-error').hidden));
+  renderConfig();
+
   all('[data-stage]').forEach(stage => {
     stage.addEventListener('click', () => {
       all('[data-stage]').forEach(el => el.setAttribute('aria-pressed', String(el === stage)));

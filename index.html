@@ -13,9 +13,10 @@
   <meta name="twitter:creator" content="@StellarSanuu1w">
   <link rel="icon" href="studio-mark.svg?v=blue" type="image/svg+xml">
   <link rel="preload" href="media/orbit-hero.webp?v=blue" as="image">
-  <link rel="stylesheet" href="styles.css?v=midnight3">
-  <script defer src="script.js?v=midnight3"></script>
-  <script defer src="studio.js?v=midnight3"></script>
+  <link rel="stylesheet" href="styles.css?v=client4">
+  <link rel="stylesheet" href="client.css?v=client4">
+  <script defer src="script.js?v=client4"></script>
+  <script defer src="studio.js?v=client4"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -65,7 +66,7 @@
     <h1 id="intro-title"><span data-zh="让产品一看就懂，">Show the product.</span><br><span data-zh="让询价更简单">Simplify the sale</span><b data-zh="。">.</b></h1>
     <p class="summary" data-zh="我们用网站和 3D 演示讲清复杂产品，再把买家的询价邮件自动整理成销售团队能直接用的需求单。">We build product websites and 3D demos that help buyers choose. Our tools turn their emails into structured quote requests.</p>
     <div class="hero-cta">
-      <a href="#services" class="btn hot"><span data-zh="探索解决方案">Explore solutions</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a href="#services" class="btn hot"><span data-zh="试用解决方案">Try the demos</span><svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
       <button class="reel" type="button" data-view="reel"><span class="disc"><svg aria-hidden="true"><use href="#play"/></svg></span><span data-zh="作品短片">Showreel</span><time datetime="PT20S">00:20</time></button>
     </div>
   </div>
@@ -76,7 +77,7 @@
         <img src="media/orbit-hero.webp?v=blue" id="poster" width="1200" height="1200" alt="Orbit 06, a studio-designed six-key controller separated into five layers" fetchpriority="high">
         <canvas id="pad" tabindex="0" aria-label="Orbit 06. Drag or use left and right arrows to rotate. Home resets the view." data-aria-zh="Orbit 06 控制器。左右拖动或使用方向键旋转，按 Home 还原。"></canvas>
       </div>
-      <div class="figure-no"><span>FIG. 01</span><b>Orbit 06</b></div>
+      <a class="figure-no" href="?service=web#services" id="configure"><b>Orbit 06</b><span data-zh="选配">Configure</span><svg><use href="#ne"/></svg></a>
       <span id="spinHint" hidden><svg aria-hidden="true"><use href="#rotate"/></svg><span data-zh="拖动旋转">Drag to rotate</span></span>
     </div>
     <figcaption>
@@ -107,35 +108,51 @@
       <article class="solution" role="tabpanel" id="tools" aria-labelledby="tools-tab">
         <div class="detail">
           <p class="kicker"><i class="signal"></i><span data-zh="方案 01  /  询价处理">Solution 01 &nbsp;/&nbsp; Quote intake</span></p>
-          <h2 data-zh="把一封询价邮件，整理成一张需求单。">Pull order details from an email.</h2>
-          <p data-zh="销售不用再逐条抄录邮件。试着改动示例中的数量或交期，看工具如何整理规格、标出缺项，并导出可复核的表格。">Give your sales team a structured request they can check before quoting. Edit the sample inquiry to see which details are missing, then export the result.</p>
+          <h2 data-zh="从询价邮件中提取需求。">Pull order details from an email.</h2>
+          <p data-zh="改动邮件中的数量或交期，核对识别结果。信息不全时，复制追问发给买家。确认后，导出销售团队可用的表格。">Edit the sample email, check the extracted details and copy a follow-up for anything missing. Export the reviewed request as a spreadsheet.</p>
           <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="针对一种询价格式，交付字段提取、缺项提示和 CSV 导出工具。">A tool for one inquiry format, with field checks and CSV export.</span></div>
           <a class="link" data-service="tools" href="?service=tools#contact"><span data-zh="为我的流程询价">Get a workflow quote</span><svg><use href="#ne"/></svg></a>
         </div>
-        <div class="demo intake"><iframe id="rfq" title="Try the quote intake demo" loading="lazy" data-aria-zh="试用询价整理工具" allow="clipboard-write"></iframe></div>
+        <div class="demo intake"><div id="from-config" hidden><span data-zh="选型预览 · 销售端">Sales view</span><button id="revise-config"><svg><use href="#arrow"/></svg><span data-zh="返回选型">Edit configuration</span></button></div><iframe id="rfq" title="Try the quote intake demo" loading="lazy" data-aria-zh="试用询价整理工具" allow="clipboard-write"></iframe></div>
       </article>
       <article class="solution" role="tabpanel" id="web" aria-labelledby="web-tab" hidden>
         <div class="detail">
           <p class="kicker"><i class="signal"></i><span data-zh="方案 02  /  产品选型">Solution 02 &nbsp;/&nbsp; Product selection</span></p>
           <h2 data-zh="让买家自己选对规格。">Help buyers pick the right model.</h2>
-          <p data-zh="选择轴体和采购数量，再打开销售端，查看这两项选择如何写入询价单。">Pick a switch type and quantity. Then open the sales view to see how those choices appear in a quote request.</p>
+          <p data-zh="试选外壳、轴体和数量，填入交付要求。切到销售端，看看同一份配置如何变成可核对的询价单。">Choose a finish, switches and delivery details. Then switch to the sales view to review the exact request your team would receive.</p>
           <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="一个响应式产品页，包含选项、询价预览和手机端测试记录。">One responsive product page with options, a quote summary and mobile test notes.</span></div>
           <a class="link" data-service="web" href="?service=web#contact"><span data-zh="为我的网站询价">Get a website quote</span><svg><use href="#ne"/></svg></a>
         </div>
-        <div class="demo configurator">
-          <div class="config-head"><b>ORBIT / 06</b><span data-zh="选型演示">Configuration demo</span></div>
+        <form class="demo configurator" id="config-form" novalidate>
+          <div class="config-head"><b>ORBIT / 06</b><span data-zh="选型演示">Configuration demo</span><button type="reset" aria-label="Reset configuration" data-aria-zh="重置选型"><svg><use href="#turn"/></svg></button></div>
           <div class="config-body">
-            <img src="media/orbit-hero-closed.webp?v=blue" alt="Orbit 06" loading="lazy" width="640" height="640">
+            <div class="config-visual">
+              <img id="variant-img" src="media/orbit-hero-closed.webp?v=blue" alt="Orbit 06" loading="lazy" width="640" height="640">
+              <fieldset id="finishes"><legend data-zh="外壳配色">Finish</legend>
+                <label><input type="radio" name="finish" value="graphite" checked><span data-zh="石墨黑">Graphite</span></label>
+                <label><input type="radio" name="finish" value="silver"><span data-zh="银色">Silver</span></label>
+                <label><input type="radio" name="finish" value="white"><span data-zh="白色">White</span></label>
+              </fieldset>
+            </div>
             <div>
               <h3 data-zh="六键控制器">Six-key controller</h3>
               <label for="switches" data-zh="轴体">Switches</label>
               <select id="switches"><option value="LN" data-zh="线性轴">Linear</option><option value="TC" data-zh="段落轴">Tactile</option><option value="SL" data-zh="静音轴">Silent</option></select>
               <label for="qty" data-zh="数量">Quantity</label>
-              <div class="counter"><button id="less" aria-label="Decrease quantity" data-aria-zh="减少数量">−</button><input type="number" min="1" max="9999" id="qty" aria-label="Quantity" data-aria-zh="数量" value="25"><button id="more" aria-label="Increase quantity" data-aria-zh="增加数量">+</button></div>
+              <div class="counter"><button type="button" id="less" aria-label="Decrease quantity" data-aria-zh="减少数量">−</button><input type="number" required inputmode="numeric" min="1" max="9999" id="qty" aria-label="Quantity" data-aria-zh="数量" value="25"><button type="button" id="more" aria-label="Increase quantity" data-aria-zh="增加数量">+</button></div>
+              <label for="destination" data-zh="交付城市">Ship to</label>
+              <select id="destination">
+                <option value="Berlin" data-zh="柏林">Berlin</option><option value="London" data-zh="伦敦">London</option>
+                <option value="Shanghai" data-zh="上海">Shanghai</option><option value="Singapore" data-zh="新加坡">Singapore</option>
+                <option value="Sydney" data-zh="悉尼">Sydney</option><option value="Toronto" data-zh="多伦多">Toronto</option>
+              </select>
+              <label for="needed" data-zh="期望到货日">Needed by</label>
+              <input type="date" id="needed" required>
             </div>
           </div>
-          <div class="order"><output id="spec" for="switches qty">ORB–06–LN × 25</output><button id="handoff" class="minor"><span data-zh="预览销售端">See sales view</span><svg><use href="#arrow"/></svg></button></div>
-        </div>
+          <p id="config-error" role="alert" hidden></p>
+          <div class="order"><output id="spec" for="switches qty">ORB–06–LN × 25</output><button id="handoff" class="minor" type="submit"><span data-zh="预览销售端">See sales view</span><svg><use href="#arrow"/></svg></button></div>
+        </form>
       </article>
       <article class="solution" role="tabpanel" id="motion" aria-labelledby="motion-tab" hidden>
         <div class="detail">
@@ -146,7 +163,7 @@
           <a class="link" data-service="motion" href="?service=motion#contact"><span data-zh="为我的演示询价">Get a demo quote</span><svg><use href="#ne"/></svg></a>
         </div>
         <div class="demo darkroom" data-case="camera">
-          <button class="enlarge" data-view="camera" aria-label="Explore Orbital Darkroom in 3D" data-aria-zh="进入轨道暗房 3D 场景"><img width="1280" height="800" loading="lazy" src="media/s01.jpg" alt="Orbital Darkroom"><svg><use href="#expand"/></svg></button>
+          <button class="enlarge" data-view="camera" aria-label="Explore Orbital Darkroom in 3D" data-aria-zh="进入轨道暗房 3D 场景"><img width="1280" height="800" loading="lazy" src="media/s01.jpg" alt="Orbital Darkroom"><span class="try-camera"><svg><use href="#expand"/></svg><span data-zh="进入 3D 场景">Explore in 3D</span></span></button>
           <div class="stages">
             <button data-stage="0" data-file="s01" aria-pressed="true" data-zh="成片">Campaign</button>
             <button data-stage="1" data-file="studio" aria-pressed="false" data-zh="布光">Studio</button>
@@ -236,10 +253,10 @@
       <p class="kicker"><i class="signal"></i><span data-zh="项目询价">Request a quote</span></p>
       <h2><span data-zh="聊聊你的项目">Start a project</span><b data-zh="。">.</b></h2>
       <p data-zh="用一两句话说说现在卡在哪一步。我们会据此确认还需要哪些资料，再给你首期方案与报价。">What’s slowing your team down? A short example helps us work out what we’ll need to quote the first step.</p>
-      <a class="email" href="mailto:unflesh.studio@proton.me">unflesh.studio@proton.me <svg><use href="#ne"/></svg></a>
+      <div class="mail-row"><a class="email" href="mailto:unflesh.studio@proton.me">unflesh.studio@proton.me</a><button type="button" id="copy-address" aria-label="Copy email address" data-aria-zh="复制邮箱地址"><svg><use href="#copy-icon"/></svg></button><span role="status" id="address-note"></span></div>
       <a class="social" href="https://x.com/StellarSanuu1w" target="_blank" rel="noopener">X &nbsp; @StellarSanuu1w <svg><use href="#ne"/></svg></a>
     </div>
-    <form id="brief-form">
+    <form id="brief-form" autocomplete="off">
       <label for="service" data-zh="需要什么帮助？">What do you need?</label>
       <select id="service">
         <option value="other" data-zh="先聊聊问题">Help figuring out where to start</option>
@@ -247,17 +264,18 @@
         <option value="web" data-zh="企业产品网站与应用">Product website or web app</option>
         <option value="motion" data-zh="3D 演示或产品短片">3D demo or product film</option>
       </select>
-      <label for="brief" data-zh="项目简述">Project brief</label>
+      <div id="reference" hidden><span data-zh="参考作品">Reference</span><strong></strong><button type="button" aria-label="Remove reference" data-aria-zh="移除参考作品"><svg><use href="#cross"/></svg></button></div>
+      <div class="field-top"><label for="brief" data-zh="项目简述">Project brief</label><button id="starter" type="button" data-zh="插入提纲">Use a template</button></div>
       <textarea id="brief" rows="4" maxlength="1400" required placeholder="What is getting in the way?"></textarea>
       <div class="brief-fields">
         <div><label for="timeline" data-zh="期望时间（选填）">Timeline (optional)</label><input id="timeline" maxlength="120" autocomplete="off"></div>
         <div><label for="budget" data-zh="预算（选填）">Budget (optional)</label><input id="budget" maxlength="120" autocomplete="off"></div>
       </div>
       <div class="form-actions">
-        <button class="btn hot" type="submit"><span data-zh="打开邮件草稿">Draft an email</span><svg><use href="#ne"/></svg></button>
+        <button class="btn hot" type="submit"><span data-zh="预览邮件">Review email</span><svg><use href="#arrow"/></svg></button>
         <button class="minor" type="button" id="copy"><svg><use href="#copy-icon"/></svg><span data-zh="复制需求">Copy brief</span></button>
       </div>
-      <p id="status" aria-live="polite" data-zh="请在邮件应用中确认发送，也可复制需求自行发送。">Review and send the draft in your email app, or copy the brief to send it yourself.</p>
+      <p id="status" aria-live="polite" data-zh="预览后在邮件应用中确认发送。也可以直接复制需求。">Review your message and send it in your email app, or copy the brief.</p>
       <noscript>Please email your brief directly to unflesh.studio@proton.me.</noscript>
     </form>
   </div>
@@ -273,9 +291,29 @@
   <div class="bar">
     <h2 id="viewer-title"></h2>
     <button id="alternative" hidden></button>
+    <button id="share-work" aria-label="Copy link to this work" data-aria-zh="复制作品链接"><svg><use href="#copy-icon"/></svg></button>
+    <button id="quote-work"><span data-zh="询价">Get a quote</span><svg><use href="#ne"/></svg></button>
     <button id="close" aria-label="Close viewer"><svg><use href="#cross"/></svg></button>
   </div>
-  <div id="media"></div>
+  <div id="media"></div><div role="status" id="share-result" hidden></div>
+</dialog>
+<dialog id="review" aria-labelledby="review-head">
+  <div class="bar"><h2 id="review-head" data-zh="确认询价邮件">Review your inquiry</h2>
+    <button id="edit-close" type="button" aria-label="Close" data-aria-zh="关闭"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div class="review-body">
+    <p><span data-zh="收件人">To</span> unflesh.studio@proton.me</p>
+    <p><span data-zh="主题">Subject</span> <strong id="draft-subject"></strong></p>
+    <pre id="draft-body" tabindex="0" aria-label="Email body" data-aria-zh="邮件正文"></pre>
+    <p id="delivery-tip" role="status"></p>
+    <div class="send-actions">
+      <button class="btn hot small" id="compose"><span data-zh="打开邮件应用">Open mail app</span><svg><use href="#ne"/></svg></button>
+      <button id="open-gmail" data-zh="使用 Gmail">Open Gmail</button>
+      <button id="copy-draft" data-zh="复制正文">Copy message</button>
+      <button id="save-draft" data-zh="下载简述">Download brief</button>
+      <button id="edit-draft" data-zh="返回编辑">Edit brief</button>
+    </div>
+  </div>
 </dialog>
 </body>
 </html>

@@ -1,0 +1,164 @@
+/* Keep the working controls in reach on longer pages. */
+:root{--mast-size:clamp(78px,6.1vw,103px)}
+html{scroll-padding-top:var(--mast-size)}
+header{position:sticky;top:0;z-index:6;background:#06080df2;backdrop-filter:blur(18px)}
+.skip{color:var(--paper)}
+nav a[aria-current]{color:var(--accent)}
+nav a[aria-current]::after{transform:scaleX(1)}
+#configure{pointer-events:auto;min-height:40px;top:calc(var(--edge) - 14px);z-index:1;gap:7px}
+#configure span{display:inline;color:var(--accent)}
+#configure span::after{content:none}
+#configure svg{width:13px;height:13px;color:var(--accent)}
+#configure:hover span{text-decoration:underline;text-underline-offset:4px}
+#configure b{margin:0;padding-right:8px;border-right:1px solid #394259}
+#services .demo{box-shadow:0 20px 55px #01030a55}
+#services .solution{padding-block:clamp(44px,4.4vw,88px)}
+#services .detail p:not(.kicker){max-width:44ch}
+#services .link{color:var(--accent)}
+#services .link:hover{color:#c5deff}
+#services .detail h2{line-height:1.09}
+#services .detail h2:lang(zh-CN){line-height:1.24}
+#services .scope{margin-block:24px 19px}
+#services .detail{align-self:center}
+#services .picker .direction{stroke-width:1.6}
+#services .picker button:focus-visible{outline-offset:-4px}
+#services .picker button[aria-selected=true] .direction{color:var(--accent)}
+#services .picker button:hover{color:#bbd7ff}
+#services .picker button[aria-selected=true]{color:var(--ink)}
+#services .picker button+button::before{background:var(--rule)}
+.config-head{justify-content:start;gap:12px;min-height:56px;padding:8px 5%}
+.config-head>span{color:var(--mid);font-size:11px}
+.config-head button,.mail-row button,#share-work,#edit-close,#reference button{margin-left:auto;display:grid;place-items:center;color:var(--mid);border-radius:50%;width:38px;height:38px;flex:none}
+.config-head button:hover,.mail-row button:hover,#share-work:hover,#edit-close:hover,#reference button:hover{background:#243349;color:white}
+.config-head svg,.mail-row svg,#share-work svg{width:17px;height:17px}
+.config-body{grid-template-columns:52% 48%;padding:22px 5% 24px 2.5%}
+.config-body>div{min-width:0}
+.config-body .config-visual{padding:0}
+.config-body label{font-size:14px;margin:9px 0 4px}
+.config-body h3{font-size:clamp(20px,1.6vw,28px);margin-bottom:14px}
+#variant-img{background:radial-gradient(ellipse closest-side,#26446d90,transparent 98%);margin:auto;width:100%;max-width:330px;aspect-ratio:1;object-fit:contain}
+#finishes{border:0;margin:0;padding:0;display:flex;justify-content:center;gap:clamp(8px,1.1vw,20px);min-width:0}
+#finishes legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#finishes label{cursor:pointer;display:grid;justify-items:center;gap:7px;min-width:43px;padding:4px 0;font-size:12px;margin-top:0}
+#finishes input{appearance:none;width:24px;height:24px;background:linear-gradient(145deg,#505969,#171c27);border:1px solid #ffffff55;border-radius:50%;margin:0;cursor:pointer}
+#finishes input[value=silver]{background:linear-gradient(145deg,#cdd8e6,#727f94)}
+#finishes input[value=white]{background:linear-gradient(145deg,#fff,#d6dfed)}
+#finishes input:checked{box-shadow:0 0 0 3px #111824,0 0 0 5px var(--accent)}
+#finishes input:checked+span{color:#b9d6ff}
+#finishes input:focus-visible{outline:2px solid #fff;outline-offset:6px}
+.counter input{background:transparent}
+#needed{display:block;appearance:none;max-width:100%;min-width:0;line-height:1.1}
+.config-body select,.counter,#needed{font-size:15px;height:40px;border:1px solid #334058;border-radius:8px;background:#0a101c;width:100%}
+#needed{padding:0 10px}
+.config-body [aria-invalid=true],.counter:has(:invalid){outline:1px solid #ffa89c}
+#config-error{color:#ffc1b5;padding:0 5% 14px;font-size:14px}
+#handoff{color:#a9cfff}
+#handoff:hover{color:#fff}
+.order{padding:10px 5%}
+.order output{font-size:clamp(13px,1.1vw,18px)}
+#from-config{padding:6px 4.5%;display:flex;align-items:center;justify-content:space-between;background:#172843;color:#bbd7ff;font-size:14px}
+#revise-config{display:flex;min-height:40px;align-items:center;gap:7px}
+#revise-config:hover{color:white}
+#revise-config svg{width:16px;transform:rotate(180deg)}
+.enlarge{width:100%;text-align:left}
+.enlarge img{width:100%;aspect-ratio:1.6;object-fit:cover}
+.try-camera{position:absolute;bottom:15px;right:15px;display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid #ffffff50;border-radius:50px;background:#0c1524cc;font-size:14px;backdrop-filter:blur(9px)}
+.try-camera svg{position:static;width:16px;height:16px;padding:0;border:0;background:none}
+.enlarge:hover .try-camera{background:var(--ink);color:var(--paper)}
+.stages button[aria-pressed=true]:hover{color:#12366e}
+.bar{padding-left:20px;gap:12px}
+.bar h2{line-height:1.24;min-width:0}
+#share-work{margin-left:0}
+#quote-work{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 15px;font-size:14px;background:var(--accent);border-radius:25px;color:var(--paper);font-weight:600;white-space:nowrap}
+#quote-work svg{width:15px}
+#quote-work:hover{background:#bdd8ff}
+#share-result{position:absolute;z-index:3;top:68px;right:14px;max-width:calc(100% - 28px);border-radius:7px;padding:12px 18px;background:#193052;overflow-wrap:anywhere}
+.mail-row{display:flex;align-items:center;gap:11px;position:relative;margin-top:35px;width:fit-content;max-width:100%}
+.mail-row .email{margin:0;line-height:1.4;overflow-wrap:anywhere;letter-spacing:-.025em}
+.mail-row button{border:1px solid var(--rule)}
+#address-note:not(:empty){position:absolute;bottom:100%;right:0;font-size:13px;color:var(--accent)}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#starter{color:#a8cdff;font-size:14px;min-height:33px}
+#starter:hover,.send-actions button:not(.btn):hover{color:#d6e8ff;text-decoration:underline;text-underline-offset:3px}
+#reference{border:1px solid #354967;background:#111e31;color:#bbd7ff;display:flex;gap:10px;align-items:center;padding:4px 7px 4px 13px;border-radius:8px;margin:-5px 0 18px;font-size:14px}
+#reference strong{font-weight:530;color:var(--ink)}
+#reference button{width:32px;height:32px}
+#reference svg{width:17px}
+#review{margin:auto;width:min(94%,640px);height:fit-content;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:#101725;border:1px solid #344158;border-radius:16px}
+#review .bar{height:auto;min-height:60px}
+#review .bar h2{font-size:21px}
+.review-body{padding:22px 24px 24px}
+.review-body p{line-height:1.5;font-size:15px;display:flex;gap:12px;margin-bottom:9px;overflow-wrap:anywhere}
+.review-body p span{min-width:62px;color:var(--mid)}
+#draft-subject{font-weight:500}
+#draft-body{white-space:pre-wrap;overflow-wrap:anywhere;max-height:40dvh;overflow:auto;user-select:text;padding:20px;border-radius:9px;border:1px solid #243349;background:#070d18;color:var(--ink);font:inherit;line-height:1.56}
+#delivery-tip{font-size:14px;color:var(--mid)}
+.send-actions{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;margin-top:17px}
+.send-actions button:not(.btn){color:#b1d2ff;font-size:14px;min-height:38px}
+#edit-draft{margin-left:auto}
+@media(max-width:920px){
+  :root{--mast-size:73px}
+  .intake{scroll-margin-top:18px}
+  .config-body select,.counter,#needed{font-size:16px}
+  .config-body{padding:24px 6%}
+  .form-actions{flex-wrap:wrap}
+  #config-error{font-size:14px}
+  .bar{padding-inline:13px;gap:8px}
+}
+@media(max-width:740px){
+  :root{--mast-size:68px}
+  #configure{top:-14px;gap:3px;font-size:10px}
+  #configure b{display:none}
+  #services .solution{padding-block:35px 45px}
+  #services .scope{margin:16px 0}
+  .config-body{grid-template-columns:1fr;padding:6px 6% 21px}
+  #variant-img{width:70%;max-width:210px}
+  #finishes{gap:23px}
+  #finishes label{margin-bottom:12px}
+  .config-body>div+div{display:grid;align-items:center;grid-template-columns:minmax(60px,.83fr) minmax(156px,1.5fr);gap:9px}
+  .config-body h3{grid-column:1/-1;margin-bottom:5px}
+  .config-body label{margin:0}
+  .config-head{gap:8px;padding:4px 5%;min-height:48px}
+  .config-head>span{font-size:10px}
+  .order{gap:6px;padding:9px 5%;flex-wrap:wrap}
+  .order output{font-size:12px}
+  #handoff{gap:5px;font-size:13px}
+  .bar{gap:6px}
+  .bar h2{font-size:15px}
+  #alternative{font-size:13px}
+  #quote-work{padding:0 10px;min-height:33px;font-size:13px}
+  #quote-work svg{display:none}
+  #share-work,#close{width:32px;height:32px}
+  .mail-row{margin-top:29px}
+  .review-body{padding:14px}
+  .review-body p{font-size:14px;gap:8px}
+  .send-actions{gap:5px 16px}
+  .send-actions .btn{width:100%}
+  #edit-draft{margin-left:0}
+  #draft-body{font-size:15px;padding:13px;max-height:34dvh}
+}
+@media(max-width:390px){
+  .config-head>span{letter-spacing:0}
+  .bar{padding-inline:8px;gap:5px}
+  #viewer-title{font-size:14px}
+  #alternative{max-width:61px}
+  .mail-row .email{font-size:18px}
+  #services .picker button{min-height:99px}
+  .send-actions{column-gap:12px}
+}
+@media(max-width:350px){
+  #handoff{gap:4px}
+  .config-head{gap:4px}
+  .config-head>span{max-width:100px}
+  .config-body>div+div{grid-template-columns:1fr}
+  .config-body label{margin-top:5px}
+  .review-body p{display:block}
+  .review-body p span{display:block}
+  #draft-body{max-height:28dvh}
+  #reference{font-size:13px}
+}
+@media(max-height:510px){
+  header{position:relative}
+  html{scroll-padding-top:6px}
+  nav[data-open]{max-height:calc(100dvh - 74px);overflow:auto}
+}
