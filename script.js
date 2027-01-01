@@ -381,7 +381,7 @@
       if (view==='proof') frame.dataset.proof='1';
       frame.title = title;
       frame.allowFullscreen = true;
-      frame.src = (view === 'camera' ? 'orbital.html' : 'proof/index.html') + '?v=client4&lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
+      frame.src = (view === 'camera' ? 'orbital.html?v=client4' : 'proof/index.html?v=client5') + '&lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
       frame.addEventListener('load', () => {
         // The camera includes a film fallback for devices without WebGL.
         const doc = frame.contentDocument;

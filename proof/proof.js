@@ -112,7 +112,27 @@ function exportLog() {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-function showFrame() {
+let frameRequest = 0;
+const stills = new Map();
+function prepareStills(before, after) {
+  if (navigator.connection?.saveData) return;
+  for (const moment of [1,0,2]) {
+    for (const cut of [before, after]) {
+      const src = cut + '-' + moment + '.webp';
+      if (stills.has(src)) continue;
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.onerror = () => stills.delete(src);
+      stills.set(src, img);
+      img.src = src;
+    }
+  }
+}
+async function showFrame() {
+  const request = ++frameRequest;
+  const status = el('frame-status');
+  status.textContent = t('Loading both frames…', '正在加载两版画面…');
+  status.hidden = false;
   const right = current || target(), left = current ? current - 1 : 0;
   for (const [id, n] of [['before', left], ['after', right]]) {
     const edit = cutAt(n);
@@ -121,6 +141,13 @@ function showFrame() {
     el(id).alt = label(n) + ' · 00:0' + [0,3,5][frame];
   }
   document.querySelectorAll('[data-frame]').forEach(button => button.setAttribute('aria-pressed', String(frame) === button.dataset.frame));
+  // A late image from an earlier timecode must never appear next to the new cut.
+  try {
+    await Promise.all([el('before').decode(),el('after').decode()]);
+    if (request === frameRequest) status.hidden = true;
+  } catch {
+    if (request === frameRequest) status.textContent = t('Couldn’t load both frames. Select a time to retry.', '画面未加载完整，请点时间重试。');
+  }
 }
 function player() {
   const id = cutAt(current), edit = cuts[id];
@@ -311,6 +338,7 @@ el('ok').onclick = () => {
   if (intent === 'reset') return reset();
   if (intent === 'change') {
     versions[latest()].request = {cut:el('choices').querySelector('input:checked').value, note:el('feedback').value.trim()};
+    prepareStills(versions[latest()].cut, versions[latest()].request.cut);
     el('feedback').value = '';
     stage = 'revise';
   } else stage = 'done';
