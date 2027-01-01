@@ -47,7 +47,7 @@
       unit.setProgress(amount / 100);
     } else {
       const fileName = amount < 33 ? '-closed' : amount > 82 ? '-open' : '';
-      const url = 'media/orbit-hero' + fileName + '.webp';
+      const url = 'media/orbit-hero' + fileName + '.webp?v=blue';
       if (poster.getAttribute('src') !== url) poster.src = url;
     }
   }
@@ -107,7 +107,7 @@
     }
   });
   const loader = document.createElement('script');
-  loader.src = 'media/orbit-hero.js';
+  loader.src = 'media/orbit-hero.js?v=blue';
   loader.onload = mount;
   loader.onerror = fallback;
   loader.fetchPriority = 'low';
