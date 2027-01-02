@@ -5,6 +5,7 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const params = new URLSearchParams(location.search);
   const offline = location.protocol === 'file:';
+  const localPreview = offline || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const email = 'unflesh.studio@proton.me';
   const languageKey = 'unflesh-language';
   const langButton = byId('lang');
@@ -13,7 +14,29 @@
   let zh = false;
   const tr = (en, cn) => zh ? cn : en;
 
-  // Only language and service type belong in a URL. The brief stays in the form.
+  // Share only public demo selections. The visitor's brief stays in the form.
+  const finishes = {
+    silver: ['Silver', '银色'], graphite: ['Graphite', '石墨黑'],
+    blue: ['Cobalt blue', '钴蓝'], champagne: ['Champagne gold', '香槟金']
+  };
+  function cleanConfig(value) {
+    const finish = typeof value.finish === 'string' && Object.hasOwn(finishes, value.finish) ? value.finish : 'silver';
+    const stand = value.stand === 1 || value.stand === '1' ? '1' : '0';
+    const qty = /^([1-9]|1\d|2[0-4])$/.test(String(value.qty)) ? String(value.qty) : '1';
+    return { finish, stand, qty };
+  }
+  let sonic = cleanConfig(params.get('work') === 'sonic' ? Object.fromEntries(params) : {});
+  function sonicQuery(selection = sonic) {
+    return new URLSearchParams({lang:tr('en','zh'), work:'sonic', ...selection});
+  }
+  function syncSonicLinks() {
+    for (const entry of all('a[data-view="sonic"]')) entry.href = '?' + sonicQuery();
+  }
+  function describeConfig(selection) {
+    const finish = tr(...finishes[selection.finish]);
+    const stand = selection.stand === '1' ? tr('Raised stand', '升高底座') : tr('Standard feet', '标准矮脚');
+    return 'Forma S1 · ' + tr('3D configurator', '3D 选配器') + ' · ' + finish + ' · ' + stand + ' × ' + selection.qty;
+  }
   const form = byId('brief-form');
   const service = byId('service');
   const brief = byId('brief');
@@ -27,6 +50,7 @@
     tools: ['What do you do by hand today? Describe one example, from input to output.', '现在有什么工作需要反复手动处理？举个例子，说明从什么材料开始、要得到什么结果。'],
     other: ['What is getting in the way? A short example is enough.', '你遇到了什么问题？简单举一个例子就好。']
   };
+  let referenceConfig;
   let manualCopy;
   let revision = 0;
 
@@ -38,7 +62,9 @@
   }
 
   function updatePrompt() {
-    brief.placeholder = tr(...(prompts[service.value] || prompts.other));
+    brief.placeholder = referenceConfig && service.value === 'web'
+      ? tr('What product should buyers configure? Which options affect the price?', '你希望买家选配什么产品？哪些选项会影响价格？')
+      : tr(...(prompts[service.value] || prompts.other));
     resetFeedback();
   }
 
@@ -64,6 +90,7 @@
     timeline.placeholder = tr('e.g. 2 weeks', '例如，两周内');
     budget.placeholder = tr('Range, currency', '金额与币种');
     updatePrompt();
+    syncSonicLinks();
 
     // Keep the Daybreak renderer and the full films behind explicit navigation.
     for (const link of all('[data-flight-link], [data-launch], [data-yard]')) {
@@ -97,18 +124,32 @@
     other: ['What we do\n\nWhat we want to change\n\nWhat a good result looks like\n', '我们的业务\n\n目前遇到的问题\n\n希望达到的效果\n'],
     web: ['Product or current URL\n\nWho visits the site\n\nWhat buyers should be able to do\n', '产品或现有网址\n\n目标客户\n\n希望访客在页面完成什么操作\n'],
     tools: ['Task we repeat\n\nWhat comes in\n\nWhat we need out\n\nA step that needs human review\n', '反复处理的任务\n\n原始材料\n\n期望输出\n\n需要人工复核的环节\n'],
-    motion: ['Product and feature to explain\n\nWhere the demo will appear\n\nPhotos, models or references available\n', '产品与想展示的功能\n\n投放场景\n\n现有的照片、模型或参考链接\n']
+    motion: ['Product and feature to explain\n\nWhere the demo will appear\n\nPhotos, models or references available\n', '产品与想展示的功能\n\n投放场景\n\n现有的照片、模型或参考链接\n'],
+    sonic: ['Product to configure\n\nOptions and pricing rules\n\nWhat buyers should be able to save or send\n', '想做选配器的产品\n\n可选规格与计价方式\n\n希望买家保存或提交的内容\n']
   };
   const starter = byId('starter');
   const reference = byId('reference');
-  const exampleNames = {camera:'Orbital Darkroom',film:'Orbital Darkroom · Film',orbit:'Orbit 06',proof:'Proof',launch:'UF–01 Daybreak',reel:'Unflesh Studio · Showreel'};
+  const exampleNames = {camera:'Orbital Darkroom',film:'Orbital Darkroom · Film',orbit:'Orbit 06',proof:'Proof',launch:'UF–01 Daybreak',reel:'Unflesh Studio · Showreel',sonic:'Forma S1'};
   let referenceKey = '';
+  function currentTemplate() {
+    return tr(...templates[referenceConfig && service.value === 'web' ? 'sonic' : service.value]);
+  }
+  function referenceName() {
+    return referenceConfig ? describeConfig(referenceConfig) : (exampleNames[referenceKey] || '');
+  }
   function setReference(key) {
     referenceKey = Object.hasOwn(exampleNames,key) ? key : '';
+    referenceConfig = referenceKey === 'sonic' ? {...sonic} : null;
     reference.hidden = !referenceKey;
-    reference.querySelector('strong').textContent = exampleNames[referenceKey] || '';
+    reference.toggleAttribute('data-sonic', !!referenceConfig);
+    reference.querySelector('strong').textContent = referenceName();
   }
-  reference.querySelector('button').onclick = () => { setReference(''); resetFeedback(); brief.focus(); };
+  reference.querySelector('button').onclick = () => {
+    setReference('');
+    if (templateOnly()) brief.value = currentTemplate();
+    updatePrompt();
+    brief.focus();
+  };
   function updateTemplateVisibility() {
     starter.hidden = !!brief.value.trim();
   }
@@ -117,7 +158,7 @@
   }
   starter.onclick = () => {
     if (brief.value.trim()) return;
-    brief.value = tr(...templates[service.value]);
+    brief.value = currentTemplate();
     brief.focus();
     const start = brief.value.indexOf('\n')+1;
     brief.setSelectionRange(start,start);
@@ -125,13 +166,15 @@
   };
   brief.addEventListener('input',updateTemplateVisibility);
   document.addEventListener('studio:lang', () => {
-    if (templateOnly()) brief.value = tr(...templates[service.value]);
+    if (templateOnly()) brief.value = currentTemplate();
+    if (referenceConfig) reference.querySelector('strong').textContent = referenceName();
   });
   updateTemplateVisibility();
   function goToContact(type, key='') {
     if (templateOnly() && service.value!==type) brief.value='';
     setReference(key);
     setService(type);
+    if (templateOnly()) brief.value = currentTemplate();
     updateTemplateVisibility();
     if (!offline) {
       const url = new URL(location.href);
@@ -151,7 +194,7 @@
     });
   }
   service.addEventListener('change', () => {
-    if (templateOnly()) brief.value = tr(...templates[service.value]);
+    if (templateOnly()) brief.value = currentTemplate();
     updatePrompt();
   });
   for (const input of [brief, timeline, budget]) input.addEventListener('input', resetFeedback);
@@ -161,7 +204,8 @@
     if (!form.reportValidity()) return;
     const type = service.selectedOptions[0].textContent.trim();
     const lines = [tr('Hi Stellar,', '你好，Stellar！'), '', tr('Project: ', '项目类型：') + type];
-    if (referenceKey) lines.push(tr('Reference: ','参考作品：')+exampleNames[referenceKey]);
+    if (referenceKey) lines.push(tr('Reference: ','参考作品：')+referenceName());
+    if (referenceConfig && !localPreview) lines.push(sonicPermalink(referenceConfig));
     if (timeline.value.trim()) lines.push(tr('Target date: ', '期望交付时间：') + timeline.value.trim());
     if (budget.value.trim()) lines.push(tr('Budget: ', '预算：') + budget.value.trim());
     lines.push('', message);
@@ -284,7 +328,8 @@
     orbit: ['Orbit 06', 'Orbit 06 控制器'],
     reel: ['Studio showreel', '工作室作品集'],
     launch: ['Daybreak · Launch', '破晓号 · 起飞'],
-    proof: ['Proof · Delivery review', 'Proof · 交付审核']
+    proof: ['Proof · Delivery review', 'Proof · 交付审核'],
+    sonic: ['Forma S1', 'Forma S1']
   };
   let opener;
   let cameraStage = 0;
@@ -298,6 +343,27 @@
 
   const shareResult=byId('share-result');
   let shareTimeout, contactAfterClose;
+  // file: pages cannot read another local frame's location. The embedded demo
+  // sends the same three selections after each change for offline previews.
+  window.addEventListener('message', event => {
+    if (!event.data?.sonicConfig || event.source !== media.querySelector('iframe[data-sonic]')?.contentWindow) return;
+    if (event.origin !== location.origin && !(offline && event.origin === 'null')) return;
+    sonic = cleanConfig(event.data.sonicConfig);
+    syncSonicLinks();
+  });
+  function readSonic() {
+    const doc = media.querySelector('iframe[data-sonic]')?.contentDocument;
+    if (!doc) return;
+    const state = new URLSearchParams(doc.location.search);
+    if (state.has('finish') && state.has('stand') && state.has('qty')) {
+      sonic = cleanConfig(Object.fromEntries(state));
+      syncSonicLinks();
+    }
+  }
+  function sonicPermalink(selection) {
+    const query = '?' + sonicQuery(selection);
+    return offline ? 'index.html' + query : new URL(query, location.href).href;
+  }
   function selectedStage() {
     const doc=media.querySelector('iframe:not([hidden])')?.contentDocument;
     if (!doc) return cameraStage;
@@ -305,6 +371,10 @@
     return n>=0 ? n : cameraStage;
   }
   function permalink(key) {
+    if (key === 'sonic') {
+      readSonic();
+      return sonicPermalink(sonic);
+    }
     const url=offline ? new URL('https://sanchez-rgb.github.io/unflesh/') : new URL(location.pathname, location.origin);
     url.searchParams.set('lang',tr('en','zh'));
     url.searchParams.set('work',key);
@@ -319,15 +389,18 @@
     viewer.close();
   };
   byId('share-work').onclick=async()=>{
+    const configLink = viewer.dataset.view === 'sonic';
     const url=permalink(viewer.dataset.view);
     const ok=await copyValue(url,viewer);
-    shareResult.textContent=ok?tr('Link copied','作品链接已复制'):url;
+    const label = configLink ? (localPreview ? tr('Local preview path copied','已复制本地预览路径') : tr('Configuration link copied','已复制选配链接')) : tr('Link copied','作品链接已复制');
+    shareResult.textContent=ok?label:url;
     shareResult.hidden=false;
     if (!ok) highlight(shareResult);
     clearTimeout(shareTimeout);
     shareTimeout=setTimeout(()=>shareResult.hidden=true,ok?2000:12000);
   };
   function clearMedia() {
+    readSonic();
     shareResult.hidden=true;
     clearTimeout(shareTimeout);
     media.querySelector('video')?.pause();
@@ -350,6 +423,9 @@
     viewer.dataset.view = view;
     const title = tr(...names[view]);
     byId('viewer-title').textContent = title;
+    const isSonic = view === 'sonic';
+    byId('quote-work').querySelector('span').textContent = isSonic ? tr('Quote a similar build', '咨询同类开发') : tr('Get a quote', '询价');
+    byId('share-work').setAttribute('aria-label', isSonic ? tr('Copy configuration link','复制选配链接') : tr('Copy link to this work','复制作品链接'));
     alternate.hidden = view !== 'camera' && view !== 'film';
     alternate.textContent = view === 'camera' ? tr('Watch film', '播放短片') : tr('Explore in 3D', '查看 3D');
     if (!viewer.open) viewer.showModal();
@@ -381,14 +457,22 @@
       if (view==='proof') frame.dataset.proof='1';
       frame.title = title;
       frame.allowFullscreen = true;
-      frame.src = (view === 'camera' ? 'orbital.html?v=client4' : 'proof/index.html?v=client5') + '&lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
+      if (isSonic) {
+        frame.dataset.sonic = '1';
+        frame.allow = 'clipboard-write';
+        frame.src = 'sonic/index.html?' + new URLSearchParams({lang:tr('en','zh'), embed:'1', ...sonic});
+      } else {
+        frame.src = (view === 'camera' ? 'orbital.html?v=client4' : 'proof/index.html?v=client5') + '&lang=' + tr('en', 'zh') + (view === 'camera' ? '&stage=' + cameraStage : '');
+      }
       frame.addEventListener('load', () => {
         // The camera includes a film fallback for devices without WebGL.
         const doc = frame.contentDocument;
         if (!doc) return;
         doc.addEventListener('keydown', event => {
-          if (event.key === 'Escape' && !event.defaultPrevented && !doc.querySelector('dialog[open]') && !doc.fullscreenElement) viewer.close();
-        });
+          if (event.key !== 'Escape' || event.defaultPrevented || doc.querySelector('dialog[open]') || doc.fullscreenElement) return;
+          if (isSonic) event.preventDefault();
+          viewer.close();
+        }, {capture:isSonic});
 
       });
       media.append(frame);
@@ -422,10 +506,11 @@
       const url = new URL(location.href);
       url.searchParams.delete('work');
       url.searchParams.delete('stage');
+      if (params.get('work') === 'sonic') for (const key of ['finish','stand','qty']) url.searchParams.delete(key);
       history.replaceState(null,'',url);
     }
     if (contactAfterClose) {
-      goToContact(contactAfterClose==='proof'?'tools':'motion',contactAfterClose);
+      goToContact(contactAfterClose==='proof'?'tools':contactAfterClose==='sonic'?'web':'motion',contactAfterClose);
       contactAfterClose=null;
     } else opener?.focus({preventScroll:true});
   });

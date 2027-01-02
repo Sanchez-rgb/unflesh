@@ -1,0 +1,83 @@
+#selection {
+  --s1-ink: var(--ink, #f5f7fb);
+  --s1-mid: var(--mid, #a6afbe);
+  --s1-accent: var(--accent, #85b6ff);
+  --s1-rule: var(--rule, #2c3440);
+  --s1-paper: var(--paper, #0b0e14);
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--s1-ink);
+  font: 450 14px/1.4 Inter, system-ui, "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#selection *, #selection *::before, #selection *::after { box-sizing: border-box }
+#selection [hidden] { display: none !important }
+#selection :is(input, button) { font: inherit; border: 0; color: inherit; background: none; margin: 0; padding: 0; min-width: 0 }
+#selection button { touch-action: manipulation; display: flex; align-items: center; justify-content: center; cursor: pointer }
+#selection button:disabled { cursor: default; opacity: .34 }
+#selection svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }
+#selection :is(button,input:not([type=radio])):focus-visible,
+#selection input[type=radio]:focus-visible + * { outline: 2px solid var(--s1-accent); outline-offset: 3px }
+#selection .s1-line { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+#selection .s1-label { display: block; color: var(--s1-ink); font-size: 14px; font-weight: 560; letter-spacing: -.012em }
+#selection .s1-detail { color: var(--s1-mid); font-size: 13px }
+#selection small { display: block; font-size: 12px; color: var(--s1-mid); margin-top: 3px; line-height: 1.35; font-weight: 430 }
+#selection .s1-swatches { display: flex; gap: 12px; margin: 10px 0 0 -3px }
+#selection .s1-swatches label, #selection .s1-options label { position: relative; display: grid; cursor: pointer; min-width: 0; touch-action: manipulation }
+#selection input[type=radio] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer }
+#selection .s1-swatches label { width: 44px; height: 44px; place-items: center }
+#selection .s1-swatches i {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffffff30, inset 0 1px 1px #ffffff51, 0 2px 5px #0003;
+  background: linear-gradient(133deg, #b5bcc5 5%, #eef2f6 36%, #b2b9c3 73%, #8f96a0);
+}
+#selection .s1-swatches [value=graphite] + i { background: linear-gradient(133deg, #494e57, #666d77 35%, #323842 79%, #242832) }
+#selection .s1-swatches [value=blue] + i { background: linear-gradient(133deg, #3459a8, #5987dc 35%, #224c9a 78%, #14366e) }
+#selection .s1-swatches [value=champagne] + i { background: linear-gradient(133deg, #b79b7d, #f1ddbb 35%, #c0a080 78%, #997f62) }
+#selection .s1-swatches input:checked + i, #selection .s1-swatches input:focus-visible + i { outline: 1.5px solid var(--s1-accent); outline-offset: 4px }
+#selection .s1-base { margin-top: 22px }
+#selection .s1-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin-top: 10px }
+#selection .s1-option { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; padding: 9px 7px; border: 1px solid var(--s1-rule); border-radius: 9px }
+#selection .s1-option svg { width: 29px; height: 34px; stroke-width: 1.35; color: var(--s1-mid) }
+#selection .s1-option b { font-size: 13px; line-height: 1.25; font-weight: 550; display: block; letter-spacing: -.01em }
+#selection .s1-option small { font-size: 11.5px }
+#selection .s1-options input:checked + span { border-color: var(--s1-accent); background: #85b6ff0f }
+#selection .s1-options input:checked + span svg { color: var(--s1-accent) }
+#selection .s1-units { margin-top: 22px }
+#selection .s1-stepper { display: flex; align-items: center; border: 1px solid var(--s1-rule); border-radius: 9px }
+#selection .s1-stepper button { width: 41px; height: 42px; border-radius: 8px }
+#selection .s1-stepper button svg { width: 17px; height: 17px }
+#selection #s1-qty { width: 42px; height: 34px; border-radius: 4px; text-align: center; appearance: textfield; font-weight: 550; font-size: 15px }
+#selection #s1-qty::-webkit-inner-spin-button, #selection #s1-qty::-webkit-outer-spin-button { appearance: none; margin: 0 }
+#selection .s1-units.s1-invalid small { color: #ffc6b2 }
+#selection .s1-units.s1-invalid .s1-stepper { border-color: #ec9e86 }
+#selection .s1-total { border-top: 1px solid var(--s1-rule); margin-top: 22px; padding-top: 18px }
+#selection .s1-amount { display: flex; align-items: baseline; gap: 8px }
+#selection .s1-amount span { color: var(--s1-mid); font-size: 11px; font-weight: 500; letter-spacing: .04em }
+#selection .s1-amount strong { font-size: 32px; font-weight: 530; letter-spacing: -.045em; line-height: 1.15 }
+#selection .s1-download { margin-top: 20px; height: 49px; width: 100%; background: var(--s1-accent); color: #071120; border-radius: 9px; font-weight: 600; gap: 10px }
+#selection .s1-format { font-size: 10px; font-weight: 650; letter-spacing: .03em; padding: 1px 4px; border: 1px solid #07112055; border-radius: 4px }
+#selection .s1-copy { margin-top: 5px; width: 100%; height: 43px; color: var(--s1-ink); gap: 8px; font-size: 13px; font-weight: 490; border-radius: 7px }
+#selection .s1-copy svg { width: 16px; height: 16px; color: var(--s1-mid) }
+#selection #s1-link { width: 100%; height: 38px; font-size: 13px; padding-inline: 9px; border: 1px solid var(--s1-rule); border-radius: 6px; background: var(--s1-paper) }
+#selection .s1-note { text-align: center; font-size: 12px; font-weight: 400; color: var(--s1-mid); line-height: 1.5; margin: 5px 0 0 }
+@container (max-width: 310px) {
+  #selection .s1-option { gap: 6px; padding-inline: 5px; min-height: 60px }
+  #selection .s1-option b { font-size: 12px }
+  #selection .s1-option svg { width: 24px; height: 30px }
+  #selection .s1-amount strong { font-size: 28px }
+  #selection .s1-download { gap: 7px; font-size: 13px }
+}
+@media (pointer: coarse) {
+  #selection #s1-qty { font-size: 16px }
+  #selection .s1-stepper button, #selection .s1-copy { height: 44px }
+}
+@media (hover: hover) {
+  #selection .s1-stepper button:not(:disabled):hover { color: var(--s1-accent); background: #85b6ff0b }
+  #selection .s1-swatches input:not(:checked):not(:focus-visible):hover + i { outline: 1px solid var(--s1-mid); outline-offset: 4px }
+  #selection .s1-options input:not(:checked):hover + span { border-color: var(--s1-mid) }
+  #selection .s1-download:not(:disabled):hover { background: #a6caff }
+  #selection .s1-copy:not(:disabled):hover, #selection .s1-copy:not(:disabled):hover svg { color: var(--s1-accent) }
+}

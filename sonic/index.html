@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
+<title>Forma S1 · Unflesh Studio</title>
+<meta name="description" content="Explore a desktop speaker in 3D, compare configurations and download a sample quote sheet. An original study by Unflesh Studio.">
+<link rel="icon" href="studio-mark.svg">
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('lang')==='zh')document.documentElement.lang='zh-CN';
+if(self!==top && params.get('embed')==='1')document.documentElement.classList.add('embed');
+</script>
+<link rel="stylesheet" href="viewer.css?v=forma2">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><div><img src="studio-mark.svg" alt="">Unflesh Studio</div><button id="lang">中文</button></header>
+<main>
+<section class="stage" aria-label="Model viewer" data-alt="模型预览">
+  <div class="upper">
+    <span id="mode" role="status">S1</span>
+    <button id="film"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4v16l14-8z"/></svg><span data-cn="产品短片">Play film</span><time>00:15</time></button>
+  </div>
+  <div class="model">
+    <img id="photo" alt="Forma S1" fetchpriority="high" src="silver00.webp">
+    <canvas id="surface" hidden tabindex="0" width="700" height="700" aria-label="3D speaker. Use arrow keys to turn and tilt, plus or minus to zoom and Home to reset the view." data-alt="3D 音箱。方向键旋转，加减键缩放，Home 键还原视角。"></canvas>
+  </div>
+  <div class="controls">
+    <div class="views" role="group" aria-label="View" data-alt="模型视角">
+      <button id="front" data-cn="整机" aria-pressed="true">Product</button>
+      <button id="inside" data-cn="拆解" aria-pressed="false">Exploded</button>
+      <button id="rear" data-cn="背面" aria-pressed="false">Rear</button>
+    </div>
+    <div class="zoom" role="group" aria-label="Zoom" data-alt="缩放">
+      <button id="out" aria-label="Zoom out" data-alt="缩小">−</button>
+      <button id="home" aria-label="Reset view" data-alt="重置视角"><svg viewBox="0 0 24 24"><path d="M4 6v6h6M5 11a8 8 0 1 1 1 6"/></svg></button>
+      <button id="in" aria-label="Zoom in" data-alt="放大">+</button>
+    </div>
+  </div>
+</section>
+<section class="sidebar" aria-label="Configure Forma S1" data-alt="选配 Forma S1">
+  <div class="title"><div><h1>Forma S1</h1><p data-cn="桌面音箱 · 原创概念设计">Desktop speaker · Studio concept</p></div>
+  <button id="reset" data-cn="恢复默认">Reset all</button></div>
+  <section id="selection" aria-label="Speaker configuration">
+  <div class="s1-palette" role="radiogroup" aria-labelledby="s1-finish-title">
+    <div class="s1-line">
+      <span class="s1-label" id="s1-finish-title" data-s1-cn="饰面">Finish</span>
+      <span class="s1-detail" id="s1-finish-value">Silver</span>
+    </div>
+    <div class="s1-swatches">
+      <label title="Silver"><input type="radio" name="s1-finish" value="silver" aria-label="Silver" checked><i aria-hidden="true"></i></label>
+      <label title="Graphite"><input type="radio" name="s1-finish" value="graphite" aria-label="Graphite"><i aria-hidden="true"></i></label>
+      <label title="Cobalt blue"><input type="radio" name="s1-finish" value="blue" aria-label="Cobalt blue"><i aria-hidden="true"></i></label>
+      <label title="Champagne gold"><input type="radio" name="s1-finish" value="champagne" aria-label="Champagne gold"><i aria-hidden="true"></i></label>
+    </div>
+  </div>
+  <div class="s1-base" role="radiogroup" aria-labelledby="s1-base-title">
+    <div id="s1-base-title" class="s1-label" data-s1-cn="底座">Base</div>
+    <div class="s1-options">
+      <label>
+        <input type="radio" name="s1-stand" value="0" checked>
+        <span class="s1-option">
+          <svg viewBox="0 0 32 36" aria-hidden="true">
+            <rect x="6.5" y="4.5" width="19" height="26" rx="3"/>
+            <circle cx="16" cy="10" r="2.4"/>
+            <circle cx="16" cy="19" r="5"/>
+            <circle cx="21.5" cy="27" r="1.25"/>
+            <path d="M8 30.5v1.8h16v-1.8"/>
+          </svg>
+          <span><b data-s1-cn="标准矮脚">Standard feet</b><small data-s1-cn="已包含">Included</small></span>
+        </span>
+      </label>
+      <label>
+        <input type="radio" name="s1-stand" value="1">
+        <span class="s1-option">
+          <svg viewBox="0 0 32 36" aria-hidden="true">
+            <rect x="6.5" y="1" width="19" height="26" rx="3"/>
+            <circle cx="16" cy="6.5" r="2.4"/>
+            <circle cx="16" cy="15.5" r="5"/>
+            <circle cx="21.5" cy="23.5" r="1.25"/>
+            <path d="M12 27v5.5m8-5.5v5.5M6 32.5h20v2H6z"/>
+          </svg>
+          <span><b data-s1-cn="升高底座">Raised stand</b><small id="s1-upgrade">+$50 each</small></span>
+        </span>
+      </label>
+    </div>
+  </div>
+  <div class="s1-line s1-units">
+    <div>
+      <label class="s1-label" for="s1-qty" data-s1-cn="数量">Quantity</label>
+      <small id="s1-limit" data-s1-cn="1 至 24 支">1–24 speakers</small>
+    </div>
+    <div class="s1-stepper">
+      <button type="button" id="s1-less" aria-label="Decrease quantity" disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg>
+      </button>
+      <input type="number" id="s1-qty" min="1" max="24" step="1" value="1" required inputmode="numeric" autocomplete="off" aria-describedby="s1-limit">
+      <button type="button" id="s1-more" aria-label="Increase quantity">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="s1-line s1-total" aria-live="polite" aria-atomic="true">
+    <div>
+      <span class="s1-label" data-s1-cn="示例总价">Sample total</span>
+      <small id="s1-breakdown">1 × $349</small>
+    </div>
+    <div class="s1-amount"><span>USD</span><strong id="s1-total">$349</strong></div>
+  </div>
+  <button type="button" class="s1-download" id="s1-save">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+    <span data-s1-cn="下载配置单">Download spec sheet</span>
+    <span class="s1-format">TXT</span>
+  </button>
+  <button type="button" class="s1-copy" id="s1-copy">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.8a4.75 4.75 0 0 0 6.7 0l3.1-3.1a4.75 4.75 0 0 0-6.7-6.7l-1.8 1.8M14 10.2a4.75 4.75 0 0 0-6.7 0l-3.1 3.1a4.75 4.75 0 0 0 6.7 6.7l1.8-1.8"/></svg>
+    <span aria-live="polite">Copy configuration link</span>
+  </button>
+  <input id="s1-link" type="text" readonly hidden aria-label="Configuration link">
+  <p class="s1-note" data-s1-cn="概念演示，不接受下单或付款。">Concept demo. No orders or payments.</p>
+</section>
+
+</section>
+</main>
+<dialog aria-labelledby="film-title">
+  <div><span id="film-title" data-cn="Forma S1 · 产品短片">Forma S1 · Product film</span><button id="end" aria-label="Close film" data-alt="关闭短片">×</button></div>
+  <video muted controls playsinline poster="cover.webp" preload="none" aria-label="15-second silent product film showing the volume dial, driver assembly and four finishes." data-alt="15 秒无声产品短片，展示音量旋钮、扬声器结构和四种配色。"></video>
+</dialog>
+<noscript><style>.controls,.upper button,#reset,#selection,#lang{display:none} #mode{visibility:hidden} .sidebar::after{content:"JavaScript is needed to configure this concept. / 启用 JavaScript 后可进行选配。";color:var(--mid);line-height:1.6}</style></noscript>
+<script src="panel.js?v=forma2"></script>
+<script src="viewer.js?v=forma2"></script>
+</body></html>
