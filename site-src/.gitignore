@@ -1,0 +1,4 @@
+node_modules/
+.server.mjs
+content.generated.json
+.env*

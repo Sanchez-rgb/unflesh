@@ -1,0 +1,7 @@
+Unflesh Studio web shell
+Foundry agency template by tailthemes (MIT), adapted for Unflesh: https://github.com/tailthemes/foundry (cfdc5a64ab378122124d8e2ffc039f60109de3e4).
+React Bits (free components: SpotlightCard-JS-CSS, AnimatedContent-JS-CSS, FadeContent-JS-CSS), MIT + Commons Clause: https://reactbits.dev. No Pro assets are included.
+Lucide React (ISC/MIT): https://lucide.dev/license.
+React and ReactDOM (MIT): https://react.dev.
+GSAP 3.13.0 and ScrollTrigger, Standard no charge license: https://gsap.com/standard-license.
+Full available notices are in site-src/licenses. The application-specific work, logos, case studies, concept graphics and content are Unflesh Studio's.
