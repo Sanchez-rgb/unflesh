@@ -210,3 +210,26 @@ nav a[aria-current]::after{transform:scaleX(1)}
   html{scroll-padding-top:6px}
   nav[data-open]{max-height:calc(100dvh - 74px);overflow:auto}
 }
+
+/* A direct inquiry path alongside the existing interactive evidence. */
+.hero-cta{flex-wrap:wrap;row-gap:10px;column-gap:clamp(17px,1.65vw,31px)}
+.hero-demo{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--accent);font-weight:560;font-size:clamp(14px,1.08vw,18px)}
+.hero-demo svg{width:16px;height:16px}
+.hero-demo:hover{color:#d4e8ff}
+#services .picker .solution-label{display:grid;gap:6px;min-width:0;max-width:none;text-align:left;min-height:0}
+#services .picker .solution-label>span{max-width:none}
+#services .picker .solution-label small{font-size:clamp(12px,.95vw,16px);color:var(--mid);font-weight:450;line-height:1.25;letter-spacing:0}
+#services .picker button[aria-selected=true] .solution-label small{color:#b1d2ff}
+.reference-field{margin-bottom:22px}
+#review .delivery-disclosure{font-size:13px;color:#bccee5;border-left:2px solid var(--accent);padding-left:10px;line-height:1.5;margin-top:12px}
+@media(max-width:920px){#services .picker .solution-label small{font-size:12px}}
+@media(max-width:740px){
+  .hero-cta{gap:12px 18px}
+  #services .picker button{min-height:134px;padding-block:12px}
+  #services .picker .solution-label{gap:5px;text-align:center;min-width:0}
+  #services .picker .solution-label>span{min-height:0;max-width:9ch}
+  :lang(zh-CN) #services .picker .solution-label>span{max-width:6em}
+  #services .picker .solution-label small{font-size:11px;line-height:1.25;max-width:12ch;margin:auto}
+  :lang(zh-CN) #services .picker .solution-label small{max-width:7em}
+}
+@media(max-width:380px){.hero-cta{gap:5px 14px}.hero-demo{font-size:14px}.hero-cta .reel{min-height:38px}#services .picker .solution-label small{font-size:10px}}

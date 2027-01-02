@@ -40,6 +40,7 @@
   const form = byId('brief-form');
   const service = byId('service');
   const brief = byId('brief');
+  const projectLink = byId('project-link');
   const timeline = byId('timeline');
   const budget = byId('budget');
   const status = byId('status');
@@ -91,6 +92,9 @@
     budget.placeholder = tr('Range, currency', '金额与币种');
     updatePrompt();
     syncSonicLinks();
+    for (const link of all('[data-service]')) {
+      link.href = '?' + new URLSearchParams({lang, service:link.dataset.service}) + '#contact';
+    }
 
     // Keep the Daybreak renderer and the full films behind explicit navigation.
     for (const link of all('[data-flight-link], [data-launch], [data-yard]')) {
@@ -178,6 +182,7 @@
     updateTemplateVisibility();
     if (!offline) {
       const url = new URL(location.href);
+      url.searchParams.set('lang', tr('en','zh'));
       url.searchParams.set('service', type);
       url.searchParams.delete('work');
       url.hash='contact';
@@ -197,7 +202,7 @@
     if (templateOnly()) brief.value = currentTemplate();
     updatePrompt();
   });
-  for (const input of [brief, timeline, budget]) input.addEventListener('input', resetFeedback);
+  for (const input of [brief, projectLink, timeline, budget]) input.addEventListener('input', resetFeedback);
   function draft() {
     const message = brief.value.trim();
     brief.setCustomValidity(message && !templateOnly() ? '' : tr('Add a few details about your project.', '请补充具体的项目需求。'));
@@ -206,6 +211,7 @@
     const lines = [tr('Hi Stellar,', '你好，Stellar！'), '', tr('Project: ', '项目类型：') + type];
     if (referenceKey) lines.push(tr('Reference: ','参考作品：')+referenceName());
     if (referenceConfig && !localPreview) lines.push(sonicPermalink(referenceConfig));
+    if (projectLink.value.trim()) lines.push(tr('Website/reference: ', '网站或参考链接：') + projectLink.value.trim());
     if (timeline.value.trim()) lines.push(tr('Target date: ', '期望交付时间：') + timeline.value.trim());
     if (budget.value.trim()) lines.push(tr('Budget: ', '预算：') + budget.value.trim());
     lines.push('', message);
@@ -222,14 +228,16 @@
     resetFeedback();
     byId('draft-subject').textContent=current.subject;
     byId('draft-body').textContent=current.body;
-    helper.textContent = tr('Choose where to open your draft. You’ll send it there.', '请选择打开草稿的方式，在邮件应用中确认发送。');
+    const link = mailLink(current);
+    byId('compose').href = link;
+    helper.textContent = link.length > 1800
+      ? tr('Long draft? Some mail apps may truncate it. Copy the message or download it instead.', '正文较长，部分邮件应用可能截断。建议复制正文或下载简述。')
+      : tr('Choose where to open your draft. You’ll send it there.', '请选择打开草稿的方式，在邮件应用中确认发送。');
     review.showModal();
     review.scrollTop = 0;
   };
   byId('compose').onclick = () => {
-    const link=mailLink(current);
     helper.textContent=tr('If the app didn’t open or cut off the text, copy the message or download your brief.', '邮件应用未打开或文字被截断时，可复制正文或下载简述。');
-    location.href=link;
   };
   byId('open-gmail').onclick = () => {
     const url=new URL('https://mail.google.com/mail/');
@@ -239,7 +247,7 @@
   };
   byId('save-draft').onclick = () => {
     const a = document.createElement('a');
-    const body = [tr('To: ', '收件人：')+email, current.subject, '', current.body].join('\n');
+    const body = [tr('To: ', '收件人：')+email, tr('Subject: ', '主题：')+current.subject, '', current.body].join('\n');
     a.href = URL.createObjectURL(new Blob(['\uFEFF',body], {type:'text/plain;charset=utf-8'}));
     a.download='Unflesh-'+service.value+'-brief.txt';
     a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
