@@ -78,7 +78,7 @@
     zh = chinese;
     const lang = tr('en', 'zh');
     document.documentElement.lang = tr('en', 'zh-CN');
-    document.title = tr('Unflesh Studio — B2B Websites & Automation', 'Unflesh Studio — 企业网站与流程自动化');
+    document.title = tr('Unflesh Studio — Independent Design & Technology', 'Unflesh Studio — 独立设计与技术工作室');
     for (const [el, en] of phrases) el.textContent = tr(en, el.dataset.zh);
     for (const [el, en] of labels) {
       const label = tr(en, el.dataset.ariaZh);

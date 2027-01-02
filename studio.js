@@ -125,10 +125,18 @@
   loader.onerror = fallback;
   loader.fetchPriority = 'low';
   const deep = new URLSearchParams(location.search).get('work');
-  if (navigator.connection?.saveData || deep) {
-    $('.instrument').addEventListener('pointerdown', () => { if (!loader.isConnected) document.head.append(loader); }, {once:true});
-    canvas.addEventListener('focus', () => { if (!loader.isConnected) document.head.append(loader); }, {once:true});
-  } else document.head.append(loader);
+  const instrument = $('.instrument');
+  const loadModel = () => { if (!loader.isConnected) document.head.append(loader); };
+  instrument.addEventListener('pointerdown', loadModel, {once:true});
+  instrument.addEventListener('focusin', loadModel, {once:true});
+  if (!navigator.connection?.saveData && !deep) {
+    if ('IntersectionObserver' in window) {
+      const visibility = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) { visibility.disconnect(); loadModel(); }
+      }, {rootMargin:'160px'});
+      visibility.observe(instrument);
+    } else loadModel();
+  }
   $('#to-orbit').addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
