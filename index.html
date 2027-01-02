@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Unflesh Studio — Independent Design &amp; Technology</title>
   <meta name="description" content="Unflesh Studio builds B2B product websites, interactive 3D demos and tools that turn sales inquiries into clear quote requests. Explore our work and request a project quote.">
-  <meta name="theme-color" content="#171817">
+  <meta name="theme-color" content="#06080d">
   <meta property="og:title" content="Unflesh Studio — Independent Design &amp; Technology">
   <meta property="og:description" content="Explore our interactive product demos, websites and automation tools for B2B sales teams.">
   <meta property="og:image" content="https://sanchez-rgb.github.io/unflesh/flight/cover.jpg">
@@ -14,7 +14,7 @@
   <link rel="icon" href="studio-mark.svg?v=blue" type="image/svg+xml">
   <link rel="preload" href="flight/daybreak.webp" as="image">
   <link rel="stylesheet" href="styles.css?v=client4">
-  <link rel="stylesheet" href="client.css?v=contact3"><link rel="stylesheet" href="editorial.css?v=2">
+  <link rel="stylesheet" href="client.css?v=contact3"><link rel="stylesheet" href="editorial.css?v=3">
   <script defer src="script.js?v=editorial2"></script>
   <script defer src="studio.js?v=editorial1"></script>
 </head>
@@ -85,6 +85,12 @@
       <a href="flight/" data-flight-link class="feature-link"><span class="fly-text" data-zh="进入交互作品">Enter the study</span><svg aria-hidden="true"><use href="#ne"/></svg></a>
     </figcaption>
   </figure>
+  <div class="studio-record" role="region" aria-label="Public portfolio record" data-aria-zh="公开自主作品记录">
+    <p class="record-intro"><span data-zh="工作室作品记录">Studio record</span><small data-zh="公开的自主作品与能力">Public work &amp; capabilities</small></p>
+    <a class="record-item" href="#work"><strong>04</strong><span data-zh="独立视觉作品">Independent visual studies</span><small data-zh="均可体验的公开案例">Public interactive studies</small></a>
+    <a class="record-item" href="#services"><strong>03</strong><span data-zh="服务方向">Service disciplines</span><small data-zh="网站 · 3D · 自动化">Web · 3D · Automation</small></a>
+    <a class="record-item" href="#products"><strong>02</strong><span data-zh="自研产品与原型">Products &amp; prototypes</span><small data-zh="1 个上线 · 1 个原型">1 live product · 1 prototype</small></a>
+  </div>
 </section>
 <section id="services" aria-label="Solutions" data-aria-zh="解决方案"><div class="wrap editorial-index"><span data-zh="01 / 解决方案">01 / Solutions</span><span data-zh="从理解到交付">From understanding to delivery</span></div>
   <div class="wrap picker" role="tablist" aria-label="Solutions" data-aria-zh="选择解决方案">
@@ -104,7 +110,7 @@
         <img src="sonic/cover.webp" width="960" height="540" alt="" loading="lazy">
         <span class="sonic-info">
           <strong>Forma S1 <span data-zh="3D 音箱选配器">3D speaker configurator</span></strong>
-          <span class="sonic-detail" data-zh="试选四种配色和升高底座，查看示例价格，下载配置单。">Compare four finishes and two bases, see sample pricing and download your spec sheet.</span>
+          <span class="sonic-detail" data-zh="4 种饰面 · 2 种底座 · 1–24 支。试用选配、示例价格与配置单。">4 finishes · 2 bases · 1–24 units. Try configuration, sample pricing and spec sheets.</span>
         </span>
         <span class="sonic-open"><span data-zh="试用选配器">Configure in 3D</span><svg aria-hidden="true"><use href="#ne"/></svg></span>
       </a>
@@ -114,7 +120,7 @@
           <h2 data-zh="从询价邮件中提取需求。">Pull order details from an email.</h2>
           <p data-zh="改动邮件中的数量或交期，核对识别结果。信息不全时，复制追问发给买家。确认后，导出销售团队可用的表格。">Edit the sample email, check the extracted details and copy a follow-up for anything missing. Export the reviewed request as a spreadsheet.</p>
           <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="一种询价格式，交付字段提取、缺项提示和 CSV 导出；验收时逐项核对样本，不自动发送。">One inquiry format, field checks and CSV export. Review sample outputs together; no automatic sending.</span></div>
-          <a class="link" data-service="tools" href="?service=tools#contact"><span data-zh="为我的流程询价">Get a workflow quote</span><svg><use href="#ne"/></svg></a>
+          <div class="tech-evidence"><strong data-zh="实现方式">Technical approach</strong><p data-zh="浏览器 JavaScript · 结构化字段提取、校验与 CSV 导出 · 人工复核">Browser JavaScript · Structured extraction, validation and CSV export · Human review</p></div><a class="link" data-service="tools" href="?service=tools#contact"><span data-zh="为我的流程询价">Get a workflow quote</span><svg><use href="#ne"/></svg></a>
         </div>
         <div class="demo intake"><div id="from-config" hidden><span data-zh="选型预览 · 销售端">Sales view</span><button id="revise-config"><svg><use href="#arrow"/></svg><span data-zh="返回选型">Edit configuration</span></button></div><iframe id="rfq" title="Try the quote intake demo" loading="lazy" data-aria-zh="试用询价整理工具" allow="clipboard-write"></iframe></div>
       </article>
@@ -124,7 +130,7 @@
           <h2 data-zh="让买家自己选对规格。">Help buyers pick the right model.</h2>
           <p data-zh="试选外壳、轴体和数量，填入交付要求。切到销售端，看看同一份配置如何变成可核对的询价单。">Choose a finish, switches and delivery details. Then switch to the sales view to review the exact request your team would receive.</p>
           <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="一个响应式产品页，含选型规则、询价预览和手机端测试；真实支付或 CRM 对接另定范围。">One responsive page, selection rules, quote summary and mobile tests. Live checkout or CRM integration is scoped separately.</span></div>
-          <a class="link" data-service="web" href="?service=web#contact"><span data-zh="为我的网站询价">Get a website quote</span><svg><use href="#ne"/></svg></a>
+          <div class="tech-evidence"><strong data-zh="技术与交付">Technology &amp; delivery</strong><p data-zh="HTML / CSS / JavaScript · 响应式与键盘交互 · Framer 可编辑原型">HTML / CSS / JavaScript · Responsive, keyboard-friendly interfaces · Editable Framer concepts</p><a class="tech-proof" href="https://superfluous-members-989291.framer.app/" target="_blank" rel="noopener"><span data-zh="自研 Framer 网站原型">Independent Framer website prototype</span><svg aria-hidden="true"><use href="#ne"/></svg></a></div><a class="link" data-service="web" href="?service=web#contact"><span data-zh="为我的网站询价">Get a website quote</span><svg><use href="#ne"/></svg></a>
         </div>
         <form class="demo configurator" id="config-form" novalidate>
           <div class="config-head"><b>ORBIT / 06</b><span data-zh="选型演示">Configuration demo</span><button type="reset" aria-label="Reset configuration" data-aria-zh="重置选型"><svg><use href="#turn"/></svg></button></div>
@@ -163,7 +169,7 @@
           <h2 data-zh="看清产品内部如何运作。">Show what’s under the surface.</h2>
           <p data-zh="把一项不易解释的构造做成交互演示或短片。这里可以切换相机成片、布光现场和镜头结构，也可以进入 3D 场景自己操作。">Show a feature that’s hard to explain in a photo. Switch between the finished shot, the lighting rig and the lens assembly, or explore the scene in 3D.</p>
           <div class="scope"><strong data-zh="付费试点范围">Pilot scope</strong><span data-zh="聚焦一个产品特性，交付可嵌入的互动演示或短片，并按约定交接资产及预览。">One feature, an embeddable demo or short film, with agreed assets and preview review.</span></div>
-          <a class="link" data-service="motion" href="?service=motion#contact"><span data-zh="为我的演示询价">Get a demo quote</span><svg><use href="#ne"/></svg></a>
+          <div class="tech-evidence"><strong data-zh="技术与交付">Technology &amp; delivery</strong><p data-zh="Three.js / WebGL · 原创 3D 建模 · 材质与灯光 · 产品渲染与动画">Three.js / WebGL · Original 3D modelling · Materials and lighting · Product renders and animation</p></div><a class="link" data-service="motion" href="?service=motion#contact"><span data-zh="为我的演示询价">Get a demo quote</span><svg><use href="#ne"/></svg></a>
         </div>
         <div class="demo darkroom" data-case="camera">
           <button class="enlarge" data-view="camera" aria-label="Explore Orbital Darkroom in 3D" data-aria-zh="进入轨道暗房 3D 场景"><img width="1280" height="800" loading="lazy" src="media/s01.jpg" alt="Orbital Darkroom"><span class="try-camera"><svg><use href="#expand"/></svg><span data-zh="进入 3D 场景">Explore in 3D</span></span></button>
@@ -277,11 +283,29 @@
   </button>
 </section>
 <section id="about">
+  <div class="wrap studio-charter">
+    <div class="charter-symbol" aria-hidden="true">
+      <svg viewBox="0 0 300 224">
+        <path class="arch-silhouette" d="M50 202V113C50 57 95 17 150 17s100 40 100 96v89H50Z"/>
+        <path class="arch-line" d="M72 202v-89a78 78 0 0 1 156 0v89m-178 0h200M35 211h230"/>
+        <circle class="arch-line" cx="150" cy="113" r="42"/>
+        <path class="arch-line" d="M150 71V35m0 120v47M72 113h36m84 0h36"/>
+        <ellipse class="orbit-line" cx="150" cy="113" rx="136" ry="34" transform="rotate(-29 150 113)"/>
+        <circle class="orbital-point" cx="245" cy="54" r="4"/><path class="pendulum-line" d="M150 35L169 171"/><circle class="pendulum-point" cx="169" cy="171" r="4.5"/>
+        <path class="arch-line" d="M150 108v10m-5-5h10"/>
+      </svg>
+    </div>
+    <div class="charter-copy">
+      <p class="kicker"><i class="signal" aria-hidden="true"></i><span data-zh="工程之美 × 人文想象">Engineering precision × humanistic imagination</span></p>
+      <h2 data-zh="想象，亦需严谨。">Imagination is a discipline.</h2>
+      <p data-zh="从古典建筑的几何秩序，到对地球运动的观测。以好奇心、严谨的工程与共同创造，让想象成为可感知、可使用、可验证的成果。">From classical architecture to the observation of a moving Earth. We believe curiosity, engineering rigour and shared creativity can turn imagination into something we can experience, use and verify.</p>
+    </div>
+  </div>
   <div class="wrap process" id="process">
     <div>
       <p class="kicker"><i class="signal"></i><span data-zh="04 / 合作方式">04 / Working with us</span></p>
       <h2 data-zh="先做一个固定报价的小项目。">Start with a fixed-fee pilot.</h2>
-      <p class="about" data-zh="我是 Stellar，Unflesh Studio 的创始人。你会直接和我沟通。我会先和你定下一个能验证的小目标，比如让买家在手机上完成一次询价。">I’m Stellar, founder of Unflesh Studio. You’ll work directly with me. We start with one task we can test together, like completing a quote request on a phone.</p>
+      <p class="about" data-zh="Unflesh Studio 由创始人 Stellar 牵头，从需求确认到交接都有明确的项目负责人。我们先与你共同定下一个可验证的目标，比如让买家在手机上完成一次询价。">Unflesh Studio is founder-led, with a clear point of contact from scope to handover. We start with one task we can test together, like completing a quote request on a phone.</p>
     </div>
     <ol>
       <li><h3 data-zh="确定范围与费用">Scope &amp; price</h3><p data-zh="发来一个链接、参考图或脱敏示例。开工前，双方书面确认交付范围、固定报价、工期和付款节点。">Send a link, reference or anonymized example. We agree on the deliverable, fixed fee, timeline and payment terms in writing before work starts.</p></li>
