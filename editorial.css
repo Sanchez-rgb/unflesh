@@ -209,3 +209,43 @@ dialog::backdrop{background:#06080dd6;backdrop-filter:blur(4px)}
  .charter-copy h2{font-size:clamp(36px,10vw,50px);margin:12px 0}
 }
 .pendulum-line{stroke:#426790;stroke-width:1.2}.pendulum-point{stroke:#315a8c;fill:#f5f7fb;stroke-width:1.4}
+
+/* A continuous midnight-blue canvas; exact edge colours meet adjacent sections.
+   Distinct matte tonal planes replace the abrupt full-width white plates. */
+#services,#about{
+  --ink:#f5f7fb;--paper:#06080d;--mid:#b2b8c5;--soft:#a4aebf;--rule:#2a374a;--accent:#85b6ff;--signal:#85b6ff;
+  color:var(--ink);
+  background:linear-gradient(180deg,#06080d 0,#0a111b 76px,#0d1624 190px,#0d1624 calc(100% - 190px),#0a111b calc(100% - 76px),#06080d 100%);
+}
+#services .solutions{background:transparent;border-top-color:#2a374a}
+#services .editorial-index{color:#a4b5cf;border-bottom-color:#263346}
+#services .picker button{color:var(--ink)}
+#services .picker button:hover{color:#a9cbff}
+#services .picker button[aria-selected=true] .solution-label small{color:var(--accent)}
+#services .picker button::after{background:var(--accent)}
+#services .picker button+button::before{background:#2e3e55}
+#services .link,#services .tech-proof{color:var(--accent)}
+#services .link:hover,#services .tech-proof:hover{color:#c0d9ff}
+#services .scope{border-color:#5e7fac}
+#services .demo{background:#0a111c;border-color:#35455c;box-shadow:0 12px 32px #02060e45}
+#services .config-head,#services .order{border-color:#2b394e}
+#services .sonic-strip{background:#111d2d;border-color:#33445d}
+#services .sonic-strip:hover{border-color:#779ac9}
+#services .sonic-info strong span{border-color:#415575}
+#services .tech-evidence strong{color:#edf2fa}
+#services .tech-evidence p{color:#b2bfd1}
+.gallery{border-top-color:#202c3e}
+#about{background:linear-gradient(180deg,#06080d 0,#0a111b 76px,#101a29 210px,#101a29 calc(100% - 210px),#0a111b calc(100% - 76px),#06080d 100%)}
+.studio-charter{border-bottom-color:#34445b}
+.charter-symbol{color:#a4bee0}
+.arch-silhouette{fill:#142238;stroke:#5675a0}
+.arch-line{stroke:#91acd1;stroke-width:1.1}
+.orbit-line{stroke:#85b6ff}
+.orbital-point{fill:#b6d1f8}
+.pendulum-line{stroke:#a4bee0}
+.pendulum-point{stroke:#85b6ff;fill:#f5f7fb}
+#about li:not(:first-child){border-color:#344258}
+#services :focus-visible,#about :focus-visible{outline-color:#85b6ff}
+@media(max-width:740px){
+ #services,#about{background:linear-gradient(180deg,#06080d 0,#0a111b 55px,#0d1624 130px,#0d1624 calc(100% - 130px),#0a111b calc(100% - 55px),#06080d 100%)}
+}
